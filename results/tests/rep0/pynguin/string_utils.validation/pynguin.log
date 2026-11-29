@@ -1,0 +1,9 @@
+[23:13:57] INFO     Starting Pynguin client with master-worker     client.py:40
+                    architecture                                               
+[23:28:29] INFO     Received result for task                      master.py:133
+                    test_gen_1795882437.5444922: 0                             
+           INFO     Stopping master-worker system                  client.py:44
+           INFO     Master-worker system stopped                   client.py:46
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution

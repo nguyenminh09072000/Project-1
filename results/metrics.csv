@@ -1,0 +1,9 @@
+rep,tool,project,module,tests_raw,passed_raw,pass_rate_raw,tests_final,removed_tests,dropped_files,statements,covered_lines,branches,covered_branches,line_coverage,branch_coverage,mutants,killed,survived,timeouts,mutation_score,mutation_error,generation_seconds,llm_calls,input_tokens,output_tokens,cache_read_tokens,cost_usd
+0,pynguin,boltons,boltons.mathutils,39,39,1.0,39,0,0,113,112,50,48,0.9912,0.96,113,75,38,0,0.6637,,673.6,0,,,,0.0
+0,pynguin,boltons,boltons.strutils,89,89,1.0,89,0,0,382,349,160,139,0.9136,0.8688,741,270,471,0,0.3644,,940.5,0,,,,0.0
+0,pynguin,flutils,flutils.namedtupleutils,9,9,1.0,9,0,0,72,71,30,26,0.9861,0.8667,54,29,25,0,0.537,,329.3,0,,,,0.0
+0,pynguin,flutils,flutils.strutils,7,7,1.0,7,0,0,36,36,10,10,1.0,1.0,49,47,2,0,0.9592,,29.5,0,,,,0.0
+0,pynguin,python-string-utils,string_utils.manipulation,51,51,1.0,51,0,0,201,198,64,64,0.9851,1.0,233,187,46,0,0.8026,,632.5,0,,,,0.0
+0,pynguin,python-string-utils,string_utils.validation,52,52,1.0,52,0,0,152,137,64,52,0.9013,0.8125,173,79,94,1,0.4566,,884.2,0,,,,0.0
+0,pynguin,toolz,toolz.dicttoolz,27,27,1.0,27,0,0,105,101,42,36,0.9619,0.8571,60,27,33,0,0.45,,334.1,0,,,,0.0
+0,pynguin,toolz,toolz.itertoolz,101,100,0.9901,100,1,0,363,284,180,120,0.7824,0.6667,225,88,137,1,0.3911,,658.7,0,,,,0.0

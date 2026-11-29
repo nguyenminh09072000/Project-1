@@ -1,0 +1,5 @@
+﻿[generate] rep0 pynguin boltons.strutils
+  [boltons.strutils] pynguin (budget 300s, seed 1000)
+  [boltons.strutils] pynguin done in 979s: ok
+[evaluate] 1 suite(s), mutation=True, jobs=2
+[evaluate] rep0 pynguin    boltons.strutils             tests=   1 line=20.4% branch=1.2% mut=1.2%

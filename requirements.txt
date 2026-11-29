@@ -1,0 +1,11 @@
+anthropic>=1.0
+pynguin==0.48.0
+mutmut>=2.5,<3        # mutmut 3 needs fork() -> not available on Windows
+coverage>=7.6
+pytest>=8.3,<9
+pytest-timeout>=2.3
+pyyaml>=6.0
+pandas>=2.2
+matplotlib>=3.9
+scipy>=1.13
+tabulate>=0.9

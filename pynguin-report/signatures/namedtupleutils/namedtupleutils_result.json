@@ -1,0 +1,1 @@
+[{"file": "namedtupleutils.py", "line_number": 32, "type": ["Any", "collections.abc.Mapping", "list", "tuple", "types.SimpleNamespace"], "col_offset": 19, "function": "to_namedtuple", "parameter": "obj"}, {"file": "namedtupleutils.py", "line_number": 32, "type": ["Any", "list", "tuple"], "col_offset": 5, "function": "to_namedtuple"}]

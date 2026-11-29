@@ -1,0 +1,5 @@
+﻿[generate] rep0 pynguin boltons.strutils
+  [boltons.strutils] pynguin (budget 300s, seed 1000)
+  [boltons.strutils] pynguin done in 1801s: NO TESTS (rc=-1, see pynguin.log)
+[evaluate] 1 suite(s), mutation=True, jobs=2
+[evaluate] rep0 pynguin    boltons.strutils             tests=   0 line=0.0% branch=0.0% mut=0.0%
