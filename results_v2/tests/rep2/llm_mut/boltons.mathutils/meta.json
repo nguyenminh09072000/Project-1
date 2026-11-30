@@ -1,0 +1,41 @@
+{
+  "tool": "llm_mut",
+  "module": "boltons.mathutils",
+  "project": "boltons",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 143.4,
+  "llm_seconds": 124.1,
+  "llm_calls": 2,
+  "input_tokens": 4,
+  "output_tokens": 32076,
+  "cache_read_tokens": 10293,
+  "cache_write_tokens": 31483,
+  "cost_usd": 0.0201,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 132,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 1.0,
+      "branch": 1.0
+    },
+    {
+      "stage": "mutation0",
+      "mutants": 113,
+      "killed": 107,
+      "survived": 6,
+      "timeouts": 0,
+      "mutation_score": 0.9469,
+      "mutation_error": ""
+    },
+    {
+      "stage": "mutation1",
+      "final_passed": 18,
+      "final_failed": 0
+    }
+  ]
+}

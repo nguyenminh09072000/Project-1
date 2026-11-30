@@ -1,0 +1,22 @@
+{
+  "tool": "llm_repair",
+  "module": "flutils.namedtupleutils",
+  "project": "flutils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 80.4,
+  "llm_seconds": 79.8,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 20398,
+  "cache_read_tokens": 3721,
+  "cache_write_tokens": 701,
+  "cost_usd": 0.0103,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 75,
+      "final_failed": 0
+    }
+  ]
+}

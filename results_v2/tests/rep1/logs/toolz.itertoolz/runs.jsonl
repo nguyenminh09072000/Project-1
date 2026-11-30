@@ -1,0 +1,3 @@
+{"tag": "initial_r0", "file": "test_toolz_itertoolz_llm.py", "passed": 314, "failed": 0, "collection_error": false, "failures": []}
+{"tag": "coverage1_r0", "file": "test_toolz_itertoolz_llm_cov1.py", "passed": 8, "failed": 0, "collection_error": false, "failures": []}
+{"tag": "mutation1_r0", "file": "test_toolz_itertoolz_llm_mut1.py", "passed": 9, "failed": 0, "collection_error": false, "failures": []}

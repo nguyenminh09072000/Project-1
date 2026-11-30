@@ -1,0 +1,51 @@
+{
+  "tool": "llm_mut",
+  "module": "string_utils.manipulation",
+  "project": "python-string-utils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 293.6,
+  "llm_seconds": 226.9,
+  "llm_calls": 3,
+  "input_tokens": 6,
+  "output_tokens": 53018,
+  "cache_read_tokens": 59587,
+  "cache_write_tokens": 52806,
+  "cost_usd": 0.0337,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 246,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 0.9950248756218906,
+      "branch": 1.0
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 10,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 1.0
+    },
+    {
+      "stage": "mutation0",
+      "mutants": 233,
+      "killed": 216,
+      "survived": 17,
+      "timeouts": 0,
+      "mutation_score": 0.927,
+      "mutation_error": ""
+    },
+    {
+      "stage": "mutation1",
+      "final_passed": 15,
+      "final_failed": 0
+    }
+  ]
+}

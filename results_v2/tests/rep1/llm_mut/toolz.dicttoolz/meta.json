@@ -1,0 +1,36 @@
+{
+  "tool": "llm_mut",
+  "module": "toolz.dicttoolz",
+  "project": "toolz",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 103.1,
+  "llm_seconds": 91.0,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 24455,
+  "cache_read_tokens": 5909,
+  "cache_write_tokens": 705,
+  "cost_usd": 0.0124,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 162,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 1.0,
+      "branch": 1.0
+    },
+    {
+      "stage": "mutation0",
+      "mutants": 60,
+      "killed": 60,
+      "survived": 0,
+      "timeouts": 0,
+      "mutation_score": 1.0,
+      "mutation_error": ""
+    }
+  ]
+}

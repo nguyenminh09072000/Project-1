@@ -1,0 +1,16 @@
+{
+  "tool": "llm_zero",
+  "module": "toolz.dicttoolz",
+  "project": "toolz",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 114.1,
+  "llm_seconds": 114.0,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 30962,
+  "cache_read_tokens": 5909,
+  "cache_write_tokens": 701,
+  "cost_usd": 0.0156,
+  "history": []
+}

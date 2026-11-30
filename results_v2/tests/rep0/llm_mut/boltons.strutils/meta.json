@@ -1,0 +1,58 @@
+{
+  "tool": "llm_mut",
+  "module": "boltons.strutils",
+  "project": "boltons",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 638.4,
+  "llm_seconds": 361.0,
+  "llm_calls": 4,
+  "input_tokens": 8,
+  "output_tokens": 92592,
+  "cache_read_tokens": 225514,
+  "cache_write_tokens": 117848,
+  "cost_usd": 0.0633,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 396,
+      "failed": 5,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 400,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 0.9895287958115183,
+      "branch": 0.975
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 12,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 1.0
+    },
+    {
+      "stage": "mutation0",
+      "mutants": 741,
+      "killed": 454,
+      "survived": 287,
+      "timeouts": 0,
+      "mutation_score": 0.6127,
+      "mutation_error": ""
+    },
+    {
+      "stage": "mutation1",
+      "final_passed": 28,
+      "final_failed": 0
+    }
+  ]
+}

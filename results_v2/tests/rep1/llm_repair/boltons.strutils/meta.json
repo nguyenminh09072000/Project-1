@@ -1,0 +1,29 @@
+{
+  "tool": "llm_repair",
+  "module": "boltons.strutils",
+  "project": "boltons",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 298.6,
+  "llm_seconds": 296.7,
+  "llm_calls": 2,
+  "input_tokens": 4,
+  "output_tokens": 82262,
+  "cache_read_tokens": 48097,
+  "cache_write_tokens": 62772,
+  "cost_usd": 0.0495,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 388,
+      "failed": 6,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 395,
+      "final_failed": 0
+    }
+  ]
+}

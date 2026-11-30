@@ -1,0 +1,4 @@
+{"purpose": "initial", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 196.88, "input": 2, "output": 51490, "cache_read": 0, "cache_write": 16620}
+{"purpose": "initial_repair0", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 53.85, "input": 2, "output": 17872, "cache_read": 16620, "cache_write": 52299}
+{"purpose": "coverage1", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 26.74, "input": 2, "output": 5024, "cache_read": 68919, "cache_write": 18577}
+{"purpose": "mutation1", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 54.24, "input": 2, "output": 11564, "cache_read": 87496, "cache_write": 6530}

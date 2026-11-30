@@ -1,0 +1,2 @@
+{"purpose": "initial", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 131.92, "input": 2, "output": 36434, "cache_read": 0, "cache_write": 6612}
+{"purpose": "coverage1", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 11.12, "input": 2, "output": 1830, "cache_read": 6612, "cache_write": 36789}
