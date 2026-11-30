@@ -1,0 +1,8 @@
+[22:51:38] INFO     Starting Pynguin client with master-worker     client.py:40
+                    architecture                                               
+You are using threaded execution mode, but the subject module uses the following C extensions: boltons.strutils. This may lead to unexpected behavior, consider using subprocess mode instead.
+[23:03:32] INFO     Received result for task                      master.py:133
+                    test_gen_1796053898.5206633:                               
+                    WorkerReturnCode.OK                                        
+           INFO     Stopping master-worker system                  client.py:44
+           INFO     Master-worker system stopped                   client.py:46

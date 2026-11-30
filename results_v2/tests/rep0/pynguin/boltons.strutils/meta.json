@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "boltons.strutils",
+  "project": "boltons",
+  "seed": 1000,
+  "search_budget_s": 300,
+  "generation_seconds": 718.8,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_strutils.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

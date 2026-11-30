@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "string_utils.manipulation",
+  "project": "python-string-utils",
+  "seed": 1002,
+  "search_budget_s": 300,
+  "generation_seconds": 147.5,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_manipulation.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}
