@@ -44,6 +44,7 @@ class Conversation:
     thinking blocks stay valid and the prompt-cache prefix stays stable)."""
     system: str
     messages: list[dict[str, Any]] = field(default_factory=list)
+    session_id: str | None = None   # used by the CLI backend
 
 
 class ClaudeClient:
