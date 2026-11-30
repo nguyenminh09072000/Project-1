@@ -1,0 +1,37 @@
+[
+  {
+    "line": 431,
+    "function": "is_ip_v6",
+    "original": "    return is_full_string(input_string) and IP_V6_RE.match(input_string) is not None",
+    "buggy": "    return is_full_string(input_string) or IP_V6_RE.match(input_string) is not None",
+    "new_line": "    return is_full_string(input_string) or IP_V6_RE.match(input_string) is not None\n"
+  },
+  {
+    "line": 135,
+    "function": "is_number",
+    "original": "    if not isinstance(input_string, str):",
+    "buggy": "    if  isinstance(input_string, str):",
+    "new_line": "    if  isinstance(input_string, str):\n"
+  },
+  {
+    "line": 113,
+    "function": "is_full_string",
+    "original": "    return is_string(input_string) and input_string.strip() != ''",
+    "buggy": "    return is_string(input_string) or input_string.strip() != ''",
+    "new_line": "    return is_string(input_string) or input_string.strip() != ''\n"
+  },
+  {
+    "line": 277,
+    "function": "is_credit_card",
+    "original": "        return CREDIT_CARDS[card_type].match(input_string) is not None",
+    "buggy": "        return CREDIT_CARDS[card_type].match(input_string) is  None",
+    "new_line": "        return CREDIT_CARDS[card_type].match(input_string) is  None\n"
+  },
+  {
+    "line": 156,
+    "function": "is_integer",
+    "original": "    return is_number(input_string) and '.' not in input_string",
+    "buggy": "    return is_number(input_string) or '.' not in input_string",
+    "new_line": "    return is_number(input_string) or '.' not in input_string\n"
+  }
+]

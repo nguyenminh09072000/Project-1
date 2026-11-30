@@ -1,0 +1,37 @@
+[
+  {
+    "line": 526,
+    "function": "booleanize",
+    "original": "    return input_string.lower() in ('true', '1', 'yes', 'y')",
+    "buggy": "    return input_string.lower() not in ('true', '1', 'yes', 'y')",
+    "new_line": "    return input_string.lower() not in ('true', '1', 'yes', 'y')\n"
+  },
+  {
+    "line": 344,
+    "function": "snake_case_to_camel",
+    "original": "    if not is_snake_case(input_string, separator):",
+    "buggy": "    if  is_snake_case(input_string, separator):",
+    "new_line": "    if  is_snake_case(input_string, separator):\n"
+  },
+  {
+    "line": 485,
+    "function": "slugify",
+    "original": "    if not is_string(input_string):",
+    "buggy": "    if  is_string(input_string):",
+    "new_line": "    if  is_string(input_string):\n"
+  },
+  {
+    "line": 321,
+    "function": "camel_case_to_snake",
+    "original": "    return CAMEL_CASE_REPLACE_RE.sub(lambda m: m.group(1) + separator, input_string).lower()",
+    "buggy": "    return CAMEL_CASE_REPLACE_RE.sub(lambda m: None, input_string).lower()",
+    "new_line": "    return CAMEL_CASE_REPLACE_RE.sub(lambda m: None, input_string).lower()\n"
+  },
+  {
+    "line": 447,
+    "function": "asciify",
+    "original": "    if not is_string(input_string):",
+    "buggy": "    if  is_string(input_string):",
+    "new_line": "    if  is_string(input_string):\n"
+  }
+]

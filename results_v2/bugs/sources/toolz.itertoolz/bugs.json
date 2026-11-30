@@ -1,0 +1,37 @@
+[
+  {
+    "line": 880,
+    "function": "join",
+    "original": "    if left_default == no_default and right_default == no_default:",
+    "buggy": "    if left_default != no_default and right_default == no_default:",
+    "new_line": "    if left_default != no_default and right_default == no_default:\n"
+  },
+  {
+    "line": 125,
+    "function": "merge_sorted",
+    "original": "    elif len(seqs) == 1:",
+    "buggy": "    elif len(seqs) != 1:",
+    "new_line": "    elif len(seqs) != 1:\n"
+  },
+  {
+    "line": 981,
+    "function": "topk",
+    "original": "    if key is not None and not callable(key):",
+    "buggy": "    if key is  None and not callable(key):",
+    "new_line": "    if key is  None and not callable(key):\n"
+  },
+  {
+    "line": 943,
+    "function": "diff",
+    "original": "    if N == 1 and isinstance(seqs[0], list):",
+    "buggy": "    if N != 1 and isinstance(seqs[0], list):",
+    "new_line": "    if N != 1 and isinstance(seqs[0], list):\n"
+  },
+  {
+    "line": 98,
+    "function": "groupby",
+    "original": "    d = collections.defaultdict(lambda: [].append)",
+    "buggy": "    d = collections.defaultdict(lambda: None)",
+    "new_line": "    d = collections.defaultdict(lambda: None)\n"
+  }
+]
