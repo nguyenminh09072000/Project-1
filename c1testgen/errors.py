@@ -15,7 +15,7 @@ LABELS = {
     "undefined_name": "Dùng tên chưa định nghĩa",
     "wrong_signature": "Sai tham số khi gọi hàm",
     "fixture_error": "Fixture không tồn tại",
-    "wrong_value": "Đoán sai giá trị kỳ vọng",
+    "wrong_value": "Giá trị kỳ vọng không khớp",
     "missing_exception": "Kỳ vọng ngoại lệ nhưng không ném",
     "wrong_message": "Sai thông điệp ngoại lệ",
     "unexpected_exception": "Ngoại lệ không lường trước",
