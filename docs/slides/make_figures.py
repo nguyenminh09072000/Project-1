@@ -251,33 +251,79 @@ def difficulty_icons():
     _save(fig, "difficulty_slow_unstable.png")
 
 
-def method_icons():
-    """Slide 8: cách hoạt động của Pynguin và LLM."""
+def pynguin_algorithm():
+    """Slide 10: thuật toán tìm kiếm tiến hóa của Pynguin (DynaMOSA)."""
     from matplotlib.patches import FancyArrowPatch
 
-    def flow(name, labels, mid_style):
-        fig, ax = _canvas(5.6, 1.8)
-        xs = [0.1, 2.05, 4.1]
-        ws = [1.4, 1.5, 1.4]
-        for i, (x, w, t) in enumerate(zip(xs, ws, labels)):
-            if i == 1:
-                fc, ec, tc = (RED2, RED2, "white") if mid_style == "llm" else ("#FFF4D6", GOLD2, INK)
-            elif i == 2:
-                fc, ec, tc = "#E6F6EF", GREEN2, INK
-            else:
-                fc, ec, tc = LIGHT, GREY2, INK
-            _rbox(ax, x, 0.35, w, 0.85, fc, ec)
-            ax.text(x + w / 2, 0.775, t, ha="center", va="center", fontsize=12, weight="bold", color=tc,
-                    linespacing=1.25)
-        _arrow(ax, 1.55, 0.775, 0.42, w=0.07)
-        _arrow(ax, 3.58, 0.775, 0.42, w=0.07)
-        if mid_style == "search":
-            ax.add_patch(FancyArrowPatch((3.35, 1.25), (2.2, 1.25), connectionstyle="arc3,rad=0.55",
-                                         arrowstyle="-|>", mutation_scale=16, color=GOLD2, lw=2.5))
-        _save(fig, name)
+    fig, ax = _canvas(12.1, 4.1)
+    ax.text(6.05, 3.85, "Tìm kiếm tiến hóa (DynaMOSA)", ha="center", va="center", fontsize=16, weight="bold",
+            color=GREY2)
+    y0, h = 2.5, 1.05
 
-    flow("method_pynguin.png", ["Chuỗi lời gọi\nngẫu nhiên", "Lai ghép,\nđột biến", "Test"], "search")
-    flow("method_llm.png", ["Mã nguồn", "LLM đọc hiểu\nhàm", "Test"], "llm")
+    def box(x, w, text, fc, ec, tc=INK):
+        _rbox(ax, x, y0, w, h, fc, ec, lw=2.5, r=0.1)
+        ax.text(x + w / 2, y0 + h / 2, text, ha="center", va="center", fontsize=12.5, weight="bold", color=tc,
+                linespacing=1.3)
+
+    box(0.1, 1.3, "Mã nguồn\nmodule", LIGHT, GREY2)
+    xs = [1.75, 3.95, 6.15, 8.35]
+    texts = ["① Tạo ngẫu nhiên\ncác test", "② Chạy test,\nđo nhánh đã phủ", "③ Chọn test phủ\nnhánh mới",
+             "④ Lai ghép,\nđột biến"]
+    for i, (x, t) in enumerate(zip(xs, texts)):
+        box(x, 1.85, t, "#FFF4D6" if i == 3 else "white", GOLD2 if i == 3 else GREY2)
+    box(10.6, 1.4, "Bộ test", "#E6F6EF", GREEN2)
+    _arrow(ax, 1.43, y0 + h / 2, 0.28, w=0.05)
+    for x in (3.63, 5.83, 8.03):
+        _arrow(ax, x, y0 + h / 2, 0.28, w=0.05)
+    _arrow(ax, 10.23, y0 + h / 2, 0.33, w=0.05)
+    ax.text(10.4, y0 + h + 0.22, "hết 300 s", ha="center", va="center", fontsize=11, color=GREY2)
+    ax.add_patch(FancyArrowPatch((9.27, y0 - 0.05), (4.87, y0 - 0.05), connectionstyle="arc3,rad=-0.16",
+                                 arrowstyle="-|>", mutation_scale=18, color=GOLD2, lw=3))
+    ax.text(7.07, 1.92, "lặp lại", ha="center", va="center", fontsize=12, weight="bold", color=GOLD2)
+
+    # ví dụ bước ④
+    ax.text(0.1, 1.55, "Ví dụ bước ④: mỗi test là một chuỗi lời gọi hàm", ha="left", va="center", fontsize=13,
+            weight="bold", color=GREY2)
+
+    def code(x, w, label, lines, fc=LIGHT, ec=GREY2):
+        _rbox(ax, x, 0.1, w, 1.05, fc, ec, lw=2, r=0.08)
+        ax.text(x + 0.12, 0.98, label, ha="left", va="center", fontsize=10, color=GREY2)
+        ax.text(x + 0.12, 0.5, "\n".join(lines), ha="left", va="center", fontsize=12.5, color=INK, family=MONO,
+                linespacing=1.5)
+
+    code(0.1, 2.1, "test cha A", ['x = f("a")', "g(x)"])
+    ax.text(2.45, 0.62, "+", ha="center", va="center", fontsize=22, weight="bold", color=GREY2)
+    code(2.75, 2.1, "test cha B", ['y = f("")', "h(y)"])
+    _arrow(ax, 5.0, 0.62, 0.6, w=0.05)
+    ax.text(5.3, 0.95, "lai ghép", ha="center", va="center", fontsize=11, color=GOLD2, weight="bold")
+    code(6.1, 2.1, "test con", ['x = f("a")', "h(x)"], "#FFF4D6", GOLD2)
+    _arrow(ax, 8.35, 0.62, 0.6, w=0.05)
+    ax.text(8.65, 0.95, "đột biến", ha="center", va="center", fontsize=11, color=GOLD2, weight="bold")
+    code(9.45, 2.1, "test mới", ['x = f("")', "h(x)"], "#E6F6EF", GREEN2)
+    _save(fig, "method_pynguin.png")
+
+
+def llm_method():
+    """Slide 11: LLM đọc mã nguồn và viết test như người viết."""
+    from matplotlib.patches import Circle
+
+    fig, ax = _canvas(12.1, 3.6)
+    ax.text(2.15, 3.3, "Mã nguồn kèm mô tả", ha="center", va="center", fontsize=16, weight="bold", color=GREY2)
+    _rbox(ax, 0.1, 0.5, 4.1, 2.45, LIGHT, GREY2, lw=2.5, r=0.1)
+    ax.text(0.3, 1.72, 'def is_even(n):\n    """Return True if n is even."""\n    return n % 2 == 0', ha="left",
+            va="center", fontsize=11.5, color=INK, family=MONO, linespacing=1.8)
+    _arrow(ax, 4.3, 1.72, 0.55, w=0.08)
+    ax.add_patch(Circle((5.95, 1.72), 0.85, fc=RED2, ec="none"))
+    ax.text(5.95, 1.82, "LLM", ha="center", va="center", fontsize=24, weight="bold", color="white")
+    ax.text(5.95, 1.35, "đọc hiểu", ha="center", va="center", fontsize=13, color="white")
+    ax.text(5.95, 0.4, "hiểu ý nghĩa của hàm", ha="center", va="center", fontsize=13, weight="bold", color=RED2)
+    _arrow(ax, 6.95, 1.72, 0.55, w=0.08)
+    ax.text(9.75, 3.3, "Test như người viết", ha="center", va="center", fontsize=16, weight="bold", color=GREEN2)
+    _rbox(ax, 7.6, 0.5, 4.4, 2.45, "#E6F6EF", GREEN2, lw=2.5, r=0.1)
+    ax.text(7.8, 1.72, "def test_is_even_zero():\n    assert is_even(0) is True\n\n"
+            "def test_is_even_negative_odd():\n    assert is_even(-3) is False",
+            ha="left", va="center", fontsize=12, color=INK, family=MONO, linespacing=1.6)
+    _save(fig, "method_llm.png")
 
 
 def metric_icons():
@@ -337,11 +383,136 @@ def oracle_icon():
     _save(fig, "oracle_validates_bug.png")
 
 
+# ----------------------------------------------------------------------------
+# Hình minh họa cho slide "Tại sao phải có unit test" và "Tại sao viết unit test bằng tay khó khăn"
+GREEN_TINT, RED_TINT = "#E6F6EF", "#FBD5D5"
+
+
+def project_without_tests():
+    """Sửa logic một hàm có thể làm hàm khác gọi đến nó cho kết quả sai."""
+    from matplotlib.patches import Rectangle
+
+    fig, ax = _canvas(12.1, 3.8)
+
+    # hàm bị sửa
+    _rbox(ax, 0.1, 0.7, 5.0, 2.2, LIGHT, GOLD2, lw=3, r=0.1)
+    ax.text(2.6, 3.35, "Hàm bị sửa", ha="center", va="center", fontsize=17, weight="bold", color=GOLD2)
+    ax.text(0.35, 2.4, "def get_price(item):", ha="left", va="center", fontsize=15, color=INK, family=MONO)
+    ax.add_patch(Rectangle((0.13, 1.55), 4.94, 0.5, fc=RED_TINT, ec="none"))
+    ax.add_patch(Rectangle((0.13, 0.95), 4.94, 0.5, fc="#CFEFE0", ec="none"))
+    ax.text(0.35, 1.8, "-   return item.price", ha="left", va="center", fontsize=15, color=RED2, family=MONO)
+    ax.text(0.35, 1.2, "+   return item.price * 1.1", ha="left", va="center", fontsize=15, color="#007a5a",
+            family=MONO)
+
+    # hàm gọi đến hàm bị sửa
+    _arrow(ax, 5.2, 1.8, 0.55, w=0.08)
+    _rbox(ax, 5.85, 0.7, 3.9, 2.2, "white", GREY2, lw=3, r=0.1)
+    ax.text(7.8, 3.35, "Hàm gọi đến nó", ha="center", va="center", fontsize=17, weight="bold", color=GREY2)
+    ax.text(6.05, 1.8, "def total(cart):\n    return sum(get_price(i)\n               for i in cart)",
+            ha="left", va="center", fontsize=14, color=INK, family=MONO, linespacing=1.7)
+
+    # kết quả sai
+    _arrow(ax, 9.85, 1.8, 0.5, w=0.08)
+    _rbox(ax, 10.45, 0.95, 1.6, 1.7, RED2, RED2, r=0.1)
+    ax.text(11.25, 1.8, "✗ Sai\n110 thay\nvì 100", ha="center", va="center", fontsize=15, weight="bold",
+            color="white", linespacing=1.4)
+    _save(fig, "project_without_tests.png")
+
+
+def unit_test_definition():
+    """Unit test là gì: một đoạn code nhỏ gọi hàm và so kết quả với kỳ vọng."""
+    fig, ax = _canvas(12.1, 3.6)
+    _rbox(ax, 0.1, 0.9, 4.0, 1.7, LIGHT, GREY2, lw=2.5, r=0.1)
+    ax.text(2.1, 3.1, "Hàm cần kiểm tra", ha="center", va="center", fontsize=16, weight="bold", color=GREY2)
+    ax.text(0.35, 1.75, "def is_adult(age):\n    return age >= 18", ha="left", va="center", fontsize=15,
+            color=INK, family=MONO, linespacing=1.6)
+    _rbox(ax, 4.9, 0.9, 4.2, 1.7, "#FFF4D6", GOLD2, lw=2.5, r=0.1)
+    ax.text(7.0, 3.1, "Unit test", ha="center", va="center", fontsize=16, weight="bold", color=GOLD2)
+    ax.text(5.1, 1.75, "def test_is_adult():\n    assert is_adult(18) is True", ha="left", va="center",
+            fontsize=13.5, color=INK, family=MONO, linespacing=1.6)
+    _arrow(ax, 4.85, 1.75, -0.7, w=0.07)
+    ax.text(4.5, 1.4, "gọi hàm", ha="center", va="center", fontsize=12, color=GREY2)
+    _arrow(ax, 9.2, 1.65, 0.65, w=0.07)
+    _rbox(ax, 9.95, 1.9, 2.05, 1.0, GREEN2, GREEN2, r=0.1)
+    ax.text(10.975, 2.4, "✓ PASS\nđúng kỳ vọng", ha="center", va="center", fontsize=14, weight="bold",
+            color="white", linespacing=1.3)
+    _rbox(ax, 9.95, 0.4, 2.05, 1.0, RED2, RED2, r=0.1)
+    ax.text(10.975, 0.9, "✗ FAIL\nlệch kỳ vọng", ha="center", va="center", fontsize=14, weight="bold",
+            color="white", linespacing=1.3)
+    ax.text(10.975, 1.65, "hoặc", ha="center", va="center", fontsize=13, color=GREY2)
+    _save(fig, "unit_test_definition.png")
+
+
+def manual_difficulty_icons():
+    """Ba hình cho slide 'Tại sao viết unit test bằng tay khó khăn'."""
+    from matplotlib.patches import Rectangle
+
+    # 1. Nhiều nhánh -> mỗi nhánh cần ít nhất một test
+    fig, ax = _canvas(3.7, 2.2)
+    ax.text(0.1, 2.0, "toolz.itertoolz: 180 nhánh", ha="left", va="center", fontsize=11, weight="bold", color=GREY2)
+
+    def node(x, y):
+        from matplotlib.patches import Polygon
+        ax.add_patch(Polygon([[x - 0.3, y], [x, y + 0.2], [x + 0.3, y], [x, y - 0.2]], fc="white", ec=GREY2, lw=2))
+
+    for (x1, y1), (x2, y2) in [((1.85, 1.6), (0.9, 1.05)), ((1.85, 1.6), (2.8, 1.05)),
+                               ((0.9, 1.05), (0.45, 0.54)), ((0.9, 1.05), (1.35, 0.54)),
+                               ((2.8, 1.05), (2.35, 0.54)), ((2.8, 1.05), (3.25, 0.54))]:
+        ax.plot([x1, x2], [y1 - 0.2, y2 + 0.2 if y2 > 0.6 else y2], color=GREY2, lw=2, zorder=1)
+    node(1.85, 1.6)
+    node(0.9, 1.05)
+    node(2.8, 1.05)
+    for x in (0.45, 1.35, 2.35, 3.25):
+        _rbox(ax, x - 0.33, 0.2, 0.66, 0.34, GREEN_TINT, GREEN2, lw=1.8, r=0.05)
+        ax.text(x, 0.37, "test", ha="center", va="center", fontsize=10.5, color=INK, family=MONO)
+    ax.text(3.55, 1.6, "…", ha="center", va="center", fontsize=18, color=GREY2)
+    _save(fig, "manual_branches.png")
+
+    # 2. Phải nghĩ ra nhiều trường hợp đầu vào
+    fig, ax = _canvas(3.7, 2.2)
+    ax.text(1.85, 2.0, "f(x): cần thử những đầu vào nào?", ha="center", va="center", fontsize=11.5,
+            weight="bold", color=GREY2)
+    chips = [('""', True), ("None", True), ("0", True), ("-1", False), ('"\\n"', False), ("10**9", False)]
+    for i, (t, thought) in enumerate(chips):
+        x = 0.2 + (i % 3) * 1.15
+        y = 1.15 - (i // 3) * 0.75
+        ax.add_patch(FancyBboxPatch((x, y), 1.0, 0.5, boxstyle="round,pad=0,rounding_size=0.08",
+                                    fc=GREEN_TINT if thought else "white", ec=GREEN2 if thought else GOLD2,
+                                    lw=2, ls="-" if thought else (0, (3, 2))))
+        ax.text(x + 0.5, y + 0.25, t, ha="center", va="center", fontsize=12.5, color=INK, family=MONO)
+        if not thought:
+            ax.text(x + 0.87, y + 0.36, "?", ha="center", va="center", fontsize=12, weight="bold", color=GOLD2)
+    _save(fig, "manual_cases.png")
+
+    # 3. Code đổi thì test phải sửa theo
+    fig, ax = _canvas(3.7, 2.2)
+    _rbox(ax, 0.1, 0.55, 1.45, 1.1, LIGHT, GREY2, r=0.08)
+    ax.add_patch(Rectangle((0.12, 1.1), 1.41, 0.28, fc=RED_TINT, ec="none"))
+    ax.add_patch(Rectangle((0.12, 0.78), 1.41, 0.28, fc="#CFEFE0", ec="none"))
+    ax.text(0.18, 1.24, "- x > 0", ha="left", va="center", fontsize=10.5, color=RED2, family=MONO)
+    ax.text(0.18, 0.92, "+ x >= 0", ha="left", va="center", fontsize=10.5, color="#007a5a", family=MONO)
+    ax.text(0.82, 1.52, "code đổi", ha="center", va="center", fontsize=9.5, color=GREY2)
+    _arrow(ax, 1.62, 1.1, 0.3, w=0.07)
+    ax.text(2.75, 2.02, "test phải sửa theo", ha="center", va="center", fontsize=11, weight="bold", color=GOLD2)
+    for i in range(4):
+        y = 1.55 - i * 0.43
+        bad = i < 3
+        _rbox(ax, 2.0, y - 0.15, 1.6, 0.34, RED_TINT if bad else GREEN_TINT, RED2 if bad else GREEN2, lw=1.8, r=0.05)
+        ax.text(2.12, y + 0.02, f"test_{i + 1}", ha="left", va="center", fontsize=10.5, color=INK, family=MONO)
+        ax.text(3.45, y + 0.02, "✗" if bad else "✓", ha="center", va="center", fontsize=11, weight="bold",
+                color=RED2 if bad else GREEN2)
+    _save(fig, "manual_maintenance.png")
+
+
 if __name__ == "__main__":
     pipeline()
     story()
     problem_icons()
     difficulty_icons()
-    method_icons()
+    pynguin_algorithm()
+    llm_method()
     metric_icons()
     oracle_icon()
+    project_without_tests()
+    unit_test_definition()
+    manual_difficulty_icons()

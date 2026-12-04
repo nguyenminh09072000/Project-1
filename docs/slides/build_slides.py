@@ -299,26 +299,40 @@ def build(template: Path, out: Path):
     # 4. Chuyển phần
     reg(4, divider_slide(prs, "Đặt vấn đề"))
 
-    # 5. Tác vụ
-    s = reg(5, content_slide(prs, "Tác vụ: sinh unit test"))
-    problems = [("problem_regression.png", "Sửa code có thể làm hỏng phần đang chạy tốt (lỗi hồi quy)"),
-                ("problem_no_test.png", "Không có test thì không biết sửa có hỏng gì không"),
-                ("problem_time.png", "Viết test tay tốn thời gian, nhiều dự án thiếu test")]
-    for i, (img, cap) in enumerate(problems):
+    # 5. Vấn đề khi dự án không có unit test
+    s = reg(5, content_slide(prs, "Vấn đề khi dự án không có unit test"))
+    picture(s, FIG / "project_without_tests.png", 12.1, 1.6, x=L, name="Dự án không có unit test")
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.65, W, 0.95, RED, [
+        para("Sửa một chỗ, hỏng chỗ khác, không ai biết cho đến khi người dùng gặp lỗi", size=24, bold=True,
+             color=WHITE, align=PP_ALIGN.CENTER, after=0)], margin=0.3, name="Vấn đề")
+
+    # 6. Unit test là gì
+    s = reg(6, content_slide(prs, "Unit test là gì"))
+    picture(s, FIG / "unit_test_definition.png", 12.1, 1.45, x=L, name="Unit test là gì")
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.5, W, 1.05, RED, [
+        para("Đoạn code nhỏ kiểm tra từng hàm riêng lẻ, chạy lại sau mỗi lần sửa code", size=24, bold=True,
+             color=WHITE, align=PP_ALIGN.CENTER, after=0)], margin=0.3, name="Định nghĩa")
+
+    # 7. Tại sao viết unit test bằng tay khó khăn
+    s = reg(7, content_slide(prs, "Tại sao viết unit test bằng tay khó khăn"))
+    hard = [("manual_branches.png", "Module lớn có hàng trăm nhánh, mỗi nhánh cần test"),
+            ("manual_cases.png", "Phải nghĩ ra nhiều trường hợp: biên, rỗng, ngoại lệ"),
+            ("manual_maintenance.png", "Code đổi thì test phải sửa theo, nên dễ bị bỏ qua")]
+    for i, (img, cap) in enumerate(hard):
         x = L + i * 4.1
-        card(s, x, 1.4, 3.93, 3.55, None, name=f"Vấn đề {i + 1}")
+        card(s, x, 1.4, 3.93, 3.55, None, name=f"Khó khăn viết tay {i + 1}")
         pic = s.shapes.add_picture(str(FIG / img), Inches(x + 0.115), Inches(1.5), width=Inches(3.7))
-        pic.name = f"Hình vấn đề {i + 1}"
+        pic.name = f"Hình viết tay {i + 1}"
         textbox(s, x + 0.15, 3.75, 3.63, 1.15, [para(cap, size=20, align=PP_ALIGN.CENTER, after=0)],
-                anchor=MSO_ANCHOR.MIDDLE, name=f"Mô tả vấn đề {i + 1}")
+                anchor=MSO_ANCHOR.MIDDLE, name=f"Mô tả viết tay {i + 1}")
     shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.2, W, 1.35, RED, [
         para([("Giải pháp:  ", {"color": GOLD}), ("sinh unit test tự động", {})], size=30, bold=True,
              color=WHITE, align=PP_ALIGN.CENTER, after=4),
         para("Cho mã nguồn, ra bộ test chạy được", size=22, color=WHITE, align=PP_ALIGN.CENTER, after=0)],
         margin=0.3, name="Giải pháp")
 
-    # 6. Khó khăn và mục tiêu
-    s = reg(6, content_slide(prs, "Khó khăn và mục tiêu"))
+    # 8. Khó khăn và mục tiêu
+    s = reg(8, content_slide(prs, "Khó khăn của sinh test tự động và mục tiêu"))
     diffs = [("difficulty_coverage_bug.png", "Coverage cao nhưng không bắt được lỗi"),
              ("difficulty_readability.png", "Test khó đọc, khó bảo trì"),
              ("difficulty_slow_unstable.png", "Chậm và không ổn định")]
@@ -332,33 +346,31 @@ def build(template: Path, out: Path):
                 anchor=MSO_ANCHOR.MIDDLE, name=f"Mô tả khó khăn {i + 1}")
     shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 4.7, W, 1.85, RED, [
         para("Mục tiêu", size=22, bold=True, color=GOLD, after=6),
-        para("Đánh giá LLM (Claude Haiku 5.5) có giải quyết được các khó khăn này không, "
+        para("Đánh giá LLM có giải quyết được các khó khăn này không, "
              "và LLM gặp khó khăn gì khi dùng trong thực tế", size=24, color=WHITE, after=0)],
         margin=0.3, name="Mục tiêu")
 
-    # 7. Chuyển phần
-    reg(7, divider_slide(prs, "Khảo sát phương pháp"))
+    # 9. Chuyển phần
+    reg(9, divider_slide(prs, "Khảo sát phương pháp"))
 
-    # 8. Phương pháp hiện có
-    s = reg(8, content_slide(prs, "Các phương pháp hiện có"))
-    methods = [("Pynguin (tìm kiếm tiến hóa)", "method_pynguin.png",
-                "Miễn phí, chạy trên máy, coverage cao", "Test khó đọc, bắt lỗi yếu"),
-               ("LLM (Claude Haiku 5.5)", "method_llm.png",
-                "Hiểu ý nghĩa hàm, test dễ đọc", "Test có thể lỗi, tốn chi phí API")]
-    for i, (title, img, pro, con) in enumerate(methods):
-        x = L + i * 6.17
-        card(s, x, 1.4, 5.96, 4.5, None, name=title)
-        textbox(s, x + 0.2, 1.5, 5.56, 0.6, [para(title, size=24, bold=True, color=RED, after=0)],
-                anchor=MSO_ANCHOR.MIDDLE, name=f"Tên phương pháp {i + 1}")
-        pic = s.shapes.add_picture(str(FIG / img), Inches(x + 0.18), Inches(2.15), width=Inches(5.6))
-        pic.name = f"Hình phương pháp {i + 1}"
-        textbox(s, x + 0.25, 4.1, 5.5, 2.3, [
-            para([("Ưu  ", {"bold": True, "color": RED}), (pro, {})], size=22, after=14),
-            para([("Nhược  ", {"bold": True, "color": RED}), (con, {})], size=22, after=0)],
-            name=f"Ưu nhược {i + 1}")
+    # 10. Pynguin
+    s = reg(10, content_slide(prs, "Pynguin: sinh test bằng tìm kiếm tiến hóa"))
+    picture(s, FIG / "method_pynguin.png", 12.1, 1.3, x=L, name="Thuật toán Pynguin")
+    for i, (lab, txt) in enumerate([("Ưu  ", "Miễn phí, chạy trên máy, coverage cao"),
+                                    ("Nhược  ", "Test khó đọc, bắt lỗi yếu")]):
+        card(s, L + i * 6.17, 5.55, 5.96, 1.0, [para([(lab, {"bold": True, "color": RED}), (txt, {})],
+                                                    size=20, after=0)], anchor=MSO_ANCHOR.MIDDLE, name=lab.strip())
 
-    # 9. Dữ liệu và chỉ số
-    s = reg(9, content_slide(prs, "Dữ liệu và chỉ số đánh giá"))
+    # 11. LLM
+    s = reg(11, content_slide(prs, "LLM: đọc hiểu mã nguồn để viết test"))
+    picture(s, FIG / "method_llm.png", 12.1, 1.6, x=L, name="Cách LLM sinh test")
+    for i, (lab, txt) in enumerate([("Ưu  ", "Hiểu ý nghĩa hàm, test dễ đọc"),
+                                    ("Nhược  ", "Test có thể lỗi, tốn chi phí API")]):
+        card(s, L + i * 6.17, 5.55, 5.96, 1.0, [para([(lab, {"bold": True, "color": RED}), (txt, {})],
+                                                    size=20, after=0)], anchor=MSO_ANCHOR.MIDDLE, name=lab.strip())
+
+    # 12. Dữ liệu và chỉ số
+    s = reg(12, content_slide(prs, "Dữ liệu và chỉ số đánh giá"))
     card(s, L, 1.4, 5.5, 5.1, [
         para("Dữ liệu", size=28, bold=True, color=RED, after=10),
         para("8 module của 4 thư viện Python mã nguồn mở", size=22, after=18),
@@ -377,8 +389,8 @@ def build(template: Path, out: Path):
         textbox(s, 9.05, y, 3.6, 1.25, [para(lab, size=24, bold=True, after=0)],
                 anchor=MSO_ANCHOR.MIDDLE, name=lab)
 
-    # 10. Baseline Pynguin
-    s = reg(10, content_slide(prs, "Baseline Pynguin: coverage cao, kiểm tra yếu"))
+    # 13. Baseline Pynguin
+    s = reg(13, content_slide(prs, "Baseline Pynguin: coverage cao, kiểm tra yếu"))
     stats = [("94,6%", "Line", False), ("89,1%", "Branch", False), ("56,9%", "Mutation", True)]
     for i, (v, lab, hi) in enumerate(stats):
         y = 1.5 + i * 1.62
@@ -396,18 +408,18 @@ def build(template: Path, out: Path):
               (", biến ", {}), ("var_N", {"font": "Consolas", "bold": True, "color": RED})],
              size=24, after=0)], name="Chú thích")
 
-    # 11. Chuyển phần
-    reg(11, divider_slide(prs, "Cài đặt và thử nghiệm"))
+    # 14. Chuyển phần
+    reg(14, divider_slide(prs, "Cài đặt và thử nghiệm"))
 
-    # 12. Pipeline
-    s = reg(12, content_slide(prs, "Pipeline LLM"))
+    # 15. Pipeline
+    s = reg(15, content_slide(prs, "Pipeline LLM"))
     picture(s, FIG / "pipeline.png", 12.0, 1.55, name="Pipeline 4 giai đoạn")
     textbox(s, L, 5.5, W, 0.8, [
         para("Claude Haiku 5.5 · effort medium · 3 lần lặp", size=28, bold=True, color=RED,
              align=PP_ALIGN.CENTER, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Cấu hình")
 
-    # 13. Test LLM có lỗi
-    s = reg(13, content_slide(prs, "Khó khăn mới: test do LLM sinh có lỗi"))
+    # 16. Test LLM có lỗi
+    s = reg(16, content_slide(prs, "Khó khăn mới: test do LLM sinh có lỗi"))
     card(s, L, 1.5, 4.6, 3.4, [
         para("0,5%", size=66, bold=True, color=RED, after=0),
         para("test fail ngay (21 / 4575)", size=24, after=0)],
@@ -423,15 +435,15 @@ def build(template: Path, out: Path):
         para("→  Chạy test, đưa lỗi lại cho model sửa", size=28, bold=True, color=WHITE, after=0)],
         margin=0.3, name="Cách xử lý")
 
-    # 14. Chuyển phần
-    reg(14, divider_slide(prs, "Kết quả thực nghiệm"))
+    # 17. Chuyển phần
+    reg(17, divider_slide(prs, "Kết quả thực nghiệm"))
 
-    # 15. Kết quả tổng hợp
-    s = reg(15, content_slide(prs, "Kết quả tổng hợp"))
+    # 18. Kết quả tổng hợp
+    s = reg(18, content_slide(prs, "Kết quả tổng hợp"))
     picture(s, DOCS_FIG / "overall.png", 11.4, 1.3, name="Biểu đồ kết quả tổng hợp")
 
-    # 16. Từng vòng phản hồi
-    s = reg(16, content_slide(prs, "Mỗi vòng phản hồi đóng góp gì"))
+    # 19. Từng vòng phản hồi
+    s = reg(19, content_slide(prs, "Mỗi vòng phản hồi đóng góp gì"))
     cells = [
         ("Sửa lỗi", "Cứu 2 file hỏng, không tăng chất lượng trung bình", False),
         ("Coverage", "Line, branch lên 100%", False),
@@ -488,8 +500,8 @@ def build(template: Path, out: Path):
             dl.font.size = Pt(13)
             dl.font.color.rgb = color
 
-    # 17. Chi phí, thời gian, độ ổn định
-    s = reg(17, content_slide(prs, "Chi phí, thời gian, độ ổn định"))
+    # 20. Chi phí, thời gian, độ ổn định
+    s = reg(20, content_slide(prs, "Chi phí, thời gian, độ ổn định"))
     table(s, L, 1.6, [5.2, 3.4, 3.53], [
         ["", "Pynguin", "LLM (+ coverage)"],
         ["Thời gian / module", "370 s", "163 s"],
@@ -499,8 +511,8 @@ def build(template: Path, out: Path):
         row_h=0.9, header_h=0.7, size=24, bold_first_col=True,
         align_cols={1: PP_ALIGN.CENTER, 2: PP_ALIGN.CENTER}, name="Bảng chi phí")
 
-    # 18. Oracle
-    s = reg(18, content_slide(prs, "Khó khăn lớn nhất: oracle"))
+    # 21. Oracle
+    s = reg(21, content_slide(prs, "Khó khăn lớn nhất: oracle"))
     picture(s, DOCS_FIG / "bugs.png", 8.3, 1.5, x=L, name="Số phận của bug")
     card(s, 9.2, 1.4, 3.53, 5.1, None, name="Hợp thức hóa")
     pic = s.shapes.add_picture(str(FIG / "oracle_validates_bug.png"), Inches(9.28), Inches(1.5), width=Inches(3.4))
@@ -509,8 +521,8 @@ def build(template: Path, out: Path):
         para("20 bug một dòng cài vào 5 module", size=22, bold=True, color=RED, align=PP_ALIGN.CENTER, after=0)],
         anchor=MSO_ANCHOR.MIDDLE, name="Số bug")
 
-    # 19. Ví dụ hợp thức hóa
-    s = reg(19, content_slide(prs, "Ví dụ: test hợp thức hóa bug"))
+    # 22. Ví dụ hợp thức hóa
+    s = reg(22, content_slide(prs, "Ví dụ: test hợp thức hóa bug"))
     textbox(s, L, 1.3, W, 0.6, [para([
         ("is_full_string", {"font": "Consolas", "bold": True, "color": RED}),
         (" bị đổi ", {}), ("and", {"font": "Consolas", "bold": True}),
@@ -526,12 +538,12 @@ def build(template: Path, out: Path):
         "def test_is_full_string_false_for_empty_blank_or_non_string(value):",
         "    assert is_full_string(value) is False"], size=18, name="Test tin vào tài liệu")
 
-    # 20. Hành trình
-    s = reg(20, content_slide(prs, "Hành trình: khó khăn → insight"))
+    # 23. Hành trình
+    s = reg(23, content_slide(prs, "Hành trình: khó khăn → insight"))
     picture(s, FIG / "story.png", 11.0, 1.4, name="Khó khăn, cách xử lý, kết quả")
 
-    # 21. Ưu và nhược
-    s = reg(21, content_slide(prs, "Ưu và nhược của LLM sinh unit test"))
+    # 24. Ưu và nhược
+    s = reg(24, content_slide(prs, "Ưu và nhược của LLM sinh unit test"))
     table(s, L, 1.5, [6.0, 6.13], [
         ["Ưu", "Nhược"],
         ["Mutation score cao (90,8% so với 56,9%)", "Test có thể lỗi, mất cả file"],
@@ -540,11 +552,11 @@ def build(template: Path, out: Path):
         ["Nhanh hơn trên cùng máy", "Mã gửi ra ngoài, test chạy không sandbox"]],
         row_h=1.0, header_h=0.7, size=22, name="Bảng ưu nhược")
 
-    # 22. Chuyển phần
-    reg(22, divider_slide(prs, "Kết luận"))
+    # 25. Chuyển phần
+    reg(25, divider_slide(prs, "Kết luận"))
 
-    # 23. Kết luận
-    s = reg(23, content_slide(prs, "Kết luận"))
+    # 26. Kết luận
+    s = reg(26, content_slide(prs, "Kết luận"))
     cols = [
         ("Đóng góp", ["Pipeline LLM 4 giai đoạn và hệ thống đánh giá cùng thang đo cho LLM và Pynguin",
                       "Chỉ ra khó khăn khi dùng LLM sinh test: test lỗi, oracle"], True),
@@ -556,8 +568,8 @@ def build(template: Path, out: Path):
         paras += [para(b, size=20, color=WHITE if hi else DARK, bullet=True, after=10) for b in bl]
         card(s, x, 1.5, 3.93, 4.3, paras, fill=RED if hi else CARD, name=h)
 
-    # 24. Hỏi đáp
-    s = reg(24, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
+    # 27. Hỏi đáp
+    s = reg(27, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
     textbox(s, 6.13, 2.45, 6.7, 2.6, [para("Cảm ơn thầy cô đã lắng nghe", size=48, bold=True, color=RED, after=0)],
             anchor=MSO_ANCHOR.MIDDLE, name="Cảm ơn")
     add_slide_number(s)

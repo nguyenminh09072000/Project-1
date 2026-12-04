@@ -5,7 +5,7 @@ Bản nháp nội dung slide. Mỗi slide có hai phần:
 - **Trên slide:** nội dung hiển thị, giữ tối giản.
 - **Ghi chú:** nội dung nói chi tiết, bám đúng những gì có trên slide.
 
-Thời lượng dự kiến: **19,5 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
+Thời lượng dự kiến: **20 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
 
 Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặp khó khăn mới (test lỗi, oracle) → cách xử lý → insight khi dùng LLM sinh test trong project thực tế.
 
@@ -15,46 +15,29 @@ Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặ
 | 2 | Phân công | 0,5 |
 | 3 | Bố cục bài trình bày | 0,5 |
 | 4 | Chuyển phần: Đặt vấn đề | – |
-| 5 | Tác vụ sinh unit test | 1 |
-| 6 | Khó khăn và mục tiêu | 1 |
-| 7 | Chuyển phần: Khảo sát phương pháp | – |
-| 8 | Các phương pháp hiện có | 1 |
-| 9 | Dữ liệu và chỉ số đánh giá | 1 |
-| 10 | Baseline Pynguin | 1,5 |
-| 11 | Chuyển phần: Cài đặt và thử nghiệm | – |
-| 12 | Pipeline LLM và cấu hình | 1,5 |
-| 13 | Test do LLM sinh có lỗi | 1,5 |
-| 14 | Chuyển phần: Kết quả thực nghiệm | – |
-| 15 | Kết quả tổng hợp | 1,5 |
-| 16 | Đóng góp từng vòng, kiểm định | 1,5 |
-| 17 | Chi phí, thời gian, độ ổn định | 1 |
-| 18 | Thí nghiệm cài bug (oracle) | 1,5 |
-| 19 | Ví dụ test hợp thức hóa bug | 1 |
-| 20 | Hành trình khó khăn → insight | 1 |
-| 21 | Ưu và nhược của LLM | 1 |
-| 22 | Chuyển phần: Kết luận | – |
-| 23 | Kết luận | 1 |
-| 24 | Hỏi đáp | – |
-
----:|---|---:|
-| 1 | Tên đề tài | 0,5 |
-| 2 | Phân công | 1 |
-| 3 | Tác vụ sinh unit test | 1 |
-| 4 | Khó khăn và mục tiêu | 1 |
-| 5 | Các phương pháp hiện có | 1 |
-| 6 | Dữ liệu và chỉ số đánh giá | 1 |
-| 7 | Baseline Pynguin | 1,5 |
-| 8 | Pipeline LLM và cấu hình | 1,5 |
-| 9 | Test do LLM sinh có lỗi | 1,5 |
-| 10 | Kết quả tổng hợp | 1,5 |
-| 11 | Đóng góp từng vòng, kiểm định | 1,5 |
-| 12 | Chi phí, thời gian, độ ổn định | 1 |
-| 13 | Thí nghiệm cài bug (oracle) | 1,5 |
-| 14 | Ví dụ test hợp thức hóa bug | 1 |
-| 15 | Hành trình khó khăn → insight | 1 |
-| 16 | Ưu và nhược của LLM | 1 |
-| 17 | Kết luận | 1 |
-| 18 | Hỏi đáp | – |
+| 5 | Vấn đề khi dự án không có unit test | 1 |
+| 6 | Unit test là gì | 0,5 |
+| 7 | Tại sao viết unit test bằng tay khó khăn | 1 |
+| 8 | Khó khăn của sinh test tự động và mục tiêu | 1 |
+| 9 | Chuyển phần: Khảo sát phương pháp | – |
+| 10 | Pynguin: sinh test bằng tìm kiếm tiến hóa | 1 |
+| 11 | LLM: đọc hiểu mã nguồn để viết test | 0,5 |
+| 12 | Dữ liệu và chỉ số đánh giá | 1 |
+| 13 | Baseline Pynguin | 0,5 |
+| 14 | Chuyển phần: Cài đặt và thử nghiệm | – |
+| 15 | Pipeline LLM và cấu hình | 1,5 |
+| 16 | Test do LLM sinh có lỗi | 1,5 |
+| 17 | Chuyển phần: Kết quả thực nghiệm | – |
+| 18 | Kết quả tổng hợp | 1,5 |
+| 19 | Đóng góp từng vòng, kiểm định | 1,5 |
+| 20 | Chi phí, thời gian, độ ổn định | 1 |
+| 21 | Thí nghiệm cài bug (oracle) | 1,5 |
+| 22 | Ví dụ test hợp thức hóa bug | 1 |
+| 23 | Hành trình khó khăn → insight | 0,5 |
+| 24 | Ưu và nhược của LLM | 1 |
+| 25 | Chuyển phần: Kết luận | – |
+| 26 | Kết luận | 1 |
+| 27 | Hỏi đáp | – |
 
 ---
 
@@ -136,28 +119,69 @@ Phân công theo mảng kỹ thuật của project, mỗi người đều có ph
 
 ---
 
-## Slide 5. Tác vụ: sinh unit test
+## Slide 5. Vấn đề khi dự án không có unit test
+
+**Trên slide**
+
+Hình minh họa bằng code: sửa logic của một hàm làm hàm khác gọi đến nó cho kết quả sai:
+
+- **Hàm bị sửa:** `get_price(item)` đổi từ `return item.price` thành `return item.price * 1.1`
+- **Hàm gọi đến nó:** `total(cart)` dùng `get_price` để cộng tổng tiền
+- **Kết quả:** sai, 110 thay vì 100
+
+Dòng dưới: Sửa một chỗ, hỏng chỗ khác, không ai biết cho đến khi người dùng gặp lỗi
+
+**Ghi chú** (1 phút)
+
+- Ví dụ trên chỉ để minh họa cho một dự án bình thường: các hàm gọi lẫn nhau.
+- Lập trình viên sửa logic của `get_price`, ví dụ để thêm 10% thuế. Hàm `total` gọi `get_price` nên kết quả cũng đổi theo: tổng tiền là 110 thay vì 100. Đây gọi là lỗi hồi quy: sửa một chỗ làm hỏng phần đang chạy tốt.
+- Dự án không có unit test nên không có gì chạy lại để kiểm tra, không ai biết lỗi đang tồn tại.
+- Lỗi chỉ lộ ra khi người dùng gặp, lúc đó đã muộn và khó tìm nguyên nhân.
+
+---
+
+## Slide 6. Unit test là gì
+
+**Trên slide**
+
+Hình minh họa một ví dụ cụ thể:
+
+- **Hàm cần kiểm tra:** `is_adult(age)` trả về `age >= 18`
+- **Unit test:** `assert is_adult(18) is True`, gọi hàm rồi so kết quả với kỳ vọng
+- **Kết quả:** PASS (đúng kỳ vọng) hoặc FAIL (lệch kỳ vọng)
+
+Dòng dưới: Đoạn code nhỏ kiểm tra từng hàm riêng lẻ, chạy lại sau mỗi lần sửa code
+
+**Ghi chú** (0,5 phút)
+
+- Unit test là một đoạn code nhỏ, kiểm tra từng hàm hoặc module nhỏ riêng lẻ.
+- Cách hoạt động: gọi hàm với một đầu vào, rồi so kết quả với kết quả mong đợi. Khớp thì PASS, lệch thì FAIL.
+- Chạy lại bộ unit test sau mỗi lần sửa code, test FAIL sẽ chỉ ra ngay hàm nào bị hỏng, nên lỗi hồi quy ở slide trước được phát hiện trước khi người dùng gặp.
+
+---
+
+## Slide 7. Tại sao viết unit test bằng tay khó khăn
 
 **Trên slide**
 
 Ba hình minh họa ở hàng trên, mỗi hình kèm một dòng mô tả:
 
-1. Cửa sổ code có một dòng lỗi: sửa code có thể làm hỏng phần đang chạy tốt (lỗi hồi quy)
-2. Danh sách kiểm tra trống, dấu hỏi: không có test thì không biết sửa có hỏng gì không
-3. Đồng hồ: viết test tay tốn thời gian, nhiều dự án thiếu test
+1. Cây điều kiện với nhiều nhánh, mỗi nhánh một test: module lớn có hàng trăm nhánh, mỗi nhánh cần test
+2. Các đầu vào `""`, `None`, `0` đã nghĩ ra và `-1`, `"\n"`, `10**9` còn dấu hỏi: phải nghĩ ra nhiều trường hợp (biên, rỗng, ngoại lệ)
+3. Code đổi, ba trong bốn test chuyển đỏ: code đổi thì test phải sửa theo, nên dễ bị bỏ qua
 
 Hàng dưới: **Giải pháp:** sinh unit test tự động. Cho mã nguồn, ra bộ test chạy được
 
 **Ghi chú** (1 phút)
 
-- **Vấn đề:** phần mềm liên tục được sửa và mở rộng. Mỗi lần sửa có thể vô tình làm hỏng phần đang chạy tốt, gọi là lỗi hồi quy. Nếu không có test, lỗi này chỉ lộ ra khi người dùng gặp.
-- **Unit test** kiểm tra từng hàm hoặc module nhỏ riêng lẻ. Sau mỗi lần sửa code, chạy bộ unit test sẽ cho biết ngay phần nào bị hỏng.
-- Nhưng viết tay đầy đủ rất tốn thời gian: một module như `toolz.itertoolz` dài 1058 dòng, 363 câu lệnh, 180 nhánh. Vì vậy nhiều dự án thiếu test hoặc test không đủ.
+- **Module lớn:** một module như `toolz.itertoolz` dài 1058 dòng, 363 câu lệnh, 180 nhánh. Mỗi nhánh cần ít nhất một test nên phải viết rất nhiều test.
+- **Nhiều trường hợp:** với mỗi hàm, người viết phải tự nghĩ ra đầu vào biên, chuỗi rỗng, `None`, ngoại lệ. Những trường hợp ít gặp dễ bị bỏ sót.
+- **Bảo trì:** code đổi thì phải sửa test theo. Vì tốn công như vậy, nhiều dự án thiếu test hoặc test không đủ.
 - **Giải pháp:** sinh unit test tự động, đầu vào là mã nguồn, đầu ra là file test chạy được.
 
 ---
 
-## Slide 6. Khó khăn và mục tiêu
+## Slide 8. Khó khăn của sinh test tự động và mục tiêu
 
 **Trên slide**
 
@@ -167,20 +191,21 @@ Ba hình minh họa ở hàng trên, mỗi hình kèm một dòng mô tả:
 2. Test sinh ra với `test_0`, `var_0`, `var_1` kèm dấu hỏi: test khó đọc, khó bảo trì
 3. Đồng hồ 370 s và kết quả ba lần chạy khác nhau: chậm và không ổn định
 
-Hàng dưới: **Mục tiêu:** đánh giá LLM (Claude Haiku 5.5) có giải quyết được các khó khăn này không, và LLM gặp khó khăn gì khi dùng trong thực tế
+Hàng dưới: **Mục tiêu:** đánh giá LLM có giải quyết được các khó khăn này không, và LLM gặp khó khăn gì khi dùng trong thực tế
 
 **Ghi chú** (1 phút)
 
+- Ba khó khăn dưới đây là của công cụ sinh test tự động truyền thống, không phải của việc viết test thủ công (đã nêu ở slide trước).
 - **Khó khăn 1:** công cụ truyền thống cho coverage cao nhưng test không thật sự kiểm tra, nên bug vẫn lọt qua.
 - **Khó khăn 2:** test sinh ra có tên `test_0`, biến `var_0`, khó đọc và khó bảo trì.
 - **Khó khăn 3:** chạy lâu, kết quả thay đổi giữa các lần chạy.
 - **Mục tiêu và phạm vi:**
   - Không chỉ so sánh con số, mà còn tìm hiểu LLM gặp khó khăn gì (test lỗi, test sai oracle) và cách xử lý.
-  - Phạm vi: 8 module của 4 thư viện Python mã nguồn mở, một model (Haiku 5.5). Nhóm không khẳng định kết quả đúng cho mọi model hay mọi dự án.
+  - Phạm vi: 8 module của 4 thư viện Python mã nguồn mở, một model. Nhóm không khẳng định kết quả đúng cho mọi model hay mọi dự án.
 
 ---
 
-## Slide 7. Chuyển phần: Khảo sát phương pháp
+## Slide 9. Chuyển phần: Khảo sát phương pháp
 
 **Trên slide**
 
@@ -188,32 +213,54 @@ Hàng dưới: **Mục tiêu:** đánh giá LLM (Claude Haiku 5.5) có giải qu
 
 ---
 
-## Slide 8. Các phương pháp hiện có
+## Slide 10. Pynguin: sinh test bằng tìm kiếm tiến hóa
 
 **Trên slide**
 
-Hai thẻ cạnh nhau, mỗi thẻ có tên phương pháp, hình sơ đồ cách hoạt động, và dòng Ưu, Nhược:
+Hình sơ đồ thuật toán của Pynguin (DynaMOSA):
 
-- **Pynguin (tìm kiếm tiến hóa):** chuỗi lời gọi ngẫu nhiên → lai ghép, đột biến → test
-  - Ưu: miễn phí, chạy trên máy, coverage cao
-  - Nhược: test khó đọc, bắt lỗi yếu
-- **LLM (Claude Haiku 5.5):** mã nguồn → LLM đọc hiểu hàm → test
-  - Ưu: hiểu ý nghĩa hàm, test dễ đọc
-  - Nhược: test có thể lỗi, tốn chi phí API
+- Mã nguồn module → ① Tạo ngẫu nhiên các test → ② Chạy test, đo nhánh đã phủ → ③ Chọn test phủ nhánh mới → ④ Lai ghép, đột biến
+- Bước ④ quay lại bước ② (lặp lại), hết 300 s thì ra bộ test
+- Ví dụ bước ④: hai test cha `x = f("a"); g(x)` và `y = f(""); h(y)` lai ghép thành test con `x = f("a"); h(x)`, đột biến thành test mới `x = f(""); h(x)`
+
+Hàng dưới: **Ưu:** miễn phí, chạy trên máy, coverage cao. **Nhược:** test khó đọc, bắt lỗi yếu
 
 **Ghi chú** (1 phút)
 
-- **Pynguin 0.48** dùng thuật toán DynaMOSA. Nó tạo ngẫu nhiên chuỗi lời gọi hàm, lai ghép và đột biến để phủ thêm nhánh. Giá trị assert lấy từ kết quả chạy thực tế của code.
-  - Ưu: không tốn phí API, chạy hoàn toàn trên máy, 99,2% test pass ngay.
-  - Nhược: test khó đọc, mutation score thấp, thời gian không ổn định.
-- **LLM** đọc mã nguồn và viết test như người viết.
-  - Ưu: hiểu ý nghĩa hàm nên chọn đầu vào biên, đặt tên có nghĩa.
-  - Nhược: có thể sinh test sai cú pháp hoặc sai kỳ vọng, phải trả phí, và mã nguồn phải gửi ra dịch vụ bên ngoài.
+- **Pynguin 0.48** dùng thuật toán tìm kiếm tiến hóa DynaMOSA. Mục tiêu là phủ càng nhiều nhánh của module càng tốt.
+- ① Tạo ngẫu nhiên một tập test. Mỗi test là một chuỗi lời gọi hàm.
+- ② Chạy các test và đo xem nhánh nào đã được phủ.
+- ③ Chọn các test phủ được nhánh mới, giữ lại.
+- ④ Tạo test mới từ các test đã chọn bằng hai phép: lai ghép (ghép phần của hai test cha) và đột biến (đổi một giá trị hoặc một lời gọi). Ví dụ trên hình: test con lấy `f("a")` của cha A và `h(...)` của cha B, rồi đột biến đổi `"a"` thành `""`.
+- Lặp lại từ bước ② cho đến hết ngân sách 300 giây mỗi module. Giá trị assert được lấy từ kết quả chạy thực tế của code.
+- **Ưu:** không tốn phí API, chạy hoàn toàn trên máy, 99,2% test pass ngay, coverage cao.
+- **Nhược:** test khó đọc, mutation score thấp, thời gian không ổn định.
 - Ngoài ra còn các công cụ sinh test cho Java như EvoSuite, Randoop. Nhóm không chạy các công cụ này vì benchmark là mã Python.
 
 ---
 
-## Slide 9. Dữ liệu và chỉ số đánh giá
+## Slide 11. LLM: đọc hiểu mã nguồn để viết test
+
+**Trên slide**
+
+Hình minh họa cách LLM sinh test:
+
+- **Mã nguồn kèm mô tả:** `def is_even(n)` với docstring "Return True if n is even."
+- **LLM đọc hiểu**, hiểu ý nghĩa của hàm
+- **Test như người viết:** `test_is_even_zero` kiểm tra `is_even(0) is True`, `test_is_even_negative_odd` kiểm tra `is_even(-3) is False`
+
+Hàng dưới: **Ưu:** hiểu ý nghĩa hàm, test dễ đọc. **Nhược:** test có thể lỗi, tốn chi phí API
+
+**Ghi chú** (0,5 phút)
+
+- LLM nhận mã nguồn của module (kèm tên hàm và docstring) rồi viết file test như một người viết.
+- Vì hiểu ý nghĩa hàm nên LLM chọn được đầu vào biên (số 0, số âm), đặt tên test có nghĩa và assert giá trị cụ thể.
+- **Ưu:** hiểu ý nghĩa hàm, test dễ đọc.
+- **Nhược:** có thể sinh test sai cú pháp hoặc sai kỳ vọng, phải trả phí, và mã nguồn phải gửi ra dịch vụ bên ngoài.
+
+---
+
+## Slide 12. Dữ liệu và chỉ số đánh giá
 
 **Trên slide**
 
@@ -237,7 +284,7 @@ Hai thẻ cạnh nhau, mỗi thẻ có tên phương pháp, hình sơ đồ các
 
 ---
 
-## Slide 10. Baseline Pynguin: coverage cao, kiểm tra yếu
+## Slide 13. Baseline Pynguin: coverage cao, kiểm tra yếu
 
 **Trên slide**
 
@@ -254,7 +301,7 @@ def test_1():
 
 Tên test `test_N`, biến `var_N`
 
-**Ghi chú** (1,5 phút)
+**Ghi chú** (0,5 phút)
 
 - Pynguin chạy 300 giây tìm kiếm cho mỗi module, 3 seed khác nhau, trên 8 module.
 - Line coverage 94,6% và branch coverage 89,1% rất cao, nhưng mutation score chỉ 56,9%. Nhiều dòng được chạy qua nhưng không được kiểm tra.
@@ -265,7 +312,7 @@ Tên test `test_N`, biến `var_N`
 
 ---
 
-## Slide 11. Chuyển phần: Cài đặt và thử nghiệm
+## Slide 14. Chuyển phần: Cài đặt và thử nghiệm
 
 **Trên slide**
 
@@ -273,7 +320,7 @@ Tên test `test_N`, biến `var_N`
 
 ---
 
-## Slide 12. Pipeline LLM
+## Slide 15. Pipeline LLM
 
 **Trên slide**
 
@@ -297,7 +344,7 @@ Claude Haiku 5.5 · effort medium · 3 lần lặp
 
 ---
 
-## Slide 13. Khó khăn mới: test do LLM sinh có lỗi
+## Slide 16. Khó khăn mới: test do LLM sinh có lỗi
 
 **Trên slide**
 
@@ -323,7 +370,7 @@ def test_accumulate_passes_(accumulated, element)_order():
 
 ---
 
-## Slide 14. Chuyển phần: Kết quả thực nghiệm
+## Slide 17. Chuyển phần: Kết quả thực nghiệm
 
 **Trên slide**
 
@@ -331,7 +378,7 @@ def test_accumulate_passes_(accumulated, element)_order():
 
 ---
 
-## Slide 15. Kết quả tổng hợp
+## Slide 18. Kết quả tổng hợp
 
 **Trên slide**
 
@@ -356,7 +403,7 @@ Trung bình trên 8 module và 3 lần lặp (24 bộ test mỗi cột):
 
 ---
 
-## Slide 16. Mỗi vòng phản hồi đóng góp gì
+## Slide 19. Mỗi vòng phản hồi đóng góp gì
 
 **Trên slide**
 
@@ -377,7 +424,7 @@ Bên trái là bốn ý, bên phải là biểu đồ đường mutation score t
 
 ---
 
-## Slide 17. Chi phí, thời gian, độ ổn định
+## Slide 20. Chi phí, thời gian, độ ổn định
 
 **Trên slide**
 
@@ -397,7 +444,7 @@ Bên trái là bốn ý, bên phải là biểu đồ đường mutation score t
 
 ---
 
-## Slide 18. Khó khăn lớn nhất: oracle
+## Slide 21. Khó khăn lớn nhất: oracle
 
 **Trên slide**
 
@@ -419,7 +466,7 @@ Bên trái là biểu đồ số phận của bug được cài (hợp thức h�
 
 ---
 
-## Slide 19. Ví dụ: test hợp thức hóa bug
+## Slide 22. Ví dụ: test hợp thức hóa bug
 
 **Trên slide**
 
@@ -449,13 +496,13 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 20. Hành trình: khó khăn → insight
+## Slide 23. Hành trình: khó khăn → insight
 
 **Trên slide**
 
 ![Khó khăn, cách xử lý, kết quả](figures/story.png)
 
-**Ghi chú** (1 phút)
+**Ghi chú** (0,5 phút)
 
 - **Khó khăn 1:** Pynguin coverage cao nhưng mutation score chỉ 56,9%. LLM đọc hiểu hàm nên assert giá trị cụ thể, mutation score lên 90,8%.
 - **Khó khăn 2:** test LLM sinh ra có lỗi, 2 file bị mất hoàn toàn vì lỗi cú pháp. Chạy pytest và đưa lỗi lại cho model sửa, đạt 100% test pass.
@@ -464,7 +511,7 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 21. Ưu và nhược của LLM sinh unit test
+## Slide 24. Ưu và nhược của LLM sinh unit test
 
 **Trên slide**
 
@@ -490,7 +537,7 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 22. Chuyển phần: Kết luận
+## Slide 25. Chuyển phần: Kết luận
 
 **Trên slide**
 
@@ -498,7 +545,7 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 23. Kết luận
+## Slide 26. Kết luận
 
 **Trên slide**
 
@@ -537,7 +584,7 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 24. Hỏi đáp
+## Slide 27. Hỏi đáp
 
 **Trên slide**
 
