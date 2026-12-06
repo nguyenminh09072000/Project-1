@@ -1,0 +1,1 @@
+{"purpose": "llm_spec", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 277.4, "input": 2, "output": 72106, "cache_read": 0, "cache_write": 24416}

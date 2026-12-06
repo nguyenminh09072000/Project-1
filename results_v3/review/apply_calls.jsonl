@@ -1,0 +1,16 @@
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 14.23, "input": 2, "output": 2528, "cache_read": 0, "cache_write": 7101}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 15.38, "input": 2, "output": 2741, "cache_read": 0, "cache_write": 5996}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 16.13, "input": 2, "output": 2871, "cache_read": 0, "cache_write": 4737}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 17.8, "input": 2, "output": 3127, "cache_read": 0, "cache_write": 4905}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 22.29, "input": 2, "output": 4031, "cache_read": 0, "cache_write": 9788}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 19.89, "input": 2, "output": 3909, "cache_read": 0, "cache_write": 5934}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 15.86, "input": 2, "output": 2782, "cache_read": 0, "cache_write": 3659}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 15.91, "input": 2, "output": 2735, "cache_read": 0, "cache_write": 9954}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 17.32, "input": 2, "output": 2993, "cache_read": 0, "cache_write": 8013}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 25.24, "input": 2, "output": 5078, "cache_read": 0, "cache_write": 8137}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 18.41, "input": 2, "output": 3309, "cache_read": 0, "cache_write": 6274}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 10.86, "input": 2, "output": 1463, "cache_read": 0, "cache_write": 4618}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 32.32, "input": 2, "output": 6220, "cache_read": 0, "cache_write": 10749}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 28.14, "input": 2, "output": 5486, "cache_read": 0, "cache_write": 8191}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 18.2, "input": 2, "output": 3322, "cache_read": 0, "cache_write": 4033}
+{"purpose": "apply", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 36.09, "input": 2, "output": 7098, "cache_read": 0, "cache_write": 12826}

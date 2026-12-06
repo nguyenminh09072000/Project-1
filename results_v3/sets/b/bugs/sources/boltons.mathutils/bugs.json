@@ -1,0 +1,16 @@
+[
+  {
+    "line": 114,
+    "function": "floor",
+    "original": "    if options is None:",
+    "buggy": "    if options is not None:",
+    "new_line": "    if options is not None:\n"
+  },
+  {
+    "line": 92,
+    "function": "ceil",
+    "original": "    if i == len(options):",
+    "buggy": "    if i != len(options):",
+    "new_line": "    if i != len(options):\n"
+  }
+]

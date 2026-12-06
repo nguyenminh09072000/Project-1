@@ -1,0 +1,23 @@
+[
+  {
+    "line": 40,
+    "function": "as_escaped_unicode_literal",
+    "original": "        elif c_len in (3, 4):",
+    "buggy": "        elif c_len in (3, 5):",
+    "new_line": "        elif c_len in (3, 5):\n"
+  },
+  {
+    "line": 233,
+    "function": "underscore_to_camel",
+    "original": "    out = ''.join([x.capitalize() or '' for x in text.split('_')])",
+    "buggy": "    out = ''.join([x.capitalize() and '' for x in text.split('_')])",
+    "new_line": "    out = ''.join([x.capitalize() and '' for x in text.split('_')])\n"
+  },
+  {
+    "line": 71,
+    "function": "as_escaped_utf8_literal",
+    "original": "        out += '\\\\%s' % hex(c)[1:]",
+    "buggy": "        out = '\\\\%s' % hex(c)[1:]",
+    "new_line": "        out = '\\\\%s' % hex(c)[1:]\n"
+  }
+]

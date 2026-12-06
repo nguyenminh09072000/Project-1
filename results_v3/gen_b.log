@@ -1,0 +1,26 @@
+[bugs] llm_code rep0 flutils.strutils: done
+[bugs] llm_spec rep0 flutils.strutils: done
+[bugs] llm_code rep0 toolz.itertoolz: done
+[bugs] llm_spec rep0 toolz.itertoolz: done
+[bugs] llm_code rep0 toolz.dicttoolz: done
+[bugs] llm_spec rep0 toolz.dicttoolz: done
+[bugs] llm_code rep0 boltons.mathutils: done
+[bugs] llm_spec rep0 boltons.mathutils: done
+[bugs] llm_code rep0 boltons.strutils: done
+[bugs] llm_spec rep0 boltons.strutils: done
+[bugs] llm_code rep1 string_utils.validation: done
+[bugs] llm_spec rep1 string_utils.validation: done
+[bugs] llm_code rep1 string_utils.manipulation: done
+[bugs] llm_spec rep1 string_utils.manipulation: done
+[bugs] llm_code rep1 flutils.strutils: done
+[bugs] llm_spec rep1 flutils.strutils: done
+[bugs] llm_code rep1 toolz.itertoolz: done
+[bugs] llm_spec rep1 toolz.itertoolz: done
+[bugs] llm_code rep1 toolz.dicttoolz: done
+[bugs] llm_spec rep1 toolz.dicttoolz: done
+[bugs] llm_code rep1 boltons.mathutils: done
+[bugs] llm_spec rep1 boltons.mathutils: done
+[bugs] llm_code rep1 boltons.strutils: done
+[bugs] llm_spec rep1 boltons.strutils: done
+[v3] xong bộ b: 24 lượt gọi trong lô
+exit=0

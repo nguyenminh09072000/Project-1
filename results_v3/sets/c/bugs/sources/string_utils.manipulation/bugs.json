@@ -1,0 +1,30 @@
+[
+  {
+    "line": 526,
+    "function": "booleanize",
+    "original": "    return input_string.lower() in ('true', '1', 'yes', 'y')",
+    "buggy": "    return input_string.lower() not in ('true', '1', 'yes', 'y')",
+    "new_line": "    return input_string.lower() not in ('true', '1', 'yes', 'y')\n"
+  },
+  {
+    "line": 297,
+    "function": "reverse",
+    "original": "    return input_string[::-1]",
+    "buggy": "    return input_string[::-2]",
+    "new_line": "    return input_string[::-2]\n"
+  },
+  {
+    "line": 318,
+    "function": "camel_case_to_snake",
+    "original": "    if not is_camel_case(input_string):",
+    "buggy": "    if  is_camel_case(input_string):",
+    "new_line": "    if  is_camel_case(input_string):\n"
+  },
+  {
+    "line": 341,
+    "function": "snake_case_to_camel",
+    "original": "    if not is_string(input_string):",
+    "buggy": "    if  is_string(input_string):",
+    "new_line": "    if  is_string(input_string):\n"
+  }
+]

@@ -1,0 +1,48 @@
+[bugs] string_utils.validation L220 is_email: if  is_full_string(input_string) or len(input_string) > 320 or input_string.startswith('.'):
+[bugs] string_utils.validation L305 is_camel_case: return is_full_string(input_string) or CAMEL_CASE_TEST_RE.match(input_string) is not None
+[bugs] string_utils.validation L342 is_snake_case: return True
+[bugs] string_utils.validation L571 contains_html: if  is_string(input_string):
+[bugs] string_utils.manipulation L495 slugify: out = re.sub(re.escape(separator) - r'+', separator, out)
+[bugs] string_utils.manipulation L341 snake_case_to_camel: if  is_string(input_string):
+[bugs] string_utils.manipulation L397 strip_html: if  is_string(input_string):
+[bugs] string_utils.manipulation L297 reverse: return input_string[::-2]
+[bugs] flutils.strutils L38 as_escaped_unicode_literal: if c_len not in (1, 2):
+[bugs] flutils.strutils L71 as_escaped_utf8_literal: out = '\\%s' % hex(c)[1:]
+[bugs] flutils.strutils L235 underscore_to_camel: return out[:1].lower() - out[1:]
+[bugs] toolz.itertoolz L943 diff: if N == 1 and isinstance(seqs[1], list):
+[bugs] toolz.itertoolz L743 partition_all: mid = (lo - hi) // 2
+[bugs] toolz.itertoolz L981 topk: if key is not None and  callable(key):
+[bugs] toolz.itertoolz L891 join: if key not in d:
+[bugs] toolz.dicttoolz L33 merge: if len(dicts) != 1 and not isinstance(dicts[0], Mapping):
+[bugs] toolz.dicttoolz L286 update_in: if k not in d:
+[bugs] toolz.dicttoolz L58 merge_with: if len(dicts) == 1 or not isinstance(dicts[0], Mapping):
+[bugs] boltons.mathutils L114 floor: if options is not None:
+[bugs] boltons.mathutils L92 ceil: if i != len(options):
+[bugs] boltons.strutils L844 args2cmd: needquote = (" " in arg) and ("\t" in arg) or not arg
+[bugs] boltons.strutils L748 escape_shell_args: if  style:
+[bugs] boltons.strutils L253 pluralize: elif word[-1] != 's' or word.endswith('ch') or word.endswith('sh'):
+[bugs] boltons.strutils L227 singularize: elif word.endswith('es') and word[-3] != 's':
+[bugs] string_utils.validation L472 is_palindrome: return True
+[bugs] string_utils.validation L283 is_credit_card: return True
+[bugs] string_utils.validation L510 is_pangram: if  is_full_string(input_string):
+[bugs] string_utils.validation L220 is_email: if not is_full_string(input_string) and len(input_string) > 320 or input_string.startswith('.'):
+[bugs] string_utils.manipulation L526 booleanize: return input_string.lower() not in ('true', '1', 'yes', 'y')
+[bugs] string_utils.manipulation L297 reverse: return input_string[::-2]
+[bugs] string_utils.manipulation L318 camel_case_to_snake: if  is_camel_case(input_string):
+[bugs] string_utils.manipulation L341 snake_case_to_camel: if  is_string(input_string):
+[bugs] flutils.strutils L40 as_escaped_unicode_literal: elif c_len in (3, 5):
+[bugs] flutils.strutils L233 underscore_to_camel: out = ''.join([x.capitalize() and '' for x in text.split('_')])
+[bugs] flutils.strutils L71 as_escaped_utf8_literal: out = '\\%s' % hex(c)[1:]
+[bugs] toolz.itertoolz L615 reduceby: if not is_no_default and  callable(init):
+[bugs] toolz.itertoolz L954 diff: if key is not None:
+[bugs] toolz.itertoolz L912 join: seen(None)
+[bugs] toolz.itertoolz L96 groupby: if  callable(key):
+[bugs] toolz.dicttoolz L33 merge: if len(dicts) != 1 and not isinstance(dicts[0], Mapping):
+[bugs] toolz.dicttoolz L58 merge_with: if len(dicts) != 1 and not isinstance(dicts[0], Mapping):
+[bugs] toolz.dicttoolz L296 update_in: if k not in d:
+[bugs] boltons.mathutils L88 ceil: if options is not None:
+[bugs] boltons.mathutils L119 floor: if  i:
+[bugs] boltons.strutils L937 format_int_list: if len(contig_range) < 2:
+[bugs] boltons.strutils L1086 complement_int_list: range(range_end)) - int_list + set(range(range_start))
+[bugs] boltons.strutils L171 ordinalize: if numstr[+2] == '1':
+[bugs] boltons.strutils L253 pluralize: elif word[-1] == 's' and word.endswith('ch') or word.endswith('sh'):

@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "boltons.mathutils",
+  "project": "boltons",
+  "seed": 1000,
+  "search_budget_s": 300,
+  "generation_seconds": 648.8,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_mathutils.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

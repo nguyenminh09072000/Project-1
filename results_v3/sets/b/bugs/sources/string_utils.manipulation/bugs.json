@@ -1,0 +1,30 @@
+[
+  {
+    "line": 495,
+    "function": "slugify",
+    "original": "    out = re.sub(re.escape(separator) + r'+', separator, out)",
+    "buggy": "    out = re.sub(re.escape(separator) - r'+', separator, out)",
+    "new_line": "    out = re.sub(re.escape(separator) - r'+', separator, out)\n"
+  },
+  {
+    "line": 341,
+    "function": "snake_case_to_camel",
+    "original": "    if not is_string(input_string):",
+    "buggy": "    if  is_string(input_string):",
+    "new_line": "    if  is_string(input_string):\n"
+  },
+  {
+    "line": 397,
+    "function": "strip_html",
+    "original": "    if not is_string(input_string):",
+    "buggy": "    if  is_string(input_string):",
+    "new_line": "    if  is_string(input_string):\n"
+  },
+  {
+    "line": 297,
+    "function": "reverse",
+    "original": "    return input_string[::-1]",
+    "buggy": "    return input_string[::-2]",
+    "new_line": "    return input_string[::-2]\n"
+  }
+]

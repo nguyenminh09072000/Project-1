@@ -149,7 +149,7 @@ def generate_pynguin(cfg: Config, target: ModuleTarget) -> None:
 
 def judge(cfg: Config) -> None:
     targets = {t.module: t for t in cfg.targets()}
-    rows, alarms = [], []
+    rows, alarms, tests_detail = [], [], []
     for suite in sorted((cfg.results_dir / "bugs" / "tests").glob("rep*/*/*")):
         files = sorted(suite.glob("test_*.py"))
         if not files:
@@ -173,11 +173,16 @@ def judge(cfg: Config) -> None:
         clean = run_pytest(work / "tests", clean_src, work / "r_clean.xml", suite_timeout=300, files=copies)
         alarms.append({"rep": rep, "tool": tool, "module": module,
                        "tests": len(clean.outcomes), "fail_on_correct_code": len(clean.failed)})
+        clean_fail = sorted(o.nodeid for o in clean.failed)
         for i, b in enumerate(bugs):
             fixed = run(i)
             both = buggy.keys() & fixed.keys()
             detected = sum(buggy[n] != "passed" and fixed[n] == "passed" for n in both)
             enshrined = sum(buggy[n] == "passed" and fixed[n] != "passed" for n in both)
+            tests_detail.append({"rep": rep, "tool": tool, "module": module, "bug": i, "function": b["function"],
+                                 "detecting": sorted(n for n in both if buggy[n] != "passed" and fixed[n] == "passed"),
+                                 "enshrining": sorted(n for n in both if buggy[n] == "passed" and fixed[n] != "passed"),
+                                 "all": sorted(both), "fail_on_correct_code": clean_fail})
             rows.append({"rep": rep, "tool": tool, "module": module, "bug": i, "function": b["function"],
                          "tests": len(buggy), "detecting_tests": detected, "enshrining_tests": enshrined,
                          "outcome": "detected" if detected else "enshrined" if enshrined else "missed"})
@@ -186,6 +191,7 @@ def judge(cfg: Config) -> None:
         w = csv.DictWriter(f, fieldnames=list(alarms[0]))
         w.writeheader()
         w.writerows(alarms)
+    (cfg.results_dir / "bugs_tests.json").write_text(json.dumps(tests_detail), encoding="utf-8")
     out = cfg.results_dir / "bugs.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))

@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "string_utils.validation",
+  "project": "python-string-utils",
+  "seed": 1000,
+  "search_budget_s": 300,
+  "generation_seconds": 405.2,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_validation.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

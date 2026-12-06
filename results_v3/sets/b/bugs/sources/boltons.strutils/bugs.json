@@ -1,0 +1,30 @@
+[
+  {
+    "line": 844,
+    "function": "args2cmd",
+    "original": "        needquote = (\" \" in arg) or (\"\\t\" in arg) or not arg",
+    "buggy": "        needquote = (\" \" in arg) and (\"\\t\" in arg) or not arg",
+    "new_line": "        needquote = (\" \" in arg) and (\"\\t\" in arg) or not arg\n"
+  },
+  {
+    "line": 748,
+    "function": "escape_shell_args",
+    "original": "    if not style:",
+    "buggy": "    if  style:",
+    "new_line": "    if  style:\n"
+  },
+  {
+    "line": 253,
+    "function": "pluralize",
+    "original": "    elif word[-1] == 's' or word.endswith('ch') or word.endswith('sh'):",
+    "buggy": "    elif word[-1] != 's' or word.endswith('ch') or word.endswith('sh'):",
+    "new_line": "    elif word[-1] != 's' or word.endswith('ch') or word.endswith('sh'):\n"
+  },
+  {
+    "line": 227,
+    "function": "singularize",
+    "original": "    elif word.endswith('es') and word[-3] == 's':",
+    "buggy": "    elif word.endswith('es') and word[-3] != 's':",
+    "new_line": "    elif word.endswith('es') and word[-3] != 's':\n"
+  }
+]

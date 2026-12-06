@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "toolz.itertoolz",
+  "project": "toolz",
+  "seed": 1000,
+  "search_budget_s": 300,
+  "generation_seconds": 461.2,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_itertoolz.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

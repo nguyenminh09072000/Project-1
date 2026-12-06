@@ -1,0 +1,30 @@
+[
+  {
+    "line": 220,
+    "function": "is_email",
+    "original": "    if not is_full_string(input_string) or len(input_string) > 320 or input_string.startswith('.'):",
+    "buggy": "    if  is_full_string(input_string) or len(input_string) > 320 or input_string.startswith('.'):",
+    "new_line": "    if  is_full_string(input_string) or len(input_string) > 320 or input_string.startswith('.'):\n"
+  },
+  {
+    "line": 305,
+    "function": "is_camel_case",
+    "original": "    return is_full_string(input_string) and CAMEL_CASE_TEST_RE.match(input_string) is not None",
+    "buggy": "    return is_full_string(input_string) or CAMEL_CASE_TEST_RE.match(input_string) is not None",
+    "new_line": "    return is_full_string(input_string) or CAMEL_CASE_TEST_RE.match(input_string) is not None\n"
+  },
+  {
+    "line": 342,
+    "function": "is_snake_case",
+    "original": "    return False",
+    "buggy": "    return True",
+    "new_line": "    return True\n"
+  },
+  {
+    "line": 571,
+    "function": "contains_html",
+    "original": "    if not is_string(input_string):",
+    "buggy": "    if  is_string(input_string):",
+    "new_line": "    if  is_string(input_string):\n"
+  }
+]

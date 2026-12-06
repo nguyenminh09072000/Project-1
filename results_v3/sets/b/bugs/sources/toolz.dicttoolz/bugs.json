@@ -1,0 +1,23 @@
+[
+  {
+    "line": 33,
+    "function": "merge",
+    "original": "    if len(dicts) == 1 and not isinstance(dicts[0], Mapping):",
+    "buggy": "    if len(dicts) != 1 and not isinstance(dicts[0], Mapping):",
+    "new_line": "    if len(dicts) != 1 and not isinstance(dicts[0], Mapping):\n"
+  },
+  {
+    "line": 286,
+    "function": "update_in",
+    "original": "        if k in d:",
+    "buggy": "        if k not in d:",
+    "new_line": "        if k not in d:\n"
+  },
+  {
+    "line": 58,
+    "function": "merge_with",
+    "original": "    if len(dicts) == 1 and not isinstance(dicts[0], Mapping):",
+    "buggy": "    if len(dicts) == 1 or not isinstance(dicts[0], Mapping):",
+    "new_line": "    if len(dicts) == 1 or not isinstance(dicts[0], Mapping):\n"
+  }
+]

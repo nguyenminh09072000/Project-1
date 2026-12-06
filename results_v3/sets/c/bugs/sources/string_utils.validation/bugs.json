@@ -1,0 +1,30 @@
+[
+  {
+    "line": 472,
+    "function": "is_palindrome",
+    "original": "        return False",
+    "buggy": "        return True",
+    "new_line": "        return True\n"
+  },
+  {
+    "line": 283,
+    "function": "is_credit_card",
+    "original": "    return False",
+    "buggy": "    return True",
+    "new_line": "    return True\n"
+  },
+  {
+    "line": 510,
+    "function": "is_pangram",
+    "original": "    if not is_full_string(input_string):",
+    "buggy": "    if  is_full_string(input_string):",
+    "new_line": "    if  is_full_string(input_string):\n"
+  },
+  {
+    "line": 220,
+    "function": "is_email",
+    "original": "    if not is_full_string(input_string) or len(input_string) > 320 or input_string.startswith('.'):",
+    "buggy": "    if not is_full_string(input_string) and len(input_string) > 320 or input_string.startswith('.'):",
+    "new_line": "    if not is_full_string(input_string) and len(input_string) > 320 or input_string.startswith('.'):\n"
+  }
+]

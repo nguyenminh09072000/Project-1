@@ -1,0 +1,2127 @@
+[23:18:31] INFO     Starting Pynguin client with master-worker     client.py:40
+                    architecture                                               
+Exception ignored in: <generator object interleave at 0x0000027F0436F610>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8200>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436C190>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436F370>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436C190>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436F060>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBA70>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA260>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436C190>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8BA0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B80B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8AC0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9AF0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBA70>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8BA0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB7D0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F0436FA00>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8970>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB4C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB4C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB680>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B9850>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8AC0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B9CB0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B92A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BBC30>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB0D0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BAC00>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB1B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8B30>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F0436F8B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8740>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B82E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB8B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8F20>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BBC30>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BBA00>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1C120>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1CD60>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F0436FA70>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B9000>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BA570>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8EB0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BAB90>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA6C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B91C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB1B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BA880>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB450>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B90E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1D4D0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1CF20>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8F90>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1C660>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BA8F0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1E260>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8820>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1C270>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA6C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9A80>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F0436FC30>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9F50>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA880>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BAFF0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9770>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8BA0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B8900>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BAE30>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B82E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BADC0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B84A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BBED0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1DEE0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B90E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1C270>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBF40>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436FED0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F0436F300>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB4C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1D690>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B87B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1C9E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1E8F0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1E7A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB1B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8740>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB530>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B80B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA880>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9AF0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B80B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B80B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1E5E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1D2A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBB50>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBA70>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B94D0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B9700>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436FF40>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8EB0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8A50>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B98C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BBED0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436F8B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8510>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Experienced timeout from test-case execution
+Exception ignored in: <generator object interleave at 0x0000027F049B87B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB680>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA030>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1C2E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B91C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B90E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1D7E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436EF10>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBD80>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8EB0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8AC0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9070>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8820>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB920>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9C40>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1DEE0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1D1C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1C510>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9D90>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1E0A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA6C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1EAB0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB370>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9D90>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8A50>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB4C0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B92A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1F1B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BAE30>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B92A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1D5B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB920>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBA70>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA3B0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436C510>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1E420>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB3E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B99A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049B9A10>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8900>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1CC80>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA1F0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB3E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1DE00>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436F760>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436FCA0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB530>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9700>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1DFC0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1EFF0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA030>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F05E1C270>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9B60>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9850>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB7D0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBD80>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1E650>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BB760>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1D930>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB680>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8660>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBCA0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9AF0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBD10>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8430>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1C510>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F05E1D690>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Experienced timeout from test-case execution
+Exception ignored in: <generator object interleave at 0x0000027F0436F060>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BAC70>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8430>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B8350>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BAF10>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436C510>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B89E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B84A0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436FAE0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BAFF0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BB3E0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049B9B60>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BBAE0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F049BA420>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F049BA8F0>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Unpicklable exceptions, final results might differ from classic execution with same seed: [KeyError(<generator object unique at 0x0000026DC84D4CF0>)]
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution
+Exception ignored in: <generator object interleave at 0x0000027F0436FE60>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object interleave at 0x0000027F0436FE60>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F0436FE60>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Experienced timeout from test-case execution
+Exception ignored in: <generator object interleave at 0x0000027F22700270>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 243, in interleave
+    except StopIteration:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+Exception ignored in: <generator object partition_all at 0x0000027F22700740>
+Traceback (most recent call last):
+  File "<project>\results_v3\sets\b\bugs\sources\toolz.itertoolz\src\toolz\itertoolz.py", line 736, in partition_all
+    except TypeError:
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 2230, in executed_exception_match
+    self._tracer.executed_exception_match(err, exc, predicate)
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1575, in wrapper
+    self.check()
+  File "<project>\.venv\lib\site-packages\pynguin\instrumentation\tracer.py", line 1623, in check
+    raise TracingAbortedException(
+pynguin.utils.exceptions.TracingAbortedException: The current thread shall not be executed anymore, thus I kill it.
+[23:29:03] INFO     Received result for task                      master.py:133
+                    test_gen_1796573911.8762414:                               
+                    WorkerReturnCode.OK                                        
+           INFO     Stopping master-worker system                  client.py:44
+           INFO     Master-worker system stopped                   client.py:46

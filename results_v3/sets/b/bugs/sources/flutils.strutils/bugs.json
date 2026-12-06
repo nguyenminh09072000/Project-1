@@ -1,0 +1,23 @@
+[
+  {
+    "line": 38,
+    "function": "as_escaped_unicode_literal",
+    "original": "        if c_len in (1, 2):",
+    "buggy": "        if c_len not in (1, 2):",
+    "new_line": "        if c_len not in (1, 2):\n"
+  },
+  {
+    "line": 71,
+    "function": "as_escaped_utf8_literal",
+    "original": "        out += '\\\\%s' % hex(c)[1:]",
+    "buggy": "        out = '\\\\%s' % hex(c)[1:]",
+    "new_line": "        out = '\\\\%s' % hex(c)[1:]\n"
+  },
+  {
+    "line": 235,
+    "function": "underscore_to_camel",
+    "original": "        return out[:1].lower() + out[1:]",
+    "buggy": "        return out[:1].lower() - out[1:]",
+    "new_line": "        return out[:1].lower() - out[1:]\n"
+  }
+]

@@ -1,0 +1,15 @@
+  [string_utils.validation] pynguin (budget 300s, seed 1000)
+  [string_utils.validation] pynguin done in 405s: ok
+  [string_utils.manipulation] pynguin (budget 300s, seed 1000)
+  [string_utils.manipulation] pynguin done in 390s: ok
+  [flutils.strutils] pynguin (budget 300s, seed 1000)
+  [flutils.strutils] pynguin done in 305s: ok
+  [toolz.itertoolz] pynguin (budget 300s, seed 1000)
+  [toolz.itertoolz] pynguin done in 634s: ok
+  [toolz.dicttoolz] pynguin (budget 300s, seed 1000)
+  [toolz.dicttoolz] pynguin done in 307s: ok
+  [boltons.mathutils] pynguin (budget 300s, seed 1000)
+  [boltons.mathutils] pynguin done in 465s: ok
+  [boltons.strutils] pynguin (budget 300s, seed 1000)
+  [boltons.strutils] pynguin done in 534s: ok
+exit=0

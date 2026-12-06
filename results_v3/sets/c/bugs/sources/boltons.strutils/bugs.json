@@ -1,0 +1,30 @@
+[
+  {
+    "line": 937,
+    "function": "format_int_list",
+    "original": "        if len(contig_range) < 1:",
+    "buggy": "        if len(contig_range) < 2:",
+    "new_line": "        if len(contig_range) < 2:\n"
+  },
+  {
+    "line": 1086,
+    "function": "complement_int_list",
+    "original": "        range(range_end)) - int_list - set(range(range_start))",
+    "buggy": "        range(range_end)) - int_list + set(range(range_start))",
+    "new_line": "        range(range_end)) - int_list + set(range(range_start))\n"
+  },
+  {
+    "line": 171,
+    "function": "ordinalize",
+    "original": "            if numstr[-2] == '1':",
+    "buggy": "            if numstr[+2] == '1':",
+    "new_line": "            if numstr[+2] == '1':\n"
+  },
+  {
+    "line": 253,
+    "function": "pluralize",
+    "original": "    elif word[-1] == 's' or word.endswith('ch') or word.endswith('sh'):",
+    "buggy": "    elif word[-1] == 's' and word.endswith('ch') or word.endswith('sh'):",
+    "new_line": "    elif word[-1] == 's' and word.endswith('ch') or word.endswith('sh'):\n"
+  }
+]

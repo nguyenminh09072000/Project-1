@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "toolz.dicttoolz",
+  "project": "toolz",
+  "seed": 1000,
+  "search_budget_s": 300,
+  "generation_seconds": 307.1,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_dicttoolz.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

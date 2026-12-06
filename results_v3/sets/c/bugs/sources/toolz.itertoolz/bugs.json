@@ -1,0 +1,30 @@
+[
+  {
+    "line": 615,
+    "function": "reduceby",
+    "original": "    if not is_no_default and not callable(init):",
+    "buggy": "    if not is_no_default and  callable(init):",
+    "new_line": "    if not is_no_default and  callable(init):\n"
+  },
+  {
+    "line": 954,
+    "function": "diff",
+    "original": "    if key is None:",
+    "buggy": "    if key is not None:",
+    "new_line": "    if key is not None:\n"
+  },
+  {
+    "line": 912,
+    "function": "join",
+    "original": "                seen(key)",
+    "buggy": "                seen(None)",
+    "new_line": "                seen(None)\n"
+  },
+  {
+    "line": 96,
+    "function": "groupby",
+    "original": "    if not callable(key):",
+    "buggy": "    if  callable(key):",
+    "new_line": "    if  callable(key):\n"
+  }
+]

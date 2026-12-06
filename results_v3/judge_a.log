@@ -1,0 +1,37 @@
+[bugs] judged rep0 llm_code boltons.mathutils
+[bugs] judged rep0 llm_code string_utils.manipulation
+[bugs] judged rep0 llm_code string_utils.validation
+[bugs] judged rep0 llm_code toolz.dicttoolz
+[bugs] judged rep0 llm_code toolz.itertoolz
+[bugs] judged rep0 llm_spec boltons.mathutils
+[bugs] judged rep0 llm_spec string_utils.manipulation
+[bugs] judged rep0 llm_spec string_utils.validation
+[bugs] judged rep0 llm_spec toolz.dicttoolz
+[bugs] judged rep0 llm_spec toolz.itertoolz
+[bugs] judged rep0 pynguin boltons.mathutils
+[bugs] judged rep0 pynguin string_utils.manipulation
+[bugs] judged rep0 pynguin string_utils.validation
+[bugs] judged rep0 pynguin toolz.dicttoolz
+[bugs] judged rep0 pynguin toolz.itertoolz
+[bugs] judged rep1 llm_code boltons.mathutils
+[bugs] judged rep1 llm_code string_utils.manipulation
+[bugs] judged rep1 llm_code string_utils.validation
+[bugs] judged rep1 llm_code toolz.dicttoolz
+[bugs] judged rep1 llm_code toolz.itertoolz
+[bugs] judged rep1 llm_spec boltons.mathutils
+[bugs] judged rep1 llm_spec string_utils.manipulation
+[bugs] judged rep1 llm_spec string_utils.validation
+[bugs] judged rep1 llm_spec toolz.dicttoolz
+[bugs] judged rep1 llm_spec toolz.itertoolz
+[bugs] judged rep2 llm_code boltons.mathutils
+[bugs] judged rep2 llm_code string_utils.manipulation
+[bugs] judged rep2 llm_code string_utils.validation
+[bugs] judged rep2 llm_code toolz.dicttoolz
+[bugs] judged rep2 llm_code toolz.itertoolz
+[bugs] judged rep2 llm_spec boltons.mathutils
+[bugs] judged rep2 llm_spec string_utils.manipulation
+[bugs] judged rep2 llm_spec string_utils.validation
+[bugs] judged rep2 llm_spec toolz.dicttoolz
+[bugs] judged rep2 llm_spec toolz.itertoolz
+[bugs] bugs.csv: 140 rows
+exit=0

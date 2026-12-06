@@ -1,0 +1,30 @@
+[
+  {
+    "line": 943,
+    "function": "diff",
+    "original": "    if N == 1 and isinstance(seqs[0], list):",
+    "buggy": "    if N == 1 and isinstance(seqs[1], list):",
+    "new_line": "    if N == 1 and isinstance(seqs[1], list):\n"
+  },
+  {
+    "line": 743,
+    "function": "partition_all",
+    "original": "                mid = (lo + hi) // 2",
+    "buggy": "                mid = (lo - hi) // 2",
+    "new_line": "                mid = (lo - hi) // 2\n"
+  },
+  {
+    "line": 981,
+    "function": "topk",
+    "original": "    if key is not None and not callable(key):",
+    "buggy": "    if key is not None and  callable(key):",
+    "new_line": "    if key is not None and  callable(key):\n"
+  },
+  {
+    "line": 891,
+    "function": "join",
+    "original": "            if key in d:",
+    "buggy": "            if key not in d:",
+    "new_line": "            if key not in d:\n"
+  }
+]
