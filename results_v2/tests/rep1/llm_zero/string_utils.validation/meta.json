@@ -1,0 +1,16 @@
+{
+  "tool": "llm_zero",
+  "module": "string_utils.validation",
+  "project": "python-string-utils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 130.4,
+  "llm_seconds": 130.4,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 32485,
+  "cache_read_tokens": 10627,
+  "cache_write_tokens": 704,
+  "cost_usd": 0.0164,
+  "history": []
+}

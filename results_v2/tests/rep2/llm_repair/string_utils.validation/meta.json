@@ -1,0 +1,29 @@
+{
+  "tool": "llm_repair",
+  "module": "string_utils.validation",
+  "project": "python-string-utils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 134.0,
+  "llm_seconds": 132.5,
+  "llm_calls": 2,
+  "input_tokens": 4,
+  "output_tokens": 33404,
+  "cache_read_tokens": 21955,
+  "cache_write_tokens": 26332,
+  "cost_usd": 0.0202,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 270,
+      "failed": 1,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 271,
+      "final_failed": 0
+    }
+  ]
+}

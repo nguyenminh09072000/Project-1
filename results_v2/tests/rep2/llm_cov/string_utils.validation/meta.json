@@ -1,0 +1,44 @@
+{
+  "tool": "llm_cov",
+  "module": "string_utils.validation",
+  "project": "python-string-utils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 149.9,
+  "llm_seconds": 145.2,
+  "llm_calls": 3,
+  "input_tokens": 6,
+  "output_tokens": 35391,
+  "cache_read_tokens": 58914,
+  "cache_write_tokens": 34859,
+  "cost_usd": 0.0226,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 270,
+      "failed": 1,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 271,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 0.993421052631579,
+      "branch": 0.984375
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 3,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 1.0
+    }
+  ]
+}

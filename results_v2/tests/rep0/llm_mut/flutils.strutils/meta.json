@@ -1,0 +1,36 @@
+{
+  "tool": "llm_mut",
+  "module": "flutils.strutils",
+  "project": "flutils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 55.4,
+  "llm_seconds": 47.4,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 12608,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 4852,
+  "cost_usd": 0.0069,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 103,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 1.0,
+      "branch": 1.0
+    },
+    {
+      "stage": "mutation0",
+      "mutants": 49,
+      "killed": 49,
+      "survived": 0,
+      "timeouts": 0,
+      "mutation_score": 1.0,
+      "mutation_error": ""
+    }
+  ]
+}

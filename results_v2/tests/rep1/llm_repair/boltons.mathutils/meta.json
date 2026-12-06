@@ -1,0 +1,22 @@
+{
+  "tool": "llm_repair",
+  "module": "boltons.mathutils",
+  "project": "boltons",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 109.1,
+  "llm_seconds": 108.4,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 28008,
+  "cache_read_tokens": 4797,
+  "cache_write_tokens": 701,
+  "cost_usd": 0.0141,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 202,
+      "final_failed": 0
+    }
+  ]
+}

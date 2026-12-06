@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "flutils.namedtupleutils",
+  "project": "flutils",
+  "seed": 1000,
+  "search_budget_s": 300,
+  "generation_seconds": 306.0,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_namedtupleutils.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

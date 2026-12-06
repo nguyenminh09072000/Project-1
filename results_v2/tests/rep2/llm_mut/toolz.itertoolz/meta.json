@@ -1,0 +1,72 @@
+{
+  "tool": "llm_mut",
+  "module": "toolz.itertoolz",
+  "project": "toolz",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 477.1,
+  "llm_seconds": 373.8,
+  "llm_calls": 6,
+  "input_tokens": 12,
+  "output_tokens": 96736,
+  "cache_read_tokens": 398463,
+  "cache_write_tokens": 99076,
+  "cost_usd": 0.0647,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 0,
+      "failed": 1,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 324,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 0.9972451790633609,
+      "branch": 0.9888888888888889
+    },
+    {
+      "stage": "coverage1",
+      "repair_iter": 0,
+      "passed": 0,
+      "failed": 1,
+      "collection_error": false
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 7,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 1.0
+    },
+    {
+      "stage": "mutation0",
+      "mutants": 225,
+      "killed": 215,
+      "survived": 10,
+      "timeouts": 2,
+      "mutation_score": 0.9556,
+      "mutation_error": ""
+    },
+    {
+      "stage": "mutation1",
+      "repair_iter": 0,
+      "passed": 9,
+      "failed": 1,
+      "collection_error": false
+    },
+    {
+      "stage": "mutation1",
+      "final_passed": 10,
+      "final_failed": 0
+    }
+  ]
+}

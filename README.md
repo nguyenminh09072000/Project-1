@@ -136,3 +136,7 @@ Lặp nhiều lần (để có kiểm định thống kê): đặt `evaluation.r
 `python scripts/offline_smoke_test.py` thay Claude bằng một client giả lập (trả về test có
 kỳ vọng sai cố ý) để kiểm tra toàn bộ pipeline: sửa lỗi, làm sạch, vòng coverage, vòng
 mutation. Kết quả ghi vào `<work_dir>/smoke_results`, không đụng tới `results/`.
+
+## 9. Báo cáo môn học
+
+Xem [docs/bao_cao.md](docs/bao_cao.md) (bản Word: `docs/bao_cao.docx`). Thí nghiệm của báo cáo dùng `config_v2.yaml` (Claude Haiku 5.5 qua `claude` CLI), kết quả ở `results_v2/`; cách tái lập nằm ở phụ lục của báo cáo.

@@ -1,0 +1,7 @@
+[23:23:58] INFO     Starting Pynguin client with master-worker     client.py:40
+                    architecture                                               
+[23:24:02] INFO     Received result for task                      master.py:133
+                    test_gen_1796055838.9026587:                               
+                    WorkerReturnCode.OK                                        
+           INFO     Stopping master-worker system                  client.py:44
+           INFO     Master-worker system stopped                   client.py:46

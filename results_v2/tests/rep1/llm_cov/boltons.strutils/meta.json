@@ -1,0 +1,44 @@
+{
+  "tool": "llm_cov",
+  "module": "boltons.strutils",
+  "project": "boltons",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 321.9,
+  "llm_seconds": 316.3,
+  "llm_calls": 3,
+  "input_tokens": 6,
+  "output_tokens": 86066,
+  "cache_read_tokens": 134569,
+  "cache_write_tokens": 85101,
+  "cost_usd": 0.055,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 388,
+      "failed": 6,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 395,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 0.9921465968586387,
+      "branch": 0.9875
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 8,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 1.0
+    }
+  ]
+}

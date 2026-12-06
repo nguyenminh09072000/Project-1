@@ -78,6 +78,7 @@ llm_generator.ClaudeClient = FakeClient
 cfg = load_config(sys.argv[1] if len(sys.argv) > 1 else None)
 cfg.results_dir = cfg.work_dir / 'smoke_results'
 cfg.llm["coverage_rounds"] = 1
+cfg.llm["backend"] = "api"      # route to the fake client above
 t = cfg.targets(["flutils.strutils"])[0]
 g = llm_generator.LLMTestGenerator(cfg, t, cfg.results_dir / "tests" / "rep0", cfg.work_dir / "gen_fake" / t.module)
 g.run()

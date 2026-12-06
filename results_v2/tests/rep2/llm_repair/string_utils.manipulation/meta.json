@@ -1,0 +1,22 @@
+{
+  "tool": "llm_repair",
+  "module": "string_utils.manipulation",
+  "project": "python-string-utils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 140.0,
+  "llm_seconds": 139.2,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 34536,
+  "cache_read_tokens": 11062,
+  "cache_write_tokens": 702,
+  "cost_usd": 0.0175,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 264,
+      "final_failed": 0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "tool": "llm_cov",
+  "module": "flutils.namedtupleutils",
+  "project": "flutils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 95.9,
+  "llm_seconds": 92.8,
+  "llm_calls": 2,
+  "input_tokens": 4,
+  "output_tokens": 22398,
+  "cache_read_tokens": 8143,
+  "cache_write_tokens": 21496,
+  "cost_usd": 0.014,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 75,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 1.0,
+      "branch": 0.9666666666666667
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 2,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 1.0
+    }
+  ]
+}

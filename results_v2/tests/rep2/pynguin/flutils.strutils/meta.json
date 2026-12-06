@@ -1,0 +1,15 @@
+{
+  "tool": "pynguin",
+  "module": "flutils.strutils",
+  "project": "flutils",
+  "seed": 1002,
+  "search_budget_s": 300,
+  "generation_seconds": 6.4,
+  "returncode": 0,
+  "timed_out": false,
+  "files": [
+    "test_strutils.py"
+  ],
+  "llm_calls": 0,
+  "cost_usd": 0.0
+}

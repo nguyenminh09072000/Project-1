@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from .config import Config, ModuleTarget
+from .errors import scrub
 from .execution import make_env, run
 
 
@@ -40,7 +41,7 @@ def generate(cfg: Config, target: ModuleTarget, rep: int) -> None:
     mut_budget = max(0, int(pc.get("max_mutation_time", -1)))
     r = run(cmd, work, env, timeout=budget * 3 + mut_budget + 900)
     dt = time.time() - t0
-    (out / "pynguin.log").write_text(r.output[-200000:], encoding="utf-8")
+    (out / "pynguin.log").write_text(scrub(r.output[-200000:]), encoding="utf-8")
     produced = sorted(work.rglob("test_*.py"))
     for f in produced:
         shutil.copy2(f, out / f.name)

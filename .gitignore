@@ -1,5 +1,7 @@
 .venv/
+.env
 __pycache__/
 *.pyc
 .mutmut-cache
 results/tests/*/logs/
+results_v2/logs/

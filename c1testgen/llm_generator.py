@@ -23,8 +23,10 @@ from pathlib import Path
 from . import prompts
 from .config import Config, ModuleTarget
 from .coverage_eval import annotate_missing, measure
+from .errors import classify, scrub
 from .execution import PytestResult, remove_tests, run_pytest
 from .llm import ClaudeClient, Conversation, LLMRefusal, extract_code
+from .llm_cli import CliClient
 from .mutation import run_mutation
 
 VARIANTS = ["llm_zero", "llm_repair", "llm_cov", "llm_mut"]
@@ -59,16 +61,34 @@ class LLMTestGenerator:
         log = out_root / "logs" / f"{target.module_id}.jsonl"
         if log.exists():
             log.unlink()
-        self.client = ClaudeClient(cfg.llm, cfg.pricing, log)
+        client_cls = CliClient if cfg.llm.get("backend") == "cli" else ClaudeClient
+        self.client = client_cls(cfg.llm, cfg.pricing, log)
+        self.trace = out_root / "logs" / target.module_id   # prompts, versions, failures
+        if self.trace.exists():
+            shutil.rmtree(self.trace)
+        (self.trace / "versions").mkdir(parents=True)
         self.conv = Conversation(prompts.SYSTEM)
         self.ev = cfg.evaluation
         self.t0 = time.time()
         self.history: list[dict] = []
 
     # ------------------------------------------------------------------ utils
+    def _record(self, name: str, row: dict) -> None:
+        with (self.trace / name).open("a", encoding="utf-8") as out:
+            out.write(scrub(json.dumps(row, ensure_ascii=False)) + "\n")
+
     def _run(self, f: Path, tag: str) -> PytestResult:
-        return run_pytest(self.suite, self.t.src_root, self.scratch / f"{tag}.xml",
-                          self.ev.get("test_timeout", 10), self.ev.get("suite_timeout", 600), files=[f])
+        res = run_pytest(self.suite, self.t.src_root, self.scratch / f"{tag}.xml",
+                         self.ev.get("test_timeout", 10), self.ev.get("suite_timeout", 600), files=[f])
+        broken = res.collection_error and not res.outcomes
+        failures = [{"test": o.name, "category": classify(o.message), "message": o.message.strip()[:1500]}
+                    for o in res.failed]
+        if broken:
+            failures = [{"test": "<file>", "category": classify(res.output), "message": res.output[-1500:]}]
+        self._record("runs.jsonl", {"tag": tag, "file": f.name, "passed": res.passed,
+                                    "failed": len(res.failed), "collection_error": broken,
+                                    "failures": failures})
+        return res
 
     def _snapshot(self, variant: str) -> None:
         dest = self.out_root / variant / self.t.module_id
@@ -94,8 +114,12 @@ class LLMTestGenerator:
             text = self.client.send(self.conv, prompt, purpose)
         except LLMRefusal as e:
             print(f"  [{self.t.module}] {purpose}: {e}")
+            self._record("turns.jsonl", {"purpose": purpose, "prompt": prompt, "refusal": str(e)})
             return False
-        f.write_text(extract_code(text), encoding="utf-8")
+        self._record("turns.jsonl", {"purpose": purpose, "file": f.name, "prompt": prompt, "response": text})
+        code = extract_code(text)
+        f.write_text(code, encoding="utf-8")
+        (self.trace / "versions" / f"{purpose}__{f.name}").write_text(code, encoding="utf-8")
         return True
 
     def _repair_and_clean(self, f: Path, stage: str) -> None:
@@ -192,4 +216,7 @@ class LLMTestGenerator:
 def generate(cfg: Config, target: ModuleTarget, rep: int) -> None:
     out_root = cfg.results_dir / "tests" / f"rep{rep}"
     work = cfg.work_dir / f"gen_llm_rep{rep}" / target.module_id
+    if (out_root / "llm_mut" / target.module_id / "meta.json").exists():
+        print(f"  [{target.module}] llm rep{rep}: already done, skipped")
+        return
     LLMTestGenerator(cfg, target, out_root, work).run()

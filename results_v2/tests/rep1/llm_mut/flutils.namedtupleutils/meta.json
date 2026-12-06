@@ -1,0 +1,51 @@
+{
+  "tool": "llm_mut",
+  "module": "flutils.namedtupleutils",
+  "project": "flutils",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 117.5,
+  "llm_seconds": 104.9,
+  "llm_calls": 3,
+  "input_tokens": 6,
+  "output_tokens": 22546,
+  "cache_read_tokens": 29646,
+  "cache_write_tokens": 22451,
+  "cost_usd": 0.0144,
+  "history": [
+    {
+      "stage": "initial",
+      "final_passed": 62,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 1.0,
+      "branch": 0.9333333333333333
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 7,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 1.0
+    },
+    {
+      "stage": "mutation0",
+      "mutants": 54,
+      "killed": 47,
+      "survived": 7,
+      "timeouts": 0,
+      "mutation_score": 0.8704,
+      "mutation_error": ""
+    },
+    {
+      "stage": "mutation1",
+      "final_passed": 9,
+      "final_failed": 0
+    }
+  ]
+}

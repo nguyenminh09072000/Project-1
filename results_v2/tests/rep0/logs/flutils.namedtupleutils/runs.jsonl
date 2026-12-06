@@ -1,0 +1,3 @@
+{"tag": "initial_r0", "file": "test_flutils_namedtupleutils_llm.py", "passed": 57, "failed": 0, "collection_error": false, "failures": []}
+{"tag": "coverage1_r0", "file": "test_flutils_namedtupleutils_llm_cov1.py", "passed": 4, "failed": 0, "collection_error": false, "failures": []}
+{"tag": "mutation1_r0", "file": "test_flutils_namedtupleutils_llm_mut1.py", "passed": 6, "failed": 0, "collection_error": false, "failures": []}
