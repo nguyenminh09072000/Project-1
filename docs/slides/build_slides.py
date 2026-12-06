@@ -25,6 +25,7 @@ from pptx.util import Emu, Inches, Pt
 
 HERE = Path(__file__).parent
 FIG = HERE / "figures"
+FIG_V3 = HERE.parent / "figures"
 DOCS_FIG = HERE.parent / "figures"
 HUST_TEMPLATE = Path(r"C:\Users\GB4\Downloads\[HUST] - RED PPT TEMPLATE 2026 - 16x9.pptx")
 DEFAULT_OUT = HERE / "Sinh_Unit_test_tu_dong.pptx"
@@ -636,32 +637,90 @@ def build(template: Path, out: Path):
     s = reg(23, content_slide(prs, "Hành trình: khó khăn → insight"))
     picture(s, FIG / "story.png", 11.0, 1.4, name="Khó khăn, cách xử lý, kết quả")
 
-    # 24. Ưu và nhược
-    s = reg(24, content_slide(prs, "Ưu và nhược của LLM sinh unit test"))
+    # 24. Tự động hóa và tốc độ
+    s = reg(24, content_slide(prs, "Tự động hóa và tốc độ"))
+    table(s, L, 1.35, [5.4, 3.3, 3.43], [
+        ["Đo tuần tự, 8 module", "Pynguin", "AI + coverage"],
+        ["Thời gian / module", "362 s", "171 s"],
+        ["Mutation score", "57,0%", "90,9%"],
+        ["Số test / module", "45", "201"],
+        ["Đạt line ≥ 90% và mutation ≥ 80%", "1 / 8 module", "7 / 8 module"]],
+        row_h=0.62, header_h=0.62, size=20, bold_first_col=True,
+        align_cols={1: PP_ALIGN.CENTER, 2: PP_ALIGN.CENTER}, name="Bảng tốc độ")
+    textbox(s, L, 4.65, W, 2.0, [
+        para("Thời gian sinh giảm 53% (khoảng tin cậy 95%: 36–63%)", size=22, bold=True, color=RED, after=6),
+        para("99,6% test vượt cổng ngay lần đầu; lỗi ban đầu từ 37 về 0 sau tự sửa", size=20, after=6),
+        para("46% test chưa được xác nhận tự động, cần người ký duyệt", size=20, after=6),
+        para("Viết tay 201 test: 7–34 giờ (ước lượng theo giả định 2–10 phút/test, không phải số đo)",
+             size=16, color=GREY, after=0)], name="Kết luận tốc độ")
+
+    # 25. Độ chính xác
+    s = reg(25, content_slide(prs, "Độ chính xác: tùy cách ra lệnh"))
+    picture(s, FIG_V3 / "bug_theo_cach_ra_lenh.png", 9.4, 1.3, x=L, name="Bug theo cách ra lệnh")
+    card(s, 10.2, 1.4, 2.6, 4.5, [
+        para("92%", size=44, bold=True, color=RED, after=0),
+        para("khi tin tài liệu", size=18, after=10),
+        para("5%", size=44, bold=True, color=RED, after=0),
+        para("khi tin code", size=18, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Hai con số")
+    textbox(s, L, 6.1, W, 0.5, [para("68 bug một dòng, 8 module; kiểu TDD chỉ thấy tài liệu: 72%", size=16, color=GREY, after=0)],
+            name="Chú thích")
+
+    # 26. Nếu tài liệu sai
+    s = reg(26, content_slide(prs, "Nếu tài liệu sai thì sao?"))
+    column_chart(s, L, 1.3, 7.4, 4.7, ["Sai 0% hàm", "Sai 25% hàm", "Sai 50% hàm"],
+                 [("Phát hiện bug (%)", (72.1, 57.4, 41.2))], (RED,), name="Độ nhạy với tài liệu sai").chart.has_legend = False
+    card(s, 8.9, 1.4, 3.83, 4.6, [
+        para("Mỗi 25% hàm sai tài liệu, phát hiện giảm khoảng 15 điểm", size=20, bold=True, color=RED, after=10),
+        para("Không bug nào bị hợp thức hóa (0%)", size=18, after=8),
+        para("Báo động giả vẫn khoảng 1%", size=18, after=8),
+        para("92% là cận trên khi tài liệu đúng và đủ", size=18, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Nhận xét")
+
+    # 27. Kiểm soát AI
+    s = reg(27, content_slide(prs, "Kiểm soát AI có trách nhiệm"))
+    table(s, L, 1.35, [2.3, 4.9], [
+        ["Lớp", "Việc làm"],
+        ["Dữ liệu vào", "Quét bí mật trước khi gửi"],
+        ["Hộp cát", "Chạy test trong tiến trình giới hạn"],
+        ["Phân tích tĩnh", "Chặn lệnh hệ thống, mạng, xóa file"],
+        ["Cổng chất lượng", "Test chập chờn, không kiểm tra, trùng"],
+        ["Rà soát tự động", "Model chỉ đọc tài liệu; phần ngờ vực bị cách ly"],
+        ["Truy vết", "Ghi model, prompt, ngày vào file test"]],
+        row_h=0.62, header_h=0.6, size=18, bold_first_col=True, name="Bảng kiểm soát")
+    card(s, 8.1, 1.4, 4.63, 4.7, [
+        para("32 / 32", size=40, bold=True, color=RED, after=0),
+        para("test xấu bị chặn", size=18, after=8),
+        para("0 / 2", size=40, bold=True, color=RED, after=0),
+        para("test tốt bị chặn nhầm", size=18, after=8),
+        para("0", size=40, bold=True, color=RED, after=0),
+        para("thao tác nguy hiểm do AI sinh", size=18, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Số liệu kiểm soát")
+
+    # 28. Ưu và nhược
+    s = reg(28, content_slide(prs, "Ưu và nhược của LLM sinh unit test"))
     table(s, L, 1.5, [6.0, 6.13], [
         ["Ưu", "Nhược"],
-        ["Mutation score cao (90,8% so với 56,9%)", "Test có thể lỗi, mất cả file"],
+        ["Mutation score cao (90,9% so với 57,0%)", "Test có thể lỗi, mất cả file"],
         ["Test dễ đọc", "Test hợp thức hóa bug"],
         ["Ổn định hơn sau vòng sửa lỗi", "Nhiều test cần duyệt"],
-        ["Nhanh hơn (cùng máy, tải song song)", "Mã gửi ra ngoài, test chạy không sandbox"]],
+        ["Nhanh hơn 53% (đo tuần tự)", "Mã gửi ra ngoài, test chạy không sandbox"]],
         row_h=1.0, header_h=0.7, size=22, name="Bảng ưu nhược")
 
-    # 25. Kết luận
-    s = reg(25, content_slide(prs, "Kết luận"))
+    # 29. Kết luận
+    s = reg(29, content_slide(prs, "Kết luận"))
     cols = [
-        ("Đóng góp", ["Pipeline LLM 4 giai đoạn và hệ thống đánh giá cùng thang đo cho LLM và Pynguin",
-                      "Chỉ ra khó khăn khi dùng LLM sinh test: test lỗi, oracle"], True),
-        ("Hạn chế", ["8 module, 1 model, 20 bug nhân tạo", "Model có thể đã thấy 4 thư viện khi huấn luyện",
-                     "Mutation score chưa loại mutant tương đương"], False),
-        ("Hướng phát triển", ["Thêm model và dự án; bug thật", "Sinh test từ đặc tả; chạy trong sandbox"], False)]
+        ("Đóng góp", ["Giảm 53% thời gian; mutation 90,9% so với 57,0%",
+                      "Bắt 92% bug khi tin tài liệu, 5% khi tin code",
+                      "Khung kiểm soát chặn 32/32 test xấu"], True),
+        ("Hạn chế", ["8 module, 1 model, 68 bug nhân tạo", "Model có thể đã thấy 4 thư viện",
+                     "Tài liệu sai 50%: còn bắt 41%"], False),
+        ("Hướng phát triển", ["Thêm dự án và bug thật", "Người duyệt 46% test chưa xác nhận tự động; sandbox container"], False)]
     for i, (h, bl, hi) in enumerate(cols):
         x = L + i * 4.1
         paras = [para(h, size=26, bold=True, color=GOLD if hi else RED, after=12)]
-        paras += [para(b, size=20, color=WHITE if hi else DARK, bullet=True, after=10) for b in bl]
+        paras += [para(b, size=18, color=WHITE if hi else DARK, bullet=True, after=8) for b in bl]
         card(s, x, 1.5, 3.93, 4.3, paras, fill=RED if hi else CARD, name=h)
 
-    # 26. Hỏi đáp
-    s = reg(26, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
+    # 30. Hỏi đáp
+    s = reg(30, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
     textbox(s, 6.13, 2.45, 6.7, 2.6, [para("Cảm ơn thầy cô đã lắng nghe", size=48, bold=True, color=RED, after=0)],
             anchor=MSO_ANCHOR.MIDDLE, name="Cảm ơn")
     add_slide_number(s)

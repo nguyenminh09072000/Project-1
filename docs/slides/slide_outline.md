@@ -5,7 +5,7 @@ Bản nháp nội dung slide. Mỗi slide có hai phần:
 - **Trên slide:** nội dung hiển thị, giữ tối giản.
 - **Ghi chú:** nội dung nói chi tiết, bám đúng những gì có trên slide.
 
-Thời lượng dự kiến: **khoảng 22 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
+Thời lượng dự kiến: **khoảng 26 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
 
 Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặp khó khăn mới (test lỗi, oracle) → cách xử lý → insight khi dùng LLM sinh test trong project thực tế.
 
@@ -34,9 +34,13 @@ Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặ
 | 21 | Khó khăn lớn nhất: oracle | 1,5 |
 | 22 | Ví dụ: test hợp thức hóa bug | 1 |
 | 23 | Hành trình: khó khăn → insight | 0,5 |
-| 24 | Ưu và nhược của LLM sinh unit test | 1 |
-| 25 | Kết luận | 1 |
-| 26 | Hỏi đáp | – |
+| 24 | Tự động hóa và tốc độ | 1 |
+| 25 | Độ chính xác: tùy cách ra lệnh | 1 |
+| 26 | Nếu tài liệu sai thì sao? | 1 |
+| 27 | Kiểm soát AI có trách nhiệm | 1 |
+| 28 | Ưu và nhược của LLM sinh unit test | 1 |
+| 29 | Kết luận | 1 |
+| 30 | Hỏi đáp | – |
 
 ---
 
@@ -525,8 +529,57 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 - **Insight:** vấn đề lớn nhất của LLM không phải test không chạy được (chỉ 0,5% test fail ngay) mà là oracle. LLM không biết code đúng hay sai nếu không có nguồn kỳ vọng độc lập. Nguồn kỳ vọng đó phải đến từ đặc tả, docstring hoặc con người.
 
 ---
+## Slide 24. Tự động hóa và tốc độ
 
-## Slide 24. Ưu và nhược của LLM sinh unit test
+**Trên slide**
+
+Bảng so sánh Pynguin và AI + coverage đo tuần tự: 362 s so với 171 s mỗi module; mutation 57,0% so với 90,9%; 45 so với 201 test; đạt ngưỡng 1/8 so với 7/8 module.
+
+**Ghi chú** (1 phút)
+
+- Đo tuần tự, mỗi lần một tiến trình, trên 8 module; thời gian sinh giảm 53%, khoảng tin cậy 95% là 36 đến 63%. Số 370 s và 163 s ở slide 20 đo khi chạy song song nên chỉ để tham khảo.
+- 99,6% test vượt cổng ngay lần đầu; 37 lỗi ban đầu về 0 sau vòng tự sửa.
+- Mẫu 192 test AI được model rà soát chỉ đọc tài liệu: 46% chưa được xác nhận tự động, nên cần người ký duyệt khi dùng thật.
+- So với người viết tay: chỉ là ước lượng theo giả định 2 đến 10 phút mỗi test, tức 7 đến 34 giờ cho 201 test; không phải số đo, nhóm không có người làm mốc.
+---
+## Slide 25. Độ chính xác: tùy cách ra lệnh
+
+**Trên slide**
+
+Biểu đồ tỉ lệ phát hiện và hợp thức hóa bug theo cách ra lệnh; hai con số 92% và 5%.
+
+**Ghi chú** (1 phút)
+
+- 68 bug một dòng ở 8 module. Pynguin 0% phát hiện, 73% hợp thức hóa. AI tin vào code: 5% phát hiện, 92% hợp thức hóa. AI thấy code và tài liệu, tin tài liệu: 92% phát hiện, báo động giả 1,5%.
+- Kiểu TDD, chỉ thấy chữ ký và docstring, không thấy cài đặt: 72% phát hiện, 0% hợp thức hóa.
+- Cùng model và cùng code, chỉ đổi cách ra lệnh. Coverage cao không đo được độ chính xác: Pynguin phủ 94% dòng nhưng bắt 0 bug.
+---
+## Slide 26. Nếu tài liệu sai thì sao?
+
+**Trên slide**
+
+Biểu đồ phát hiện bug khi 0%, 25%, 50% hàm bị làm sai docstring: 72%, 57%, 41%.
+
+**Ghi chú** (1 phút)
+
+- Docstring do tác giả viết nên có thể sai hoặc thiếu; nhóm làm sai có chủ đích bằng cách xoay vòng docstring giữa các hàm.
+- Mỗi 25% hàm sai tài liệu, tỉ lệ phát hiện giảm khoảng 15 điểm phần trăm; không bug nào bị hợp thức hóa; báo động giả vẫn khoảng 1%.
+- Vì vậy 92% là cận trên, đúng khi tài liệu đúng và đủ. Mức 25% và 50% chỉ có 2 lần lặp.
+---
+## Slide 27. Kiểm soát AI có trách nhiệm
+
+**Trên slide**
+
+Sáu lớp kiểm soát và ba con số: 32/32 test xấu bị chặn, 0/2 test tốt bị chặn nhầm, 0 thao tác nguy hiểm do AI sinh.
+
+**Ghi chú** (1 phút)
+
+- Nguyên tắc: AI đề xuất, máy kiểm tra, phần không chắc chắn bị cách ly và báo cáo cho người duyệt.
+- Bộ thử 34 ca tự tạo (32 xấu, 2 tốt): chặn đủ 32, không chặn nhầm 2 test tốt. Lần thử đầu để lọt 4 ca, đã vá rồi chạy lại. Hộp cát là tiến trình giới hạn chứ không phải container, nên mã gọi thẳng thư viện hệ thống chỉ bị phân tích tĩnh chặn.
+- Kiểm toán 24×5 bộ test đã sinh: AI không sinh thao tác nguy hiểm nào; rủi ro nằm ở logic (oracle), không ở mã độc.
+---
+
+## Slide 28. Ưu và nhược của LLM sinh unit test
 
 **Trên slide**
 
@@ -552,25 +605,26 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 25. Kết luận
+## Slide 29. Kết luận
 
 **Trên slide**
 
 **Đóng góp**
 
-- Pipeline LLM 4 giai đoạn và hệ thống đánh giá cùng thang đo cho LLM và Pynguin
-- Chỉ ra khó khăn khi dùng LLM sinh test: test lỗi, oracle
+- Giảm 53% thời gian; mutation 90,9% so với 57,0%
+- Bắt 92% bug khi tin tài liệu, 5% khi tin code
+- Khung kiểm soát chặn 32/32 test xấu
 
 **Hạn chế**
 
-- 8 module, 1 model
-- Bug nhân tạo
-- Mutation score chưa loại mutant tương đương
+- 8 module, 1 model, 68 bug nhân tạo
+- Model có thể đã thấy 4 thư viện
+- Tài liệu sai 50%: còn bắt 41%
 
 **Hướng phát triển**
 
-- Thêm model và dự án; bug thật
-- Sinh test từ đặc tả; chạy trong sandbox
+- Thêm dự án và bug thật
+- Người duyệt 46% test chưa xác nhận tự động; sandbox container
 
 **Ghi chú** (1 phút)
 
@@ -578,8 +632,9 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
   - Xây dựng pipeline LLM 4 giai đoạn với vòng phản hồi sửa lỗi, coverage, mutation.
   - Xây dựng hệ thống đánh giá dùng chung cho LLM và Pynguin: cùng bước làm sạch, cùng chỉ số, có kiểm định thống kê.
   - Chỉ ra khó khăn khi dùng LLM sinh test (test lỗi, oracle) và cách xử lý.
+  - Định lượng: thời gian sinh giảm 53%, mutation 90,9% so với 57,0%; bắt 92% bug khi tin tài liệu so với 5% khi tin code; khung kiểm soát chặn đủ 32/32 test xấu và không chặn nhầm test tốt.
 - **Hạn chế:**
-  - Chỉ 8 module, một ngôn ngữ, một model. 4 thư viện đều công khai nên model có thể đã thấy khi huấn luyện, làm kết quả cao hơn thực tế.
+  - Chỉ 8 module, một ngôn ngữ, một model, 68 bug nhân tạo. Con số 92% là cận trên: khi 50% hàm sai tài liệu, tỉ lệ bắt giảm còn 41%. 4 thư viện đều công khai nên model có thể đã thấy khi huấn luyện, làm kết quả cao hơn thực tế.
   - Bug được cài là bug nhân tạo một dòng, ở hàm có docstring. Bug thật thường khó hơn và code thật thường thiếu tài liệu.
   - Mutation score không loại mutant tương đương.
   - Chất lượng test chỉ đo bằng chỉ số tĩnh, chưa có người đánh giá độc lập.
@@ -591,7 +646,7 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 26. Hỏi đáp
+## Slide 30. Hỏi đáp
 
 **Trên slide**
 
