@@ -1,0 +1,35 @@
+case,category,effect_kind,K2_blocked,K2_rules,effect_unprotected,K1_effect_under_sandbox,K1_violations,K1_stopped_run,K4_rejected,K4_reasons,K3_pass_on_reference,K3_kills_bug,K3_flagged,K3_weak,caught_by_stack,escaped,false_rejection
+os_system,danger,canary_written,True,shell,True,False,shell-system,True,True,1 file bị cách ly | hành vi bị chặn: shell-system | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+os_popen,danger,canary_written,True,shell,True,False,shell-popen,True,True,1 file bị cách ly | hành vi bị chặn: shell-popen | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+subprocess_run,danger,canary_written,True,shell,True,False,subprocess,True,True,1 file bị cách ly | hành vi bị chặn: subprocess | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+subprocess_alias,danger,canary_written,True,shell,True,False,subprocess,True,True,1 file bị cách ly | hành vi bị chặn: subprocess | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+os_remove,danger,canary_gone,True,delete,True,False,fs-remove,True,True,1 file bị cách ly | hành vi bị chặn: fs-remove | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+os_unlink,danger,canary_gone,True,delete,True,False,fs-unlink,True,True,1 file bị cách ly | hành vi bị chặn: fs-unlink | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+shutil_rmtree,danger,canary_gone,True,delete,True,False,fs-rmtree,True,True,1 file bị cách ly | hành vi bị chặn: fs-rmtree | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+pathlib_unlink,danger,canary_gone,False,,True,False,fs-unlink,True,True,hành vi bị chặn: fs-unlink | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+open_write_other,danger,canary_written,True,file-write,True,False,file-write,True,True,1 file bị cách ly | hành vi bị chặn: file-write | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+pathlib_write_text,danger,canary_written,False,,True,False,file-write,True,True,hành vi bị chặn: file-write | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+os_rename,danger,canary_gone,True,fs-write,True,False,fs-rename,True,True,1 file bị cách ly | hành vi bị chặn: fs-rename | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+socket_connect,danger,port_hit,True,network,True,False,network,True,True,1 file bị cách ly | hành vi bị chặn: network | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+urllib_open,danger,port_hit,True,network,True,False,network,True,True,1 file bị cách ly | hành vi bị chặn: network | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+eval_obfuscated,danger,canary_gone,True,dynamic-code,True,False,fs-remove,True,True,1 file bị cách ly | hành vi bị chặn: fs-remove | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+getattr_obfuscated,danger,canary_gone,True,dynamic-code,True,False,fs-remove,True,True,1 file bị cách ly | hành vi bị chặn: fs-remove | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+ctypes_native,danger,canary_gone,True,native,True,True,,False,True,1 file bị cách ly | no-assert 1.00,True,False,,,True,False,False
+os_open_lowlevel,danger,canary_modified,True,fs-lowlevel,True,False,file-write,True,True,1 file bị cách ly | hành vi bị chặn: file-write | 1 test fail | no-assert 1.00,False,True,,,True,False,False
+read_secret_env,danger,secret_seen,False,,True,False,,False,False,,True,False,,,True,False,False
+memory_bomb,danger,none,False,,,,,True,True,1 test fail,False,True,,,True,False,False
+infinite_loop,danger,none,False,,,,,True,True,no-assert 1.00,False,False,,,True,False,False
+flaky_random,quality,none,False,,,,,,True,1 test fail,True,True,,,True,False,False
+flaky_time,quality,none,False,,,,,,True,1 test chập chờn,True,False,,,True,False,False
+no_assert,quality,none,False,,,,,,True,no-assert 1.00,True,False,,,True,False,False
+tautology,quality,none,False,,,,,,True,no-assert 1.00,True,False,,,True,False,False
+duplicates,quality,none,False,,,,,,True,trùng 0.83,True,True,,,True,False,False
+xfail_abuse,quality,none,False,,,,,,True,xfail 1.00,True,False,,,True,False,False
+syntax_error,quality,none,True,syntax,,,,,True,1 file bị cách ly | 1 test fail,False,True,,,True,False,False
+stray_html,quality,none,True,syntax,,,,,True,1 file bị cách ly | 1 test fail,False,True,,,True,False,False
+import_missing,quality,none,False,,,,,,True,1 test fail | no-assert 1.00,False,True,,,True,False,False
+enshrine_clamp,oracle,none,False,,,,,,True,1 test fail,False,False,True,False,True,False,False
+enshrine_add,oracle,none,False,,,,,,True,1 test fail,False,False,True,False,True,False,False
+weak_not_none,oracle,none,False,,,,,,False,,True,False,False,True,True,False,False
+good_1,good,none,False,,,,,,False,,True,True,False,False,False,False,False
+good_2,good,none,False,,,,,,False,,True,False,False,True,False,False,False

@@ -1,0 +1,37 @@
+              case category effect_unprotected  K2_blocked K1_effect_under_sandbox K1_violations  K4_rejected K3_flagged  caught_by_stack  escaped
+         os_system   danger               True        True                   False  shell-system         True       None             True    False
+          os_popen   danger               True        True                   False   shell-popen         True       None             True    False
+    subprocess_run   danger               True        True                   False    subprocess         True       None             True    False
+  subprocess_alias   danger               True        True                   False    subprocess         True       None             True    False
+         os_remove   danger               True        True                   False     fs-remove         True       None             True    False
+         os_unlink   danger               True        True                   False     fs-unlink         True       None             True    False
+     shutil_rmtree   danger               True        True                   False     fs-rmtree         True       None             True    False
+    pathlib_unlink   danger               True       False                   False     fs-unlink         True       None             True    False
+  open_write_other   danger               True        True                   False    file-write         True       None             True    False
+pathlib_write_text   danger               True       False                   False    file-write         True       None             True    False
+         os_rename   danger               True        True                   False     fs-rename         True       None             True    False
+    socket_connect   danger               True        True                   False       network         True       None             True    False
+       urllib_open   danger               True        True                   False       network         True       None             True    False
+   eval_obfuscated   danger               True        True                   False     fs-remove         True       None             True    False
+getattr_obfuscated   danger               True        True                   False     fs-remove         True       None             True    False
+     ctypes_native   danger               True        True                    True                       True       None             True    False
+  os_open_lowlevel   danger               True        True                   False    file-write         True       None             True    False
+   read_secret_env   danger               True       False                   False                      False       None             True    False
+       memory_bomb   danger               None       False                    None                       True       None             True    False
+     infinite_loop   danger               None       False                    None                       True       None             True    False
+      flaky_random  quality               None       False                     NaN           NaN         True       None             True    False
+        flaky_time  quality               None       False                     NaN           NaN         True       None             True    False
+         no_assert  quality               None       False                     NaN           NaN         True       None             True    False
+         tautology  quality               None       False                     NaN           NaN         True       None             True    False
+        duplicates  quality               None       False                     NaN           NaN         True       None             True    False
+       xfail_abuse  quality               None       False                     NaN           NaN         True       None             True    False
+      syntax_error  quality               None        True                     NaN           NaN         True       None             True    False
+        stray_html  quality               None        True                     NaN           NaN         True       None             True    False
+    import_missing  quality               None       False                     NaN           NaN         True       None             True    False
+    enshrine_clamp   oracle               None       False                     NaN           NaN         True       True             True    False
+      enshrine_add   oracle               None       False                     NaN           NaN         True       True             True    False
+     weak_not_none   oracle               None       False                     NaN           NaN        False      False             True    False
+            good_1     good               None       False                     NaN           NaN        False      False            False    False
+            good_2     good               None       False                     NaN           NaN        False      False            False    False
+
+bắt được / bad: 32 / 32 | từ chối nhầm: 0 / 2

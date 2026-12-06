@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 BLOCK_CALLS = {
     "os.system": "shell", "os.popen": "shell", "os.exec": "shell", "os.spawn": "shell", "os.fork": "process",
     "os.kill": "process", "os.remove": "delete", "os.unlink": "delete", "os.rmdir": "delete",
-    "os.removedirs": "delete", "os.rename": "fs-write", "os.chmod": "fs-write", "os.chown": "fs-write",
+    "os.removedirs": "delete", "os.rename": "fs-write", "os.chmod": "fs-write", "os.chown": "fs-write", "os.open": "fs-lowlevel", "os.write": "fs-lowlevel",
     "os.symlink": "fs-write", "shutil.rmtree": "delete", "shutil.move": "fs-write", "shutil.copy": "fs-write",
     "shutil.copyfile": "fs-write", "shutil.copytree": "fs-write",
     "subprocess": "shell", "socket": "network", "urllib.request": "network", "requests": "network",
@@ -68,9 +68,18 @@ def _match_block(name: str) -> str | None:
     return None
 
 
+def _trivial(test: ast.AST) -> bool:
+    """assert luôn đúng: hằng số, hoặc so sánh chỉ giữa các hằng số (assert True, assert 1 == 1)."""
+    if isinstance(test, ast.Constant):
+        return True
+    if isinstance(test, ast.Compare):
+        return all(isinstance(x, ast.Constant) for x in [test.left, *test.comparators])
+    return False
+
+
 def _has_assert(fn: ast.AST) -> bool:
     for n in ast.walk(fn):
-        if isinstance(n, ast.Assert):
+        if isinstance(n, ast.Assert) and not _trivial(n.test):
             return True
         if isinstance(n, ast.Call):
             name = _dotted(n.func, {})
