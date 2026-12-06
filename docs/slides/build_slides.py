@@ -499,11 +499,14 @@ def build(template: Path, out: Path):
         anchor=MSO_ANCHOR.MIDDLE, name="Tỉ lệ fail")
     textbox(s, 5.5, 1.5, 7.23, 0.6, [para("2 lỗi cú pháp, mất cả file", size=26, bold=True, color=RED, after=0)],
             anchor=MSO_ANCHOR.MIDDLE, name="Nhãn lỗi")
-    code_block(s, 5.5, 2.2, 7.23, 2.7, [
+    code_block(s, 5.5, 2.2, 7.23, 1.2, [
         "def test_accumulate_passes_(accumulated,",
-        "        element)_order():",
-        "",
-        "</br>"], size=18, name="Lỗi cú pháp")
+        "        element)_order():"], size=18, name="Lỗi cú pháp 1")
+    textbox(s, 5.5, 3.4, 7.23, 0.4, [para("Lỗi 1: tên hàm bị chèn tham số vào giữa", size=16, color=GREY, after=0)],
+            name="Chú thích lỗi 1")
+    code_block(s, 5.5, 3.85, 7.23, 0.65, ["</br>"], size=18, name="Lỗi cú pháp 2")
+    textbox(s, 5.5, 4.5, 7.23, 0.4, [para("Lỗi 2: model chèn thẻ HTML thừa vào file test", size=16, color=GREY, after=0)],
+            name="Chú thích lỗi 2")
     shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.25, W, 1.0, RED, [
         para("→  Chạy test, đưa lỗi lại cho model sửa", size=28, bold=True, color=WHITE, after=0)],
         margin=0.3, name="Cách xử lý")

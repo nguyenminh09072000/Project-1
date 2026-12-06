@@ -370,8 +370,15 @@ Claude Haiku 5.5 · effort medium · 3 lần lặp
 
 ```text
 def test_accumulate_passes_(accumulated, element)_order():
+```
+
+Lỗi 1: tên hàm bị chèn tham số vào giữa.
+
+```text
 </br>
 ```
+
+Lỗi 2: model chèn thẻ HTML thừa vào file test.
 
 → Chạy test, đưa lỗi lại cho model sửa
 
