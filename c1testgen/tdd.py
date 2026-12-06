@@ -8,6 +8,8 @@ Test không phụ thuộc bug nên một bộ test dùng lại cho mọi bộ bu
 from __future__ import annotations
 
 import argparse
+import ast
+import random
 import shutil
 import sys
 
@@ -35,12 +37,29 @@ cases, boundaries, invalid inputs and documented errors.
 OUT = ROOT / "results_v3" / "tdd"
 
 
-def gen(cfg, reps: int, max_calls: int) -> int:
+def corrupt_source(source: str, frac: float, seed: int = 11) -> str:
+    """Làm sai tài liệu: xoay vòng docstring giữa một tỉ lệ `frac` các hàm công khai có docstring."""
+    tree = ast.parse(source)
+    nodes = []
+    for node in tree.body:
+        for n in [node] + (list(node.body) if isinstance(node, ast.ClassDef) else []):
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_") and ast.get_docstring(n):
+                nodes.append(n)
+    k = max(2, round(frac * len(nodes))) if frac > 0 else 0
+    chosen = random.Random(seed).sample(nodes, min(k, len(nodes)))
+    docs = [ast.get_docstring(n, clean=False) for n in chosen]
+    for n, d in zip(chosen, docs[1:] + docs[:1]):
+        n.body[0].value = ast.Constant(d)
+    return ast.unparse(tree)
+
+
+def gen(cfg, reps: int, max_calls: int, frac: float = 0.0) -> int:
+    tool = "llm_tdd" if frac == 0 else f"llm_tdd_c{round(frac * 100)}"
     made = 0
     try:
         for rep in range(reps):
             for t in cfg.targets(ALL_MODULES):
-                d = OUT / "tests" / f"rep{rep}" / "llm_tdd" / t.module
+                d = OUT / "tests" / f"rep{rep}" / tool / t.module
                 f = d / f"test_{t.module.replace('.', '_')}_tdd.py"
                 if f.exists():
                     continue
@@ -48,13 +67,14 @@ def gen(cfg, reps: int, max_calls: int) -> int:
                     print("[tdd] đạt trần lượt gọi của lô")
                     return 0
                 d.mkdir(parents=True, exist_ok=True)
-                spec = spec_text(t.file.read_text(encoding="utf-8"), max_chars=60000)
+                src = t.file.read_text(encoding="utf-8")
+                spec = spec_text(corrupt_source(src, frac) if frac else src, max_chars=60000)
                 prompt = (f"Module under test: `{t.module}`. Import it as `import {t.module}` or "
                           f"`from {t.module} import ...`.\n\n<documentation>\n{spec}\n</documentation>\n\n"
                           "Write a complete pytest test file for this module from the documentation alone.")
                 client = CliClient(cfg.llm, cfg.pricing, d / "calls.jsonl")
                 try:
-                    text = client.send(Conversation(TDD_SYSTEM), prompt, "llm_tdd")
+                    text = client.send(Conversation(TDD_SYSTEM), prompt, tool)
                 except LLMRefusal as e:
                     print(f"[tdd] {t.module}: {e}")
                     continue
@@ -71,10 +91,10 @@ def install(cfg) -> None:
     for name in ("a", "b", "c"):
         c = set_cfg(cfg, name)
         for rep_dir in sorted((OUT / "tests").glob("rep*")):
-            for mod_dir in sorted((rep_dir / "llm_tdd").glob("*")):
+            for mod_dir in sorted(rep_dir.glob("llm_tdd*/*")):
                 if not (c.results_dir / "bugs" / "sources" / mod_dir.name / "bugs.json").exists():
                     continue
-                dest = c.results_dir / "bugs" / "tests" / rep_dir.name / "llm_tdd" / mod_dir.name
+                dest = c.results_dir / "bugs" / "tests" / rep_dir.name / mod_dir.parent.name / mod_dir.name
                 shutil.rmtree(dest, ignore_errors=True)
                 dest.mkdir(parents=True)
                 for f in mod_dir.glob("test_*.py"):
@@ -84,7 +104,7 @@ def install(cfg) -> None:
 def judge(cfg) -> None:
     for name in ("a", "b", "c"):
         c = set_cfg(cfg, name)
-        bugs.judge(c, only_tools=["llm_tdd"], suffix="_tdd")
+        bugs.judge(c, only_tools=sorted({p.name for p in (OUT / "tests").glob("rep*/llm_tdd*")}), suffix="_tdd")
 
 
 def main(argv=None) -> int:
@@ -93,10 +113,11 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default="config_v2.yaml")
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--max-calls", type=int, default=12)
+    ap.add_argument("--corrupt", type=float, default=0.0, help="tỉ lệ hàm bị làm sai docstring (0.25, 0.5)")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     if a.cmd == "gen":
-        return gen(cfg, a.reps, a.max_calls)
+        return gen(cfg, a.reps, a.max_calls, a.corrupt)
     (install if a.cmd == "install" else judge)(cfg)
     return 0
 

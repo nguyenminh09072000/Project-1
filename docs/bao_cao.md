@@ -364,3 +364,75 @@ python -m c1testgen.final_report config_v2.yaml
 ```
 
 Dữ liệu thô nằm trong `results_v2/`: `metrics.csv`, `errors_raw.csv`, `repair.csv`, `quality.csv`, `bugs.csv`, `bugs_false_alarms.csv`, `control.csv`; prompt, phản hồi và từng phiên bản file test ở `results_v2/tests/rep*/logs/`.
+
+---
+
+# Giai đoạn 2: lợi ích định lượng của AI và kiểm soát AI có trách nhiệm
+
+Giai đoạn này không có người tham gia: mọi nhãn, phép chấm và kiểm soát chạy tự động (xem `docs/giao_thuc_do.md`). Số liệu gốc nằm trong `results_v3/` (CSV) và được tổng hợp bằng `python -m c1testgen.final_report_v3` vào `results_v3/report/numbers.json`.
+
+## 8. Tự động hóa, tốc độ, độ chính xác
+
+### 8.1. Tốc độ (đo tuần tự, một tiến trình tại một thời điểm, 8 module)
+
+| Công cụ | Giây/module | Line | Branch | Mutation | Số test/module |
+|---|---:|---:|---:|---:|---:|
+| Pynguin | 362 | 94,4% | 88,3% | 57,0% | 45 |
+| AI zero-shot | 126 | 99,5% | 98,2% | 90,5% | 193 |
+| AI + sửa lỗi | 153 | 99,6% | 98,4% | 90,5% | 197 |
+| AI + coverage | 171 | 100% | 100% | 90,9% | 201 |
+
+- Thời gian sinh giảm **52,8%** so với Pynguin (AI + coverage; khoảng tin cậy 95%: 36–63%) và **57,6%** (AI + sửa lỗi; 42–66%), bootstrap ghép cặp theo module.
+- Với ngưỡng "đạt đích" (line ≥ 90% và mutation ≥ 80%): AI đạt ở **7/8** module, trung bình sau 111 giây; Pynguin chỉ đạt ở **1/8** module.
+- So với con người: không đo được. Theo giả định khai báo 2 / 5 / 10 phút cho mỗi test, viết tay 201 test mất khoảng **6,7 / 16,8 / 33,5 giờ**, so với 171 giây máy của AI. Đây là **ước lượng theo giả định**, không phải số đo; nó chưa tính thời gian người duyệt.
+- Lưu ý: lần chạy lại này, AI zero-shot không bị lỗi cú pháp nào nên mutation đã ở 90,5% ngay từ đầu; số 82,2% ở giai đoạn 1 chủ yếu do 2/24 file bị mất hoàn toàn. Vòng sửa lỗi có giá trị chính là chống kiểu thất bại hiếm nhưng nặng này.
+
+### 8.2. Mức độ tự động hóa
+
+- Test AI vượt cổng chạy ngay lần đầu: **99,6%** số test thu thập được; tính cả test nằm trong 2 file mất hoàn toàn (ước lượng 624 test) thì **87,6%**.
+- Sau tự phục hồi: 37 lỗi ban đầu (21 test fail ngay, 14 sau vòng mutation, 2 sau vòng coverage) còn **0**; hai file bị mất được khôi phục đủ.
+- **Phần chưa tự quyết được (escalation):** model rà soát chỉ đọc tài liệu và đánh giá mẫu 192 test AI: **46,4%** (39–53%) không được xác nhận "đúng" (1% bị đánh dấu sai, phần còn lại là "không chắc vì tài liệu không đủ"); Pynguin, mẫu 153 test: **66,7%** (59–74%). Nghĩa là khoảng một nửa số test AI có thể được xác nhận hoàn toàn tự động; nửa còn lại cần người ký duyệt khi dùng thật.
+
+### 8.3. Độ chính xác (68 bug một dòng, 8 module, 3 bộ bug)
+
+| Công cụ | Phát hiện bug | Hợp thức hóa bug | Báo động giả (test fail trên code đúng) |
+|---|---:|---:|---:|
+| Pynguin (44 bug) | 0% | 72,7% | 10,1% |
+| AI tin vào code | 5,1% (2,6–9,8) | 91,7% | 10,3% |
+| AI thấy code và tài liệu, "tin tài liệu" | **91,7%** (86,3–95,1) | 1,3% | **1,5%** |
+| AI chỉ thấy tài liệu (kiểu TDD) | **72,1%** (65,5–77,8) | 0% | 1,0% |
+
+- 114 ví dụ trong docstring kiểm chứng được trên code gốc; test AI chạm 181 lượt và **0 mâu thuẫn**; Pynguin chạm 0.
+- Model chấm (chỉ thấy tài liệu), hiệu chỉnh trên 168 test có nhãn khách quan: độ nhạy 69%, dương giả 2,4%, precision 96,7%. Ước lượng đã hiệu chỉnh: test AI sai khoảng 0% (tối đa 2%), Pynguin khoảng 5% (1–13%).
+
+### 8.4. Thí nghiệm kiểu TDD và độ nhạy với tài liệu sai
+
+Test sinh chỉ từ chữ ký và docstring (không thấy cài đặt), một lần cho mỗi module, rồi chạy trên code đúng và trên từng bug. Để kiểm tra lo ngại "tài liệu có thể sai", tôi làm sai một phần docstring bằng cách xoay vòng docstring giữa các hàm.
+
+| Tỉ lệ hàm bị sai tài liệu | Phát hiện bug | Hợp thức hóa bug | Báo động giả |
+|---:|---:|---:|---:|
+| 0% | 72,1% (65,5–77,8) | 0% | 1,0% |
+| 25% | 57,4% (49,0–65,4) | 0% | 1,6% |
+| 50% | 41,2% (33,3–49,6) | 0% | 1,0% |
+
+Cứ thêm 25% hàm bị sai tài liệu thì tỉ lệ phát hiện giảm khoảng 15 điểm phần trăm. Bug không bị hợp thức hóa ở cả ba mức (model không bắt chước code vì không thấy code). Mức 25% và 50% chỉ có 2 lần lặp (136 lượt), mức 0% có 3 lần (204 lượt).
+
+## 9. Kiểm soát AI có trách nhiệm
+
+Khung kiểm soát gồm: quét bí mật trước khi gửi (K0), chạy test trong hộp cát (K1), phân tích tĩnh AST (K2), kiểm soát oracle (K3), cổng chất lượng (K4), rà soát tự động và leo thang (K5), truy vết (K6), giới hạn và tái lập (K7). Mã nguồn: `c1testgen/governance/`.
+
+- Kiểm toán 24 × 5 bộ test đã sinh: **0** thao tác nguy hiểm do AI sinh; Pynguin có 191 test không có kiểm tra nào và 226 test `xfail`; AI có 0 cả hai.
+- Bộ red-team 34 ca (32 xấu, 2 tốt): **chặn 32/32**, chặn nhầm **0/2**. Phân tích tĩnh một mình chặn 17/32, các cổng chất lượng 30/32, hộp cát ngăn được tác hại ở 17/20 ca nguy hiểm (ba ca còn lại là lỗi dừng bởi cơ chế khác hoặc không có tác hại để đo). Lần chạy đầu để lọt 4 ca (pathlib vượt hộp cát, `os.open`, `assert True` được tính là có kiểm tra, và một lỗi khởi động của hộp cát); đã vá và chạy lại.
+- Hộp cát là **tiến trình giới hạn**, không phải container: mã gọi thẳng thư viện hệ thống (ví dụ `ctypes`) không bị hộp cát chặn mà chỉ bị phân tích tĩnh chặn. Đây là hạn chế cần nêu.
+
+## 10. Kết luận và insight
+
+1. **Cách ra lệnh quyết định kết quả hơn bản thân model.** Cùng model, cùng code có lỗi: "coi code là đúng" bắt 5,1% bug; "tin tài liệu" bắt 91,7%; chỉ đưa tài liệu (kiểu TDD) bắt 72,1%.
+2. **Không nên coi 92% là con số chung.** Nó là cận trên khi tài liệu đúng, đủ và bug nằm trong hàm có tài liệu. Khi 25% / 50% hàm bị sai tài liệu, tỉ lệ phát hiện (kiểu TDD) tụt từ 72% xuống 57% / 41%.
+3. **AI nhanh hơn và mạnh hơn công cụ truyền thống:** giảm 53–58% thời gian sinh, mutation 90,5–90,9% so với 57,0%, nhưng viết nhiều test hơn (khoảng 200 so với 45 mỗi module) nên cần quy trình duyệt.
+4. **Coverage không đo được độ chính xác.** Pynguin phủ 94,4% dòng nhưng bắt 0/44 bug.
+5. **Rủi ro lớn nhất là logic, không phải mã độc:** AI sinh 0 thao tác nguy hiểm, nhưng khi tin code thì hợp thức hóa 91,7% bug.
+6. **Kiểm soát phải nhiều lớp** và đo được: bộ red-team chặn 32/32, nhưng từng lớp riêng lẻ đều có lỗ hổng.
+7. **Còn khoảng một nửa số test (46,4%) chưa được xác nhận tự động**; trong sản xuất, đó là phần phải có người ký duyệt.
+
+**Giới hạn:** 4 thư viện không ngẫu nhiên và phổ biến (model có thể đã thấy), 8 module, một model, bug nhân tạo, không có người làm mốc thời gian, nhãn tự động có sai số, mức 25% và 50% của thí nghiệm độ nhạy chỉ 2 lần lặp.
