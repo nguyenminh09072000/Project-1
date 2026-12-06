@@ -1,0 +1,16 @@
+{
+  "tool": "llm_zero",
+  "module": "boltons.strutils",
+  "project": "boltons",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 231.5,
+  "llm_seconds": 231.4,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 61005,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 24398,
+  "cost_usd": 0.0336,
+  "history": []
+}

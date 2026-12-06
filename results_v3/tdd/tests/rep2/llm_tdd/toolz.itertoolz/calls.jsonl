@@ -1,0 +1,1 @@
+{"purpose": "llm_tdd", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 33.05, "input": 2, "output": 8371, "cache_read": 7529, "cache_write": 701}

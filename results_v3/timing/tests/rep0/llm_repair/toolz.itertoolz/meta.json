@@ -1,0 +1,29 @@
+{
+  "tool": "llm_repair",
+  "module": "toolz.itertoolz",
+  "project": "toolz",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 281.8,
+  "llm_seconds": 278.5,
+  "llm_calls": 2,
+  "input_tokens": 4,
+  "output_tokens": 77408,
+  "cache_read_tokens": 16617,
+  "cache_write_tokens": 74763,
+  "cost_usd": 0.0482,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 310,
+      "failed": 2,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 312,
+      "final_failed": 0
+    }
+  ]
+}

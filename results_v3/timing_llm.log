@@ -1,0 +1,41 @@
+[generate] rep0 llm string_utils.validation
+  [string_utils.validation] snapshot llm_zero: 1 file(s), $0.0141
+  [string_utils.validation] snapshot llm_repair: 1 file(s), $0.0226
+  [string_utils.validation] snapshot llm_cov: 1 file(s), $0.0226
+  [string_utils.validation] snapshot llm_mut: 2 file(s), $0.0335
+[generate] rep0 llm string_utils.manipulation
+  [string_utils.manipulation] snapshot llm_zero: 1 file(s), $0.0158
+  [string_utils.manipulation] snapshot llm_repair: 1 file(s), $0.0239
+  [string_utils.manipulation] snapshot llm_cov: 2 file(s), $0.0266
+  [string_utils.manipulation] snapshot llm_mut: 3 file(s), $0.0339
+[generate] rep0 llm flutils.strutils
+  [flutils.strutils] snapshot llm_zero: 1 file(s), $0.0093
+  [flutils.strutils] snapshot llm_repair: 1 file(s), $0.0093
+  [flutils.strutils] snapshot llm_cov: 1 file(s), $0.0093
+  [flutils.strutils] snapshot llm_mut: 1 file(s), $0.0093
+[generate] rep0 llm flutils.namedtupleutils
+  [flutils.namedtupleutils] snapshot llm_zero: 1 file(s), $0.0103
+  [flutils.namedtupleutils] snapshot llm_repair: 1 file(s), $0.0103
+  [flutils.namedtupleutils] snapshot llm_cov: 2 file(s), $0.0148
+  [flutils.namedtupleutils] snapshot llm_mut: 3 file(s), $0.0171
+[generate] rep0 llm toolz.itertoolz
+  [toolz.itertoolz] snapshot llm_zero: 1 file(s), $0.0308
+  [toolz.itertoolz] snapshot llm_repair: 1 file(s), $0.0482
+  [toolz.itertoolz] snapshot llm_cov: 3 file(s), $0.057
+  [toolz.itertoolz] snapshot llm_mut: 4 file(s), $0.0664
+[generate] rep0 llm toolz.dicttoolz
+  [toolz.dicttoolz] snapshot llm_zero: 1 file(s), $0.0167
+  [toolz.dicttoolz] snapshot llm_repair: 1 file(s), $0.0167
+  [toolz.dicttoolz] snapshot llm_cov: 1 file(s), $0.0167
+  [toolz.dicttoolz] snapshot llm_mut: 2 file(s), $0.0241
+[generate] rep0 llm boltons.mathutils
+  [boltons.mathutils] snapshot llm_zero: 1 file(s), $0.0123
+  [boltons.mathutils] snapshot llm_repair: 1 file(s), $0.0202
+  [boltons.mathutils] snapshot llm_cov: 1 file(s), $0.0202
+  [boltons.mathutils] snapshot llm_mut: 2 file(s), $0.0233
+[generate] rep0 llm boltons.strutils
+  [boltons.strutils] snapshot llm_zero: 1 file(s), $0.0336
+  [boltons.strutils] snapshot llm_repair: 1 file(s), $0.0492
+  [boltons.strutils] snapshot llm_cov: 2 file(s), $0.0551
+  [boltons.strutils] snapshot llm_mut: 3 file(s), $0.0638
+exit=0

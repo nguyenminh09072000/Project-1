@@ -1,0 +1,16 @@
+{
+  "tool": "llm_zero",
+  "module": "boltons.mathutils",
+  "project": "boltons",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 88.6,
+  "llm_seconds": 88.5,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 23284,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 5500,
+  "cost_usd": 0.0123,
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "tool": "llm_zero",
+  "module": "toolz.itertoolz",
+  "project": "toolz",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 218.7,
+  "llm_seconds": 218.7,
+  "llm_calls": 1,
+  "input_tokens": 2,
+  "output_tokens": 57540,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 16617,
+  "cost_usd": 0.0308,
+  "history": []
+}

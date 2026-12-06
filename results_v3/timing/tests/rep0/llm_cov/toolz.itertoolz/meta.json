@@ -1,0 +1,49 @@
+{
+  "tool": "llm_cov",
+  "module": "toolz.itertoolz",
+  "project": "toolz",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "generation_seconds": 333.9,
+  "llm_seconds": 323.8,
+  "llm_calls": 4,
+  "input_tokens": 8,
+  "output_tokens": 85159,
+  "cache_read_tokens": 186777,
+  "cache_write_tokens": 100717,
+  "cost_usd": 0.057,
+  "history": [
+    {
+      "stage": "initial",
+      "repair_iter": 0,
+      "passed": 310,
+      "failed": 2,
+      "collection_error": false
+    },
+    {
+      "stage": "initial",
+      "final_passed": 312,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage0",
+      "line": 0.9862258953168044,
+      "branch": 0.9666666666666667
+    },
+    {
+      "stage": "coverage1",
+      "final_passed": 6,
+      "final_failed": 0
+    },
+    {
+      "stage": "coverage1",
+      "line": 1.0,
+      "branch": 0.9944444444444445
+    },
+    {
+      "stage": "coverage2",
+      "final_passed": 2,
+      "final_failed": 0
+    }
+  ]
+}

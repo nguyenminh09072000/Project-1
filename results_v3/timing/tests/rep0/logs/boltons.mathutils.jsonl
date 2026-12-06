@@ -1,0 +1,3 @@
+{"purpose": "initial", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 88.52, "input": 2, "output": 23284, "cache_read": 0, "cache_write": 5500}
+{"purpose": "initial_repair0", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 31.86, "input": 2, "output": 9715, "cache_read": 5500, "cache_write": 23635}
+{"purpose": "mutation1", "model": "claude-haiku-5-5", "stop_reason": "end_turn", "seconds": 16.61, "input": 2, "output": 3062, "cache_read": 29135, "cache_write": 10144}

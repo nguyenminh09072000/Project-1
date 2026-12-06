@@ -147,7 +147,7 @@ def generate_pynguin(cfg: Config, target: ModuleTarget) -> None:
     pynguin_runner.generate(out_cfg, buggy, 0)
 
 
-def judge(cfg: Config) -> None:
+def judge(cfg: Config, only_tools: list[str] | None = None, suffix: str = "") -> None:
     targets = {t.module: t for t in cfg.targets()}
     rows, alarms, tests_detail = [], [], []
     for suite in sorted((cfg.results_dir / "bugs" / "tests").glob("rep*/*/*")):
@@ -155,6 +155,8 @@ def judge(cfg: Config) -> None:
         if not files:
             continue
         rep, tool, module = int(suite.parts[-3][3:]), suite.parts[-2], suite.name
+        if only_tools and tool not in only_tools:
+            continue
         target = targets[module]
         bugs = select_bugs(cfg, target)
         original = target.file.read_text(encoding="utf-8").splitlines(keepends=True)
@@ -187,12 +189,12 @@ def judge(cfg: Config) -> None:
                          "tests": len(buggy), "detecting_tests": detected, "enshrining_tests": enshrined,
                          "outcome": "detected" if detected else "enshrined" if enshrined else "missed"})
         print(f"[bugs] judged rep{rep} {tool} {module}")
-    with (cfg.results_dir / "bugs_false_alarms.csv").open("w", newline="", encoding="utf-8") as f:
+    with (cfg.results_dir / f"bugs_false_alarms{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(alarms[0]))
         w.writeheader()
         w.writerows(alarms)
-    (cfg.results_dir / "bugs_tests.json").write_text(json.dumps(tests_detail), encoding="utf-8")
-    out = cfg.results_dir / "bugs.csv"
+    (cfg.results_dir / f"bugs_tests{suffix}.json").write_text(json.dumps(tests_detail), encoding="utf-8")
+    out = cfg.results_dir / f"bugs{suffix}.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
