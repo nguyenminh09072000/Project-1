@@ -1,0 +1,26 @@
+{
+  "coverage1": {
+    "failed_first": 2,
+    "failed_last": 0,
+    "collection_errors_first": 0,
+    "collection_errors_last": 0,
+    "runs": 14,
+    "recovered_share": 1.0
+  },
+  "initial": {
+    "failed_first": 21,
+    "failed_last": 0,
+    "collection_errors_first": 0,
+    "collection_errors_last": 0,
+    "runs": 24,
+    "recovered_share": 1.0
+  },
+  "mutation1": {
+    "failed_first": 14,
+    "failed_last": 0,
+    "collection_errors_first": 0,
+    "collection_errors_last": 0,
+    "runs": 17,
+    "recovered_share": 1.0
+  }
+}
