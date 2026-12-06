@@ -26,8 +26,10 @@ from pptx.util import Emu, Inches, Pt
 HERE = Path(__file__).parent
 FIG = HERE / "figures"
 DOCS_FIG = HERE.parent / "figures"
-DEFAULT_TEMPLATE = Path(r"C:\Users\GB4\Downloads\[HUST] - RED PPT TEMPLATE 2026 - 16x9.pptx")
+HUST_TEMPLATE = Path(r"C:\Users\GB4\Downloads\[HUST] - RED PPT TEMPLATE 2026 - 16x9.pptx")
 DEFAULT_OUT = HERE / "Sinh_Unit_test_tu_dong.pptx"
+# Không có file template gốc thì dùng chính bản slide đã dựng (giữ nguyên layout và logo).
+DEFAULT_TEMPLATE = HUST_TEMPLATE if HUST_TEMPLATE.exists() else DEFAULT_OUT
 
 RED = RGBColor(0xC0, 0x00, 0x00)
 GOLD = RGBColor(0xE5, 0xA0, 0x0D)
@@ -216,6 +218,60 @@ def divider_slide(prs, name):
     return s
 
 
+def find_logo(prs) -> bytes:
+    """Logo HUST: ưu tiên hình tên "Logo" (bản slide đã dựng), nếu không thì lấy ở slide 3 của template gốc."""
+    for sl in prs.slides:
+        for sh in sl.shapes:
+            if sh.name == "Logo" and sh.shape_type == 13:
+                return sh.image.blob
+    return next(sh for sh in prs.slides[2].shapes if sh.shape_type == 13).image.blob
+
+
+def column_chart(slide, x, y, w, h, categories, series, colors, stacked=False, fmt="0.0", font=14,
+                 name="Biểu đồ"):
+    """Biểu đồ cột gốc của PowerPoint (chỉnh sửa được, chữ lớn)."""
+    cd = CategoryChartData()
+    cd.categories = categories
+    for label, values in series:
+        cd.add_series(label, values)
+    kind = XL_CHART_TYPE.COLUMN_STACKED if stacked else XL_CHART_TYPE.COLUMN_CLUSTERED
+    gf = slide.shapes.add_chart(kind, Inches(x), Inches(y), Inches(w), Inches(h), cd)
+    gf.name = name
+    ch = gf.chart
+    ch.font.name, ch.font.size = FONT, Pt(font)
+    ch.has_title = False
+    ch.has_legend = True
+    ch.legend.position = XL_LEGEND_POSITION.BOTTOM
+    ch.legend.include_in_layout = False
+    ch.legend.font.size = Pt(font)
+    va = ch.value_axis
+    va.minimum_scale, va.maximum_scale, va.major_unit = 0, 100, 20
+    va.tick_labels.font.size = Pt(font)
+    va.major_gridlines.format.line.color.rgb = RGBColor(0xE1, 0xE3, 0xE6)
+    va.format.line.fill.background()
+    ch.category_axis.tick_labels.font.size = Pt(font)
+    plot = ch.plots[0]
+    plot.gap_width = 70 if stacked else 60
+    if not stacked:
+        plot.overlap = -5
+    for ser, color in zip(plot.series, colors):
+        ser.format.fill.solid()
+        ser.format.fill.fore_color.rgb = color
+        dl = ser.data_labels
+        dl.show_value = True
+        dl.number_format = fmt
+        dl.number_format_is_linked = False
+        dl.font.size = Pt(font - 1)
+        dl.font.bold = True
+        if stacked:
+            dl.position = XL_LABEL_POSITION.CENTER
+            dl.font.color.rgb = WHITE
+        else:
+            dl.position = XL_LABEL_POSITION.OUTSIDE_END
+            dl.font.color.rgb = DARK
+    return gf
+
+
 # ---------------------------------------------------------------- notes
 def read_notes(md_path: Path) -> dict[int, str]:
     text = md_path.read_text(encoding="utf-8")
@@ -244,7 +300,7 @@ def read_notes(md_path: Path) -> dict[int, str]:
 # ---------------------------------------------------------------- slides
 def build(template: Path, out: Path):
     prs = Presentation(str(template))
-    logo = next(sh for sh in prs.slides[2].shapes if sh.shape_type == 13).image.blob
+    logo = find_logo(prs)
     sld = prs.slides._sldIdLst
     for sid in list(sld):
         prs.part.drop_rel(sid.rId)
@@ -287,9 +343,9 @@ def build(template: Path, out: Path):
 
     # 3. Bố cục
     s = reg(3, content_slide(prs, "Bố cục bài trình bày"))
-    items = ["Đặt vấn đề", "Khảo sát phương pháp", "Cài đặt và thử nghiệm", "Kết quả thực nghiệm", "Kết luận"]
+    items = ["Đặt vấn đề", "Khảo sát phương pháp", "Cài đặt, thử nghiệm và kết quả", "Kết luận"]
     for i, t in enumerate(items):
-        y = 1.45 + i * 1.02
+        y = 1.6 + i * 1.2
         shape(s, MSO_SHAPE.OVAL, 2.3, y, 0.8, 0.8, RED,
               [para(str(i + 1), size=28, bold=True, color=WHITE, align=PP_ALIGN.CENTER, after=0)],
               margin=0.02, name=f"Số {i + 1}")
@@ -353,24 +409,37 @@ def build(template: Path, out: Path):
     # 9. Chuyển phần
     reg(9, divider_slide(prs, "Khảo sát phương pháp"))
 
-    # 10. Pynguin
-    s = reg(10, content_slide(prs, "Pynguin: sinh test bằng tìm kiếm tiến hóa"))
+    # 10. Các hướng sinh unit test tự động
+    s = reg(10, content_slide(prs, "Các hướng sinh unit test tự động"))
+    table(s, L, 1.45, [2.6, 4.2, 5.33], [
+        ["Hướng", "Ví dụ", "Ý tưởng"],
+        ["Ngẫu nhiên", "Randoop (Java)", "Sinh ngẫu nhiên chuỗi lời gọi, giữ chuỗi chạy được"],
+        ["Tìm kiếm tiến hóa", "EvoSuite (Java), Pynguin (Python)", "Tối ưu để phủ càng nhiều nhánh càng tốt"],
+        ["LLM", "CodaMosa, ChatUniTest, CoverUp", "Mô hình đọc mã nguồn rồi viết test, lặp theo phản hồi"]],
+        row_h=1.0, header_h=0.65, size=20, bold_first_col=True, name="Bảng các hướng")
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.2, W, 1.35, RED, [
+        para("Nhóm chọn so sánh", size=22, bold=True, color=GOLD, after=4),
+        para("Pynguin (tìm kiếm, cho Python) và LLM Claude Haiku 5.5", size=26, bold=True, color=WHITE, after=0)],
+        margin=0.3, name="Lựa chọn của nhóm")
+
+    # 11. Pynguin
+    s = reg(11, content_slide(prs, "Pynguin: sinh test bằng tìm kiếm tiến hóa"))
     picture(s, FIG / "method_pynguin.png", 12.1, 1.3, x=L, name="Thuật toán Pynguin")
     for i, (lab, txt) in enumerate([("Ưu  ", "Miễn phí, chạy trên máy, coverage cao"),
                                     ("Nhược  ", "Test khó đọc, bắt lỗi yếu")]):
         card(s, L + i * 6.17, 5.55, 5.96, 1.0, [para([(lab, {"bold": True, "color": RED}), (txt, {})],
                                                     size=20, after=0)], anchor=MSO_ANCHOR.MIDDLE, name=lab.strip())
 
-    # 11. LLM
-    s = reg(11, content_slide(prs, "LLM: đọc hiểu mã nguồn để viết test"))
+    # 12. LLM
+    s = reg(12, content_slide(prs, "LLM: đọc hiểu mã nguồn để viết test"))
     picture(s, FIG / "method_llm.png", 12.1, 1.6, x=L, name="Cách LLM sinh test")
     for i, (lab, txt) in enumerate([("Ưu  ", "Hiểu ý nghĩa hàm, test dễ đọc"),
                                     ("Nhược  ", "Test có thể lỗi, tốn chi phí API")]):
         card(s, L + i * 6.17, 5.55, 5.96, 1.0, [para([(lab, {"bold": True, "color": RED}), (txt, {})],
                                                     size=20, after=0)], anchor=MSO_ANCHOR.MIDDLE, name=lab.strip())
 
-    # 12. Dữ liệu và chỉ số
-    s = reg(12, content_slide(prs, "Dữ liệu và chỉ số đánh giá"))
+    # 13. Dữ liệu và chỉ số
+    s = reg(13, content_slide(prs, "Dữ liệu và chỉ số đánh giá"))
     card(s, L, 1.4, 5.5, 5.1, [
         para("Dữ liệu", size=28, bold=True, color=RED, after=10),
         para("8 module của 4 thư viện Python mã nguồn mở", size=22, after=18),
@@ -381,16 +450,19 @@ def build(template: Path, out: Path):
     card(s, 6.3, 1.4, 6.43, 5.1, None, name="Chỉ số")
     textbox(s, 6.55, 1.5, 5.9, 0.6, [para("Chỉ số", size=28, bold=True, color=RED, after=0)],
             anchor=MSO_ANCHOR.MIDDLE, name="Tiêu đề chỉ số")
-    for i, (img, lab) in enumerate([("metric_line.png", "Line coverage"), ("metric_branch.png", "Branch coverage"),
-                                    ("metric_mutation.png", "Mutation score")]):
+    for i, (img, lab, frm) in enumerate([
+            ("metric_line.png", "Line coverage", "dòng được chạy / tổng số dòng"),
+            ("metric_branch.png", "Branch coverage", "nhánh được chạy / tổng số nhánh"),
+            ("metric_mutation.png", "Mutation score", "mutant bị phát hiện / tổng số mutant")]):
         y = 2.2 + i * 1.4
         pic = s.shapes.add_picture(str(FIG / img), Inches(6.5), Inches(y), width=Inches(2.4))
         pic.name = f"Hình {lab}"
-        textbox(s, 9.05, y, 3.6, 1.25, [para(lab, size=24, bold=True, after=0)],
+        textbox(s, 9.05, y, 3.6, 1.25, [para(lab, size=24, bold=True, after=2),
+                                         para(frm, size=16, color=GREY, after=0)],
                 anchor=MSO_ANCHOR.MIDDLE, name=lab)
 
-    # 13. Baseline Pynguin
-    s = reg(13, content_slide(prs, "Baseline Pynguin: coverage cao, kiểm tra yếu"))
+    # 14. Baseline Pynguin
+    s = reg(14, content_slide(prs, "Baseline Pynguin: coverage cao, kiểm tra yếu"))
     stats = [("94,6%", "Line", False), ("89,1%", "Branch", False), ("56,9%", "Mutation", True)]
     for i, (v, lab, hi) in enumerate(stats):
         y = 1.5 + i * 1.62
@@ -408,21 +480,22 @@ def build(template: Path, out: Path):
               (", biến ", {}), ("var_N", {"font": "Consolas", "bold": True, "color": RED})],
              size=24, after=0)], name="Chú thích")
 
-    # 14. Chuyển phần
-    reg(14, divider_slide(prs, "Cài đặt và thử nghiệm"))
+    # 15. Chuyển phần
+    reg(15, divider_slide(prs, "Cài đặt, thử nghiệm và kết quả"))
 
-    # 15. Pipeline
-    s = reg(15, content_slide(prs, "Pipeline LLM"))
+    # 16. Pipeline
+    s = reg(16, content_slide(prs, "Pipeline LLM"))
     picture(s, FIG / "pipeline.png", 12.0, 1.55, name="Pipeline 4 giai đoạn")
     textbox(s, L, 5.5, W, 0.8, [
         para("Claude Haiku 5.5 · effort medium · 3 lần lặp", size=28, bold=True, color=RED,
              align=PP_ALIGN.CENTER, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Cấu hình")
 
-    # 16. Test LLM có lỗi
-    s = reg(16, content_slide(prs, "Khó khăn mới: test do LLM sinh có lỗi"))
+    # 17. Test LLM có lỗi
+    s = reg(17, content_slide(prs, "Khó khăn mới: test do LLM sinh có lỗi"))
     card(s, L, 1.5, 4.6, 3.4, [
-        para("0,5%", size=66, bold=True, color=RED, after=0),
-        para("test fail ngay (21 / 4575)", size=24, after=0)],
+        para("2 / 24", size=66, bold=True, color=RED, after=0),
+        para("file test bị mất hoàn toàn vì lỗi cú pháp (8,3%)", size=22, after=8),
+        para("Còn lại chỉ 21 / 4575 test fail ngay (0,5%)", size=18, color=GREY, after=0)],
         anchor=MSO_ANCHOR.MIDDLE, name="Tỉ lệ fail")
     textbox(s, 5.5, 1.5, 7.23, 0.6, [para("2 lỗi cú pháp, mất cả file", size=26, bold=True, color=RED, after=0)],
             anchor=MSO_ANCHOR.MIDDLE, name="Nhãn lỗi")
@@ -435,12 +508,17 @@ def build(template: Path, out: Path):
         para("→  Chạy test, đưa lỗi lại cho model sửa", size=28, bold=True, color=WHITE, after=0)],
         margin=0.3, name="Cách xử lý")
 
-    # 17. Chuyển phần
-    reg(17, divider_slide(prs, "Kết quả thực nghiệm"))
-
     # 18. Kết quả tổng hợp
     s = reg(18, content_slide(prs, "Kết quả tổng hợp"))
-    picture(s, DOCS_FIG / "overall.png", 11.4, 1.3, name="Biểu đồ kết quả tổng hợp")
+    column_chart(s, L, 1.3, W, 4.9,
+                 ["Pynguin", "LLM zero-shot", "LLM + sửa lỗi", "LLM + coverage", "LLM đầy đủ*"],
+                 [("Line coverage (%)", (94.6, 91.3, 99.7, 100.0, 100.0)),
+                  ("Branch coverage (%)", (89.1, 90.4, 98.7, 100.0, 100.0)),
+                  ("Mutation score (%)", (56.9, 82.2, 90.3, 90.8, 94.2))],
+                 (RED, GOLD, GREY), name="Biểu đồ kết quả tổng hợp")
+    textbox(s, L, 6.2, W, 0.45, [para("* Giai đoạn này model đã xem các mutant dùng để chấm điểm, "
+                                       "không dùng để so sánh với Pynguin", size=16, color=GREY, after=0)],
+            name="Chú thích biểu đồ")
 
     # 19. Từng vòng phản hồi
     s = reg(19, content_slide(prs, "Mỗi vòng phản hồi đóng góp gì"))
@@ -448,7 +526,7 @@ def build(template: Path, out: Path):
         ("Sửa lỗi", "Cứu 2 file hỏng, không tăng chất lượng trung bình", False),
         ("Coverage", "Line, branch lên 100%", False),
         ("Đầy đủ", "94,2%, không dùng để so với Pynguin", False),
-        ("So sánh công bằng", "90,8% so với 56,9% (p = 0,0078)", True)]
+        ("So sánh công bằng", "90,8% so với 56,9% (Wilcoxon, 8 module, p = 0,0078)", True)]
     for i, (h, t, hi) in enumerate(cells):
         y = 1.4 + i * 1.3
         shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, y, 5.4, 1.2, RED if hi else CARD, [
@@ -503,17 +581,30 @@ def build(template: Path, out: Path):
     # 20. Chi phí, thời gian, độ ổn định
     s = reg(20, content_slide(prs, "Chi phí, thời gian, độ ổn định"))
     table(s, L, 1.6, [5.2, 3.4, 3.53], [
-        ["", "Pynguin", "LLM (+ coverage)"],
-        ["Thời gian / module", "370 s", "163 s"],
+        ["Chỉ số", "Pynguin", "LLM (+ coverage)"],
+        ["Thời gian / module *", "370 s", "163 s"],
         ["Số test / module", "45", "221"],
-        ["Độ lệch chuẩn mutation", "7,3", "1,1"],
-        ["Chi phí / module", "0", "0,026 USD"]],
-        row_h=0.9, header_h=0.7, size=24, bold_first_col=True,
+        ["Độ lệch chuẩn mutation (3 lần)", "7,3", "1,1"],
+        ["Chi phí / module **", "0", "0,026 USD"]],
+        row_h=0.8, header_h=0.7, size=22, bold_first_col=True,
         align_cols={1: PP_ALIGN.CENTER, 2: PP_ALIGN.CENTER}, name="Bảng chi phí")
+    textbox(s, L, 5.55, W, 1.15, [
+        para("* Đo trên cùng một máy có tải song song, chỉ để tham khảo.", size=16, color=GREY, after=3),
+        para("** Giá niêm yết quy đổi; thực tế chạy bằng gói thuê bao.", size=16, color=GREY, after=3),
+        para("LLM zero-shot kém ổn định hơn: độ lệch chuẩn mutation 8,3 điểm.", size=16, color=GREY, after=0)],
+        name="Chú thích bảng")
 
     # 21. Oracle
     s = reg(21, content_slide(prs, "Khó khăn lớn nhất: oracle"))
-    picture(s, DOCS_FIG / "bugs.png", 8.3, 1.5, x=L, name="Số phận của bug")
+    column_chart(s, L, 1.3, 8.4, 4.75,
+                 ["Pynguin (n = 20)", "LLM tin vào code (n = 60)", "LLM tin vào tài liệu (n = 60)"],
+                 [("Phát hiện bug (%)", (0.0, 6.7, 91.7)),
+                  ("Hợp thức hóa bug (%)", (70.0, 88.3, 0.0)),
+                  ("Không chạm tới (%)", (30.0, 5.0, 8.3))],
+                 (RGBColor(0x1E, 0x8E, 0x3E), RED, GREY), stacked=True, fmt="0.0;;;",
+                 name="Số phận của bug")
+    textbox(s, L, 6.1, 8.4, 0.55, [para("Pynguin phát hiện 0% là do thiết kế: assert lấy từ chính kết quả chạy code",
+                                        size=16, color=GREY, after=0)], name="Chú thích biểu đồ")
     card(s, 9.2, 1.4, 3.53, 5.1, None, name="Hợp thức hóa")
     pic = s.shapes.add_picture(str(FIG / "oracle_validates_bug.png"), Inches(9.28), Inches(1.5), width=Inches(3.4))
     pic.name = "Test khóa chặt bug"
@@ -548,19 +639,17 @@ def build(template: Path, out: Path):
         ["Ưu", "Nhược"],
         ["Mutation score cao (90,8% so với 56,9%)", "Test có thể lỗi, mất cả file"],
         ["Test dễ đọc", "Test hợp thức hóa bug"],
-        ["Ổn định giữa các lần chạy", "Nhiều test cần duyệt"],
-        ["Nhanh hơn trên cùng máy", "Mã gửi ra ngoài, test chạy không sandbox"]],
+        ["Ổn định hơn sau vòng sửa lỗi", "Nhiều test cần duyệt"],
+        ["Nhanh hơn (cùng máy, tải song song)", "Mã gửi ra ngoài, test chạy không sandbox"]],
         row_h=1.0, header_h=0.7, size=22, name="Bảng ưu nhược")
 
-    # 25. Chuyển phần
-    reg(25, divider_slide(prs, "Kết luận"))
-
-    # 26. Kết luận
-    s = reg(26, content_slide(prs, "Kết luận"))
+    # 25. Kết luận
+    s = reg(25, content_slide(prs, "Kết luận"))
     cols = [
         ("Đóng góp", ["Pipeline LLM 4 giai đoạn và hệ thống đánh giá cùng thang đo cho LLM và Pynguin",
                       "Chỉ ra khó khăn khi dùng LLM sinh test: test lỗi, oracle"], True),
-        ("Hạn chế", ["8 module, 1 model", "Bug nhân tạo", "Mutation score chưa loại mutant tương đương"], False),
+        ("Hạn chế", ["8 module, 1 model, 20 bug nhân tạo", "Model có thể đã thấy 4 thư viện khi huấn luyện",
+                     "Mutation score chưa loại mutant tương đương"], False),
         ("Hướng phát triển", ["Thêm model và dự án; bug thật", "Sinh test từ đặc tả; chạy trong sandbox"], False)]
     for i, (h, bl, hi) in enumerate(cols):
         x = L + i * 4.1
@@ -568,8 +657,8 @@ def build(template: Path, out: Path):
         paras += [para(b, size=20, color=WHITE if hi else DARK, bullet=True, after=10) for b in bl]
         card(s, x, 1.5, 3.93, 4.3, paras, fill=RED if hi else CARD, name=h)
 
-    # 27. Hỏi đáp
-    s = reg(27, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
+    # 26. Hỏi đáp
+    s = reg(26, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
     textbox(s, 6.13, 2.45, 6.7, 2.6, [para("Cảm ơn thầy cô đã lắng nghe", size=48, bold=True, color=RED, after=0)],
             anchor=MSO_ANCHOR.MIDDLE, name="Cảm ơn")
     add_slide_number(s)

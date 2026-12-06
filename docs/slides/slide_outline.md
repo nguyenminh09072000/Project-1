@@ -5,14 +5,14 @@ Bản nháp nội dung slide. Mỗi slide có hai phần:
 - **Trên slide:** nội dung hiển thị, giữ tối giản.
 - **Ghi chú:** nội dung nói chi tiết, bám đúng những gì có trên slide.
 
-Thời lượng dự kiến: **20 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
+Thời lượng dự kiến: **khoảng 22 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
 
 Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặp khó khăn mới (test lỗi, oracle) → cách xử lý → insight khi dùng LLM sinh test trong project thực tế.
 
 | Slide | Nội dung | Phút |
 |---:|---|---:|
 | 1 | Tên đề tài | 0,5 |
-| 2 | Phân công | 0,5 |
+| 2 | Phân công công việc | 0,5 |
 | 3 | Bố cục bài trình bày | 0,5 |
 | 4 | Chuyển phần: Đặt vấn đề | – |
 | 5 | Vấn đề khi dự án không có unit test | 1 |
@@ -20,24 +20,23 @@ Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặ
 | 7 | Tại sao viết unit test bằng tay khó khăn | 1 |
 | 8 | Khó khăn của sinh test tự động và mục tiêu | 1 |
 | 9 | Chuyển phần: Khảo sát phương pháp | – |
-| 10 | Pynguin: sinh test bằng tìm kiếm tiến hóa | 1 |
-| 11 | LLM: đọc hiểu mã nguồn để viết test | 0,5 |
-| 12 | Dữ liệu và chỉ số đánh giá | 1 |
-| 13 | Baseline Pynguin | 0,5 |
-| 14 | Chuyển phần: Cài đặt và thử nghiệm | – |
-| 15 | Pipeline LLM và cấu hình | 1,5 |
-| 16 | Test do LLM sinh có lỗi | 1,5 |
-| 17 | Chuyển phần: Kết quả thực nghiệm | – |
+| 10 | Các hướng sinh unit test tự động | 0,5 |
+| 11 | Pynguin: sinh test bằng tìm kiếm tiến hóa | 1 |
+| 12 | LLM: đọc hiểu mã nguồn để viết test | 0,5 |
+| 13 | Dữ liệu và chỉ số đánh giá | 1 |
+| 14 | Baseline Pynguin: coverage cao, kiểm tra yếu | 0,5 |
+| 15 | Chuyển phần: Cài đặt và thử nghiệm | – |
+| 16 | Pipeline LLM | 1,5 |
+| 17 | Khó khăn mới: test do LLM sinh có lỗi | 1,5 |
 | 18 | Kết quả tổng hợp | 1,5 |
-| 19 | Đóng góp từng vòng, kiểm định | 1,5 |
+| 19 | Mỗi vòng phản hồi đóng góp gì | 1,5 |
 | 20 | Chi phí, thời gian, độ ổn định | 1 |
-| 21 | Thí nghiệm cài bug (oracle) | 1,5 |
-| 22 | Ví dụ test hợp thức hóa bug | 1 |
-| 23 | Hành trình khó khăn → insight | 0,5 |
-| 24 | Ưu và nhược của LLM | 1 |
-| 25 | Chuyển phần: Kết luận | – |
-| 26 | Kết luận | 1 |
-| 27 | Hỏi đáp | – |
+| 21 | Khó khăn lớn nhất: oracle | 1,5 |
+| 22 | Ví dụ: test hợp thức hóa bug | 1 |
+| 23 | Hành trình: khó khăn → insight | 0,5 |
+| 24 | Ưu và nhược của LLM sinh unit test | 1 |
+| 25 | Kết luận | 1 |
+| 26 | Hỏi đáp | – |
 
 ---
 
@@ -97,9 +96,8 @@ Phân công theo mảng kỹ thuật của project, mỗi người đều có ph
 
 1. Đặt vấn đề
 2. Khảo sát phương pháp
-3. Cài đặt và thử nghiệm
-4. Kết quả thực nghiệm
-5. Kết luận
+3. Cài đặt, thử nghiệm và kết quả
+4. Kết luận
 
 **Ghi chú** (0,5 phút)
 
@@ -213,7 +211,25 @@ Hàng dưới: **Mục tiêu:** đánh giá LLM có giải quyết được các
 
 ---
 
-## Slide 10. Pynguin: sinh test bằng tìm kiếm tiến hóa
+## Slide 10. Các hướng sinh unit test tự động
+
+**Trên slide**
+
+| Hướng | Ví dụ | Ý tưởng |
+|---|---|---|
+| Ngẫu nhiên | Randoop (Java) | Sinh ngẫu nhiên chuỗi lời gọi, giữ chuỗi chạy được |
+| Tìm kiếm tiến hóa | EvoSuite (Java), Pynguin (Python) | Tối ưu để phủ càng nhiều nhánh càng tốt |
+| LLM | CodaMosa, ChatUniTest, CoverUp | Mô hình đọc mã nguồn rồi viết test, lặp theo phản hồi |
+
+Nhóm chọn so sánh: Pynguin và LLM Claude Haiku 5.5.
+
+**Ghi chú** (0,5 phút)
+
+- Có ba hướng chính: ngẫu nhiên, tìm kiếm tiến hóa, và LLM. Tên công cụ cần đối chiếu lại với tài liệu gốc trước khi nói.
+- Nhóm chọn Pynguin đại diện cho tìm kiếm vì hỗ trợ Python, và Haiku 5.5 đại diện cho LLM vì chạy được bằng gói thuê bao.
+---
+
+## Slide 11. Pynguin: sinh test bằng tìm kiếm tiến hóa
 
 **Trên slide**
 
@@ -239,7 +255,7 @@ Hàng dưới: **Ưu:** miễn phí, chạy trên máy, coverage cao. **Nhược
 
 ---
 
-## Slide 11. LLM: đọc hiểu mã nguồn để viết test
+## Slide 12. LLM: đọc hiểu mã nguồn để viết test
 
 **Trên slide**
 
@@ -260,7 +276,7 @@ Hàng dưới: **Ưu:** hiểu ý nghĩa hàm, test dễ đọc. **Nhược:** t
 
 ---
 
-## Slide 12. Dữ liệu và chỉ số đánh giá
+## Slide 13. Dữ liệu và chỉ số đánh giá
 
 **Trên slide**
 
@@ -284,7 +300,7 @@ Hàng dưới: **Ưu:** hiểu ý nghĩa hàm, test dễ đọc. **Nhược:** t
 
 ---
 
-## Slide 13. Baseline Pynguin: coverage cao, kiểm tra yếu
+## Slide 14. Baseline Pynguin: coverage cao, kiểm tra yếu
 
 **Trên slide**
 
@@ -312,15 +328,15 @@ Tên test `test_N`, biến `var_N`
 
 ---
 
-## Slide 14. Chuyển phần: Cài đặt và thử nghiệm
+## Slide 15. Chuyển phần: Cài đặt và thử nghiệm
 
 **Trên slide**
 
-# Cài đặt và thử nghiệm
+# Cài đặt, thử nghiệm và kết quả
 
 ---
 
-## Slide 15. Pipeline LLM
+## Slide 16. Pipeline LLM
 
 **Trên slide**
 
@@ -344,7 +360,7 @@ Claude Haiku 5.5 · effort medium · 3 lần lặp
 
 ---
 
-## Slide 16. Khó khăn mới: test do LLM sinh có lỗi
+## Slide 17. Khó khăn mới: test do LLM sinh có lỗi
 
 **Trên slide**
 
@@ -367,14 +383,6 @@ def test_accumulate_passes_(accumulated, element)_order():
 - Bài học: không thể dùng thẳng đầu ra của LLM mà không chạy kiểm tra.
 - Cách xử lý: vòng sửa lỗi gửi traceback lại cho model. Trong các lần chạy, mọi lỗi đều hết sau một vòng sửa, tỉ lệ test pass lên 100%.
 - Một số khó khăn khác khi làm: không có API key nên phải gọi qua CLI bằng gói thuê bao, hạn mức theo cửa sổ 5 giờ nên cần cơ chế bỏ qua module đã làm xong để chạy tiếp.
-
----
-
-## Slide 17. Chuyển phần: Kết quả thực nghiệm
-
-**Trên slide**
-
-# Kết quả thực nghiệm
 
 ---
 
@@ -537,15 +545,7 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 25. Chuyển phần: Kết luận
-
-**Trên slide**
-
-# Kết luận
-
----
-
-## Slide 26. Kết luận
+## Slide 25. Kết luận
 
 **Trên slide**
 
@@ -584,7 +584,7 @@ def test_is_full_string_false_for_empty_blank_or_non_string(value):
 
 ---
 
-## Slide 27. Hỏi đáp
+## Slide 26. Hỏi đáp
 
 **Trên slide**
 
