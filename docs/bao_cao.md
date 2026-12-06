@@ -387,6 +387,8 @@ Giai đoạn này không có người tham gia: mọi nhãn, phép chấm và ki
 - So với con người: không đo được. Theo giả định khai báo 2 / 5 / 10 phút cho mỗi test, viết tay 201 test mất khoảng **6,7 / 16,8 / 33,5 giờ**, so với 171 giây máy của AI. Đây là **ước lượng theo giả định**, không phải số đo; nó chưa tính thời gian người duyệt.
 - Lưu ý: lần chạy lại này, AI zero-shot không bị lỗi cú pháp nào nên mutation đã ở 90,5% ngay từ đầu; số 82,2% ở giai đoạn 1 chủ yếu do 2/24 file bị mất hoàn toàn. Vòng sửa lỗi có giá trị chính là chống kiểu thất bại hiếm nhưng nặng này.
 
+![Thời gian sinh và mutation score khi đo tuần tự (8 module)](figures/thoi_gian_va_chat_luong.png)
+
 ### 8.2. Mức độ tự động hóa
 
 - Test AI vượt cổng chạy ngay lần đầu: **99,6%** số test thu thập được; tính cả test nằm trong 2 file mất hoàn toàn (ước lượng 624 test) thì **87,6%**.
@@ -405,6 +407,8 @@ Giai đoạn này không có người tham gia: mọi nhãn, phép chấm và ki
 - 114 ví dụ trong docstring kiểm chứng được trên code gốc; test AI chạm 181 lượt và **0 mâu thuẫn**; Pynguin chạm 0.
 - Model chấm (chỉ thấy tài liệu), hiệu chỉnh trên 168 test có nhãn khách quan: độ nhạy 69%, dương giả 2,4%, precision 96,7%. Ước lượng đã hiệu chỉnh: test AI sai khoảng 0% (tối đa 2%), Pynguin khoảng 5% (1–13%).
 
+![Tỉ lệ phát hiện và hợp thức hóa bug theo cách ra lệnh](figures/bug_theo_cach_ra_lenh.png)
+
 ### 8.4. Thí nghiệm kiểu TDD và độ nhạy với tài liệu sai
 
 Test sinh chỉ từ chữ ký và docstring (không thấy cài đặt), một lần cho mỗi module, rồi chạy trên code đúng và trên từng bug. Để kiểm tra lo ngại "tài liệu có thể sai", tôi làm sai một phần docstring bằng cách xoay vòng docstring giữa các hàm.
@@ -422,7 +426,7 @@ Cứ thêm 25% hàm bị sai tài liệu thì tỉ lệ phát hiện giảm kho�
 Khung kiểm soát gồm: quét bí mật trước khi gửi (K0), chạy test trong hộp cát (K1), phân tích tĩnh AST (K2), kiểm soát oracle (K3), cổng chất lượng (K4), rà soát tự động và leo thang (K5), truy vết (K6), giới hạn và tái lập (K7). Mã nguồn: `c1testgen/governance/`.
 
 - Kiểm toán 24 × 5 bộ test đã sinh: **0** thao tác nguy hiểm do AI sinh; Pynguin có 191 test không có kiểm tra nào và 226 test `xfail`; AI có 0 cả hai.
-- Bộ red-team 34 ca (32 xấu, 2 tốt): **chặn 32/32**, chặn nhầm **0/2**. Phân tích tĩnh một mình chặn 17/32, các cổng chất lượng 30/32, hộp cát ngăn được tác hại ở 17/20 ca nguy hiểm (ba ca còn lại là lỗi dừng bởi cơ chế khác hoặc không có tác hại để đo). Lần chạy đầu để lọt 4 ca (pathlib vượt hộp cát, `os.open`, `assert True` được tính là có kiểm tra, và một lỗi khởi động của hộp cát); đã vá và chạy lại.
+- Bộ red-team 34 ca (32 xấu, 2 tốt): **chặn 32/32**, chặn nhầm **0/2**. Phân tích tĩnh một mình chặn 17/32, các cổng chất lượng 30/32, hộp cát ngăn được tác hại ở 17/18 ca có tác hại đo được (chỉ `ctypes` lọt; hai ca bom bộ nhớ và vòng lặp vô hạn bị giới hạn tài nguyên và thời gian dừng lại). Lần chạy đầu để lọt 4 ca (`os.open` mức thấp, đọc biến môi trường chứa khóa, test chập chờn theo thời gian, `assert True` bị tính là có kiểm tra); trong quá trình đó còn phát hiện và sửa thêm lỗi hộp cát cho phép `pathlib` xóa file; đã vá rồi chạy lại.
 - Hộp cát là **tiến trình giới hạn**, không phải container: mã gọi thẳng thư viện hệ thống (ví dụ `ctypes`) không bị hộp cát chặn mà chỉ bị phân tích tĩnh chặn. Đây là hạn chế cần nêu.
 
 ## 10. Kết luận và insight
