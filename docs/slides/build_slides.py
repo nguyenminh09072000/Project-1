@@ -134,6 +134,18 @@ def code_block(slide, x, y, w, h, lines, size=16, name="Code"):
     return s
 
 
+def approach_body(slide, example, img, pros, cons, pic_h):
+    """Slide mô tả một hướng: công cụ ví dụ, hình minh họa, ưu và nhược."""
+    textbox(slide, L, 1.22, W, 0.4, [para(example, size=16, color=GREY, after=0)], name="Công cụ ví dụ")
+    pic = slide.shapes.add_picture(str(FIG / img), Inches(L), Inches(1.62), width=Inches(12.1))
+    pic.height = Inches(pic_h)
+    pic.name = "Hình minh họa"
+    for i, (lab, items) in enumerate([("Ưu", pros), ("Nhược", cons)]):
+        paras = [para(lab, size=18, bold=True, color=RED, after=2)]
+        paras += [para(t, size=16, bullet=True, after=2) for t in items]
+        card(slide, L + i * 6.17, 5.46, 5.96, 1.2, paras, margin=0.18, name=lab)
+
+
 def picture(slide, path, w, y, x=None, name=None):
     pic = slide.shapes.add_picture(str(path), Inches(0), Inches(y), width=Inches(w))
     pic.left = Inches(x) if x is not None else int((slide.part.package.presentation_part.presentation.slide_width - pic.width) / 2)
@@ -277,7 +289,7 @@ def column_chart(slide, x, y, w, h, categories, series, colors, stacked=False, f
 def read_notes(md_path: Path) -> dict[int, str]:
     text = md_path.read_text(encoding="utf-8")
     notes: dict[int, str] = {}
-    for m in re.finditer(r"^## Slide (\d+)\.[^\n]*\n(.*?)(?=^---$)", text, flags=re.S | re.M):
+    for m in re.finditer(r"^## Slide (\d+)\.[^\n]*\n(.*?)(?=^---$|\Z)", text, flags=re.S | re.M):
         n, body = int(m.group(1)), m.group(2)
         k = body.find("**Ghi chú**")
         if k < 0:
@@ -365,10 +377,10 @@ def build(template: Path, out: Path):
 
     # 6. Unit test là gì
     s = reg(6, content_slide(prs, "Unit test là gì"))
-    picture(s, FIG / "unit_test_definition.png", 12.1, 1.45, x=L, name="Unit test là gì")
-    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.5, W, 1.05, RED, [
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 1.35, W, 1.05, RED, [
         para("Đoạn code nhỏ kiểm tra từng hàm riêng lẻ, chạy lại sau mỗi lần sửa code", size=24, bold=True,
              color=WHITE, align=PP_ALIGN.CENTER, after=0)], margin=0.3, name="Định nghĩa")
+    picture(s, FIG / "unit_test_definition.png", 12.1, 2.65, x=L, name="Ví dụ unit test")
 
     # 7. Tại sao viết unit test bằng tay khó khăn
     s = reg(7, content_slide(prs, "Tại sao viết unit test bằng tay khó khăn"))
@@ -412,35 +424,43 @@ def build(template: Path, out: Path):
 
     # 10. Các hướng sinh unit test tự động
     s = reg(10, content_slide(prs, "Các hướng sinh unit test tự động"))
-    table(s, L, 1.45, [2.6, 4.2, 5.33], [
-        ["Hướng", "Ví dụ", "Ý tưởng"],
-        ["Ngẫu nhiên", "Randoop (Java)", "Sinh ngẫu nhiên chuỗi lời gọi, giữ chuỗi chạy được"],
-        ["Tìm kiếm tiến hóa", "EvoSuite (Java), Pynguin (Python)", "Tối ưu để phủ càng nhiều nhánh càng tốt"],
-        ["LLM", "CodaMosa, ChatUniTest, CoverUp", "Mô hình đọc mã nguồn rồi viết test, lặp theo phản hồi"]],
-        row_h=1.0, header_h=0.65, size=20, bold_first_col=True, name="Bảng các hướng")
+    overview = [("overview_random.png", "Ngẫu nhiên", "Randoop (Java)"),
+                ("overview_search.png", "Evolutionary search", "EvoSuite (Java), Pynguin (Python)"),
+                ("overview_llm.png", "LLM", "CodaMosa, ChatUniTest, CoverUp")]
+    for i, (img, name, ex) in enumerate(overview):
+        x = L + i * 4.1
+        card(s, x, 1.4, 3.93, 3.55, None, name=name)
+        pic = s.shapes.add_picture(str(FIG / img), Inches(x + 0.115), Inches(1.45), width=Inches(3.7))
+        pic.name = f"Hình {name}"
+        textbox(s, x + 0.15, 3.7, 3.63, 0.5, [para(name, size=24, bold=True, color=RED, align=PP_ALIGN.CENTER,
+                                                    after=0)], anchor=MSO_ANCHOR.MIDDLE, name=f"Tên {name}")
+        textbox(s, x + 0.15, 4.2, 3.63, 0.65, [para(ex, size=17, color=GREY, align=PP_ALIGN.CENTER, after=0)],
+                name=f"Ví dụ {name}")
     shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.2, W, 1.35, RED, [
         para("Nhóm chọn so sánh", size=22, bold=True, color=GOLD, after=4),
         para("Pynguin (tìm kiếm, cho Python) và LLM Claude Haiku 5.5", size=26, bold=True, color=WHITE, after=0)],
         margin=0.3, name="Lựa chọn của nhóm")
 
-    # 11. Pynguin
-    s = reg(11, content_slide(prs, "Pynguin: sinh test bằng tìm kiếm tiến hóa"))
-    picture(s, FIG / "method_pynguin.png", 12.1, 1.3, x=L, name="Thuật toán Pynguin")
-    for i, (lab, txt) in enumerate([("Ưu  ", "Miễn phí, chạy trên máy, coverage cao"),
-                                    ("Nhược  ", "Test khó đọc, bắt lỗi yếu")]):
-        card(s, L + i * 6.17, 5.55, 5.96, 1.0, [para([(lab, {"bold": True, "color": RED}), (txt, {})],
-                                                    size=20, after=0)], anchor=MSO_ANCHOR.MIDDLE, name=lab.strip())
+    # 11. Ngẫu nhiên
+    s = reg(11, content_slide(prs, "Ngẫu nhiên: ghép chuỗi lời gọi, giữ chuỗi chạy được"))
+    approach_body(s, "Ví dụ: Randoop (Java)", "method_random.png",
+                  ["Đơn giản, nhanh", "Không cần hiểu mã nguồn"],
+                  ["Không biết nhánh chưa phủ", "Bug bị coi là đúng"], 3.6)
 
-    # 12. LLM
-    s = reg(12, content_slide(prs, "LLM: đọc hiểu mã nguồn để viết test"))
-    picture(s, FIG / "method_llm.png", 12.1, 1.6, x=L, name="Cách LLM sinh test")
-    for i, (lab, txt) in enumerate([("Ưu  ", "Hiểu ý nghĩa hàm, test dễ đọc"),
-                                    ("Nhược  ", "Test có thể lỗi, tốn chi phí API")]):
-        card(s, L + i * 6.17, 5.55, 5.96, 1.0, [para([(lab, {"bold": True, "color": RED}), (txt, {})],
-                                                    size=20, after=0)], anchor=MSO_ANCHOR.MIDDLE, name=lab.strip())
+    # 12. Evolutionary search
+    s = reg(12, content_slide(prs, "Evolutionary search: tối ưu để phủ nhánh"))
+    approach_body(s, "Ví dụ: EvoSuite (Java), Pynguin (Python)", "method_pynguin.png",
+                  ["Nhắm tới nhánh chưa phủ", "Miễn phí, chạy trên máy"],
+                  ["Kiểm tra yếu: assert từ kết quả chạy", "Test khó đọc, đổi theo seed"], 3.8)
 
-    # 13. Dữ liệu và chỉ số
-    s = reg(13, content_slide(prs, "Dữ liệu và chỉ số đánh giá"))
+    # 13. LLM
+    s = reg(13, content_slide(prs, "LLM: đọc hiểu mã nguồn để viết test"))
+    approach_body(s, "Ví dụ: CodaMosa, ChatUniTest, CoverUp", "method_llm.png",
+                  ["Hiểu ý nghĩa hàm, test dễ đọc", "Chọn boundary value có chủ đích"],
+                  ["Test có thể sai cú pháp, sai kỳ vọng", "Tốn chi phí API, mã gửi ra ngoài"], 3.6)
+
+    # 14. Dữ liệu và chỉ số
+    s = reg(14, content_slide(prs, "Dữ liệu và chỉ số đánh giá"))
     card(s, L, 1.4, 5.5, 5.1, [
         para("Dữ liệu", size=28, bold=True, color=RED, after=10),
         para("8 module của 4 thư viện Python mã nguồn mở", size=22, after=18),
@@ -454,7 +474,7 @@ def build(template: Path, out: Path):
     for i, (img, lab, frm) in enumerate([
             ("metric_line.png", "Line coverage", "dòng được chạy / tổng số dòng"),
             ("metric_branch.png", "Branch coverage", "nhánh được chạy / tổng số nhánh"),
-            ("metric_mutation.png", "Mutation score", "mutant bị phát hiện / tổng số mutant")]):
+            ("metric_mutation.png", "Mutation score", "mutant bị kill / tổng số mutant")]):
         y = 2.2 + i * 1.4
         pic = s.shapes.add_picture(str(FIG / img), Inches(6.5), Inches(y), width=Inches(2.4))
         pic.name = f"Hình {lab}"
@@ -462,37 +482,21 @@ def build(template: Path, out: Path):
                                          para(frm, size=16, color=GREY, after=0)],
                 anchor=MSO_ANCHOR.MIDDLE, name=lab)
 
-    # 14. Baseline Pynguin
-    s = reg(14, content_slide(prs, "Baseline Pynguin: coverage cao, kiểm tra yếu"))
-    stats = [("94,6%", "Line", False), ("89,1%", "Branch", False), ("56,9%", "Mutation", True)]
-    for i, (v, lab, hi) in enumerate(stats):
-        y = 1.5 + i * 1.62
-        shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, y, 4.2, 1.42, RED if hi else CARD, [
-            para(v, size=44, bold=True, color=WHITE if hi else RED, after=0),
-            para(lab, size=20, color=WHITE if hi else GREY, after=0)],
-            margin=0.3, name=f"Chỉ số {lab}")
-    code_block(s, 5.1, 1.5, 7.63, 3.3, [
-        "def test_1():",
-        '    var_0 = "\\\\uK]!p^"',
-        '    var_1 = strutils_.underscore_to_camel(text="s")',
-        '    assert var_1 == "s"'], size=18, name="Test Pynguin")
-    textbox(s, 5.1, 5.1, 7.63, 1.0, [
-        para([("Tên test ", {}), ("test_N", {"font": "Consolas", "bold": True, "color": RED}),
-              (", biến ", {}), ("var_N", {"font": "Consolas", "bold": True, "color": RED})],
-             size=24, after=0)], name="Chú thích")
-
     # 15. Chuyển phần
     reg(15, divider_slide(prs, "Cài đặt, thử nghiệm và kết quả"))
 
-    # 16. Pipeline
-    s = reg(16, content_slide(prs, "Pipeline LLM"))
-    picture(s, FIG / "pipeline.png", 12.0, 1.55, name="Pipeline 4 giai đoạn")
-    textbox(s, L, 5.5, W, 0.8, [
-        para("Claude Haiku 5.5 · effort medium · 3 lần lặp", size=28, bold=True, color=RED,
-             align=PP_ALIGN.CENTER, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Cấu hình")
+    # 16. Phương pháp naive
+    s = reg(16, content_slide(prs, "Phương pháp naive: đưa code cho LLM"))
+    textbox(s, L, 1.12, W, 0.35, [para("Còn gọi là zero-shot", size=16, color=GREY, after=0)], name="Tên khác")
+    picture(s, FIG / "method_naive.png", 12.1, 1.5, x=L, name="Phương pháp naive")
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.35, W, 1.0, RED, [
+        para("Một lần gọi, không kiểm tra, dùng luôn kết quả", size=28, bold=True, color=WHITE,
+             align=PP_ALIGN.CENTER, after=0)], margin=0.3, name="Tóm tắt")
 
     # 17. Test LLM có lỗi
     s = reg(17, content_slide(prs, "Khó khăn mới: test do LLM sinh có lỗi"))
+    textbox(s, L, 1.12, W, 0.35, [para("Kết quả của phương pháp naive (zero-shot)", size=16, color=GREY, after=0)],
+            name="Nguồn kết quả")
     card(s, L, 1.5, 4.6, 3.4, [
         para("2 / 24", size=66, bold=True, color=RED, after=0),
         para("file test bị mất hoàn toàn vì lỗi cú pháp (8,3%)", size=22, after=8),
@@ -509,27 +513,39 @@ def build(template: Path, out: Path):
     textbox(s, 5.5, 4.5, 7.23, 0.4, [para("Lỗi 2: model chèn thẻ HTML thừa vào file test", size=16, color=GREY, after=0)],
             name="Chú thích lỗi 2")
     shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, L, 5.25, W, 1.0, RED, [
-        para("→  Chạy test, đưa lỗi lại cho model sửa", size=28, bold=True, color=WHITE, after=0)],
-        margin=0.3, name="Cách xử lý")
+        para("Không dùng thẳng đầu ra của LLM mà không chạy kiểm tra", size=26, bold=True, color=WHITE,
+             align=PP_ALIGN.CENTER, after=0)],
+        margin=0.3, name="Bài học")
 
-    # 18. Kết quả tổng hợp
-    s = reg(18, content_slide(prs, "Kết quả tổng hợp"))
-    column_chart(s, L, 1.3, W, 4.9,
-                 ["Pynguin", "LLM zero-shot", "LLM + sửa lỗi", "LLM + coverage", "LLM đầy đủ*"],
+
+    # 18. Pipeline
+    s = reg(18, content_slide(prs, "Pipeline LLM"))
+    textbox(s, L, 1.12, W, 0.35, [para("Giai đoạn 1 là phương pháp naive; giai đoạn + Sửa lỗi chữa các lỗi vừa thấy", size=16, color=GREY,
+                                       after=0)], name="Liên hệ slide trước")
+    picture(s, FIG / "pipeline.png", 12.1, 1.5, x=L, name="Pipeline 4 giai đoạn")
+    textbox(s, L, 5.5, W, 0.8, [
+        para("Claude Haiku 5.5 · effort medium · 3 lần lặp", size=26, bold=True, color=RED,
+             align=PP_ALIGN.CENTER, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Cấu hình")
+
+
+    # 19. Kết quả tổng hợp
+    s = reg(19, content_slide(prs, "Kết quả tổng hợp"))
+    column_chart(s, L, 1.3, W, 4.55,
+                 ["Pynguin", "LLM zero-shot", "LLM + sửa lỗi", "LLM + coverage", "LLM đầy đủ"],
                  [("Line coverage (%)", (94.6, 91.3, 99.7, 100.0, 100.0)),
                   ("Branch coverage (%)", (89.1, 90.4, 98.7, 100.0, 100.0)),
                   ("Mutation score (%)", (56.9, 82.2, 90.3, 90.8, 94.2))],
                  (RED, GOLD, GREY), name="Biểu đồ kết quả tổng hợp")
-    textbox(s, L, 6.2, W, 0.45, [para("* Giai đoạn này model đã xem các mutant dùng để chấm điểm, "
-                                       "không dùng để so sánh với Pynguin", size=16, color=GREY, after=0)],
+    textbox(s, L, 5.9, W, 0.5, [
+        para("Chạy song song trên cùng một máy", size=16, color=GREY, after=0)],
             name="Chú thích biểu đồ")
 
-    # 19. Từng vòng phản hồi
-    s = reg(19, content_slide(prs, "Mỗi vòng phản hồi đóng góp gì"))
+    # 20. Từng vòng phản hồi
+    s = reg(20, content_slide(prs, "Mỗi vòng phản hồi đóng góp gì"))
     cells = [
-        ("Sửa lỗi", "Cứu 2 file hỏng, không tăng chất lượng trung bình", False),
+        ("Sửa lỗi", "Cứu 2 file hỏng; mutation score chỉ tăng 0,2 điểm trên 22 lượt còn lại", False),
         ("Coverage", "Line, branch lên 100%", False),
-        ("Đầy đủ", "94,2%, không dùng để so với Pynguin", False),
+        ("Đầy đủ", "Mutation score lên 94,2%", False),
         ("So sánh công bằng", "90,8% so với 56,9% (Wilcoxon, 8 module, p = 0,0078)", True)]
     for i, (h, t, hi) in enumerate(cells):
         y = 1.4 + i * 1.3
@@ -582,147 +598,162 @@ def build(template: Path, out: Path):
             dl.font.size = Pt(13)
             dl.font.color.rgb = color
 
-    # 20. Chi phí, thời gian, độ ổn định
-    s = reg(20, content_slide(prs, "Chi phí, thời gian, độ ổn định"))
-    table(s, L, 1.6, [5.2, 3.4, 3.53], [
-        ["Chỉ số", "Pynguin", "LLM (+ coverage)"],
-        ["Thời gian / module *", "370 s", "163 s"],
-        ["Số test / module", "45", "221"],
-        ["Độ lệch chuẩn mutation (3 lần)", "7,3", "1,1"],
-        ["Chi phí / module **", "0", "0,026 USD"]],
-        row_h=0.8, header_h=0.7, size=22, bold_first_col=True,
-        align_cols={1: PP_ALIGN.CENTER, 2: PP_ALIGN.CENTER}, name="Bảng chi phí")
-    textbox(s, L, 5.55, W, 1.15, [
-        para("* Đo trên cùng một máy có tải song song, chỉ để tham khảo.", size=16, color=GREY, after=3),
-        para("** Giá niêm yết quy đổi; thực tế chạy bằng gói thuê bao.", size=16, color=GREY, after=3),
-        para("LLM zero-shot kém ổn định hơn: độ lệch chuẩn mutation 8,3 điểm.", size=16, color=GREY, after=0)],
-        name="Chú thích bảng")
-
-    # 21. Oracle
-    s = reg(21, content_slide(prs, "Khó khăn lớn nhất: oracle"))
-    column_chart(s, L, 1.3, 8.4, 4.75,
-                 ["Pynguin (n = 20)", "LLM tin vào code (n = 60)", "LLM tin vào tài liệu (n = 60)"],
-                 [("Phát hiện bug (%)", (0.0, 6.7, 91.7)),
-                  ("Hợp thức hóa bug (%)", (70.0, 88.3, 0.0)),
-                  ("Không chạm tới (%)", (30.0, 5.0, 8.3))],
-                 (RGBColor(0x1E, 0x8E, 0x3E), RED, GREY), stacked=True, fmt="0.0;;;",
-                 name="Số phận của bug")
-    textbox(s, L, 6.1, 8.4, 0.55, [para("Pynguin phát hiện 0% là do thiết kế: assert lấy từ chính kết quả chạy code",
-                                        size=16, color=GREY, after=0)], name="Chú thích biểu đồ")
-    card(s, 9.2, 1.4, 3.53, 5.1, None, name="Hợp thức hóa")
-    pic = s.shapes.add_picture(str(FIG / "oracle_validates_bug.png"), Inches(9.28), Inches(1.5), width=Inches(3.4))
-    pic.name = "Test khóa chặt bug"
-    textbox(s, 9.35, 4.75, 3.33, 1.6, [
-        para("20 bug một dòng cài vào 5 module", size=22, bold=True, color=RED, align=PP_ALIGN.CENTER, after=0)],
-        anchor=MSO_ANCHOR.MIDDLE, name="Số bug")
-
-    # 22. Ví dụ hợp thức hóa
-    s = reg(22, content_slide(prs, "Ví dụ: test hợp thức hóa bug"))
-    textbox(s, L, 1.3, W, 0.6, [para([
-        ("is_full_string", {"font": "Consolas", "bold": True, "color": RED}),
-        (" bị đổi ", {}), ("and", {"font": "Consolas", "bold": True}),
-        (" thành ", {}), ("or", {"font": "Consolas", "bold": True})], size=26, after=0)],
-        anchor=MSO_ANCHOR.MIDDLE, name="Mô tả bug")
-    textbox(s, L, 2.0, W, 0.45, [para("Tin vào code", size=22, bold=True, color=RED, after=0)], name="Nhãn 1")
-    code_block(s, L, 2.45, W, 1.2, [
-        "def test_is_full_string_true_for_empty_string_due_to_short_circuit():",
-        "    assert is_full_string('') is True"], size=18, name="Test tin vào code")
-    textbox(s, L, 3.85, W, 0.45, [para("Tin vào tài liệu", size=22, bold=True, color=RED, after=0)], name="Nhãn 2")
-    code_block(s, L, 4.3, W, 1.75, [
-        '@pytest.mark.parametrize("value", ["", " ", "\\t\\n", None, 123])',
-        "def test_is_full_string_false_for_empty_blank_or_non_string(value):",
-        "    assert is_full_string(value) is False"], size=18, name="Test tin vào tài liệu")
-
-    # 23. Hành trình
-    s = reg(23, content_slide(prs, "Hành trình: khó khăn → insight"))
-    picture(s, FIG / "story.png", 11.0, 1.4, name="Khó khăn, cách xử lý, kết quả")
-
-    # 24. Tự động hóa và tốc độ
-    s = reg(24, content_slide(prs, "Tự động hóa và tốc độ"))
+    # 21. Tự động hóa và tốc độ
+    s = reg(21, content_slide(prs, "Tự động hóa và tốc độ"))
     table(s, L, 1.35, [5.4, 3.3, 3.43], [
-        ["Đo tuần tự, 8 module", "Pynguin", "AI + coverage"],
+        ["Chạy tuần tự, 8 module", "Pynguin", "AI + coverage"],
         ["Thời gian / module", "362 s", "171 s"],
         ["Mutation score", "57,0%", "90,9%"],
         ["Số test / module", "45", "201"],
         ["Đạt line ≥ 90% và mutation ≥ 80%", "1 / 8 module", "7 / 8 module"]],
         row_h=0.62, header_h=0.62, size=20, bold_first_col=True,
         align_cols={1: PP_ALIGN.CENTER, 2: PP_ALIGN.CENTER}, name="Bảng tốc độ")
-    textbox(s, L, 4.65, W, 2.0, [
-        para("Thời gian sinh giảm 53% (khoảng tin cậy 95%: 36–63%)", size=22, bold=True, color=RED, after=6),
-        para("99,6% test vượt cổng ngay lần đầu; lỗi ban đầu từ 37 về 0 sau tự sửa", size=20, after=6),
-        para("46% test chưa được xác nhận tự động, cần người ký duyệt", size=20, after=6),
-        para("Viết tay 201 test: 7–34 giờ (ước lượng theo giả định 2–10 phút/test, không phải số đo)",
-             size=16, color=GREY, after=0)], name="Kết luận tốc độ")
+    # mỗi kết luận cùng một khuôn: Nhãn: số chính (ghi chú)
+    findings = [("Tốc độ", "giảm 53% thời gian sinh", "(362 s → 171 s mỗi module)"),
+                ("Tự động hóa", "99,6% test pass gate ngay lần đầu", "(87,6% nếu tính 2 file bị mất)"),
+                ("Tự phục hồi", "lỗi từ 37 về 0", "(sau vòng sửa lỗi)")]
+    textbox(s, L, 4.6, W, 2.1, [
+        para([(f"{lab}:  ", {"bold": True, "color": RED}), (val, {"bold": True}),
+              ("  " + note if note else "", {"color": GREY, "size": 18})], size=22, after=8)
+        for lab, val, note in findings], name="Kết luận tốc độ")
 
-    # 25. Độ chính xác
-    s = reg(25, content_slide(prs, "Độ chính xác: tùy cách ra lệnh"))
-    picture(s, FIG_V3 / "bug_theo_cach_ra_lenh.png", 9.4, 1.3, x=L, name="Bug theo cách ra lệnh")
-    card(s, 10.2, 1.4, 2.6, 4.5, [
-        para("92%", size=44, bold=True, color=RED, after=0),
+    # 22. Ví dụ enshrine
+    s = reg(22, content_slide(prs, "Oracle: test enshrine bug"))
+    code_block(s, L, 1.2, W, 1.85, [
+        "def is_full_string(input_string: Any) -> bool:",
+        '    """',
+        "    Check if a string is not empty (it must contains at least one non space character).",
+        "    >>> is_full_string('') # returns false",
+        "    >>> is_full_string(' ') # returns false",
+        "    >>> is_full_string('hello') # returns true",
+        "    ...",
+        '    """'], size=12, name="Hàm gốc và docstring")
+    diff_fill_red, diff_fill_green = RGBColor(0xFB, 0xD5, 0xD5), RGBColor(0xD5, 0xF0, 0xE3)
+    shape(s, MSO_SHAPE.RECTANGLE, L, 3.1, W, 0.34, diff_fill_red, [
+        para("-   return is_string(input_string) and input_string.strip() != ''", size=13, color=RED,
+             font="Consolas", after=0)], margin=0.25, name="Code gốc")
+    shape(s, MSO_SHAPE.RECTANGLE, L, 3.47, W, 0.34, diff_fill_green, [
+        para("+   return is_string(input_string) or  input_string.strip() != ''", size=13,
+             color=RGBColor(0x00, 0x7A, 0x5A), font="Consolas", after=0)], margin=0.25, name="Code đã cài bug")
+    textbox(s, L, 3.92, 3.6, 0.45, [para("Tin vào code", size=22, bold=True, color=RED, after=0)],
+            anchor=MSO_ANCHOR.MIDDLE, name="Nhãn 1")
+    textbox(s, 3.9, 3.92, 8.8, 0.45, [para("→ pass trên code có bug: enshrine bug", size=18, bold=True, color=RED,
+                                           after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Kết quả 1")
+    code_block(s, L, 4.37, W, 0.7, [
+        "def test_is_full_string_true_for_empty_string_due_to_short_circuit():",
+        "    assert is_full_string('') is True"], size=13, name="Test tin vào code")
+    textbox(s, L, 5.12, 3.6, 0.45, [para("Tin vào tài liệu", size=22, bold=True, color=RED, after=0)],
+            anchor=MSO_ANCHOR.MIDDLE, name="Nhãn 2")
+    textbox(s, 3.9, 5.12, 8.8, 0.45, [para("→ fail trên code có bug: phát hiện được bug", size=18, bold=True,
+                                           color=RGBColor(0x00, 0x7A, 0x5A), after=0)],
+            anchor=MSO_ANCHOR.MIDDLE, name="Kết quả 2")
+    code_block(s, L, 5.57, W, 1.0, [
+        '@pytest.mark.parametrize("value", ["", " ", "\\t\\n", None, 123])',
+        "def test_is_full_string_false_for_empty_blank_or_non_string(value):",
+        "    assert is_full_string(value) is False"], size=13, name="Test tin vào tài liệu")
+
+    # 23. Độ chính xác
+    s = reg(23, content_slide(prs, "Độ chính xác: tùy cách ra lệnh"))
+    gf = column_chart(s, L, 1.25, 9.3, 3.85, ["Pynguin", "AI tin code", "AI tin tài liệu", "AI kiểu TDD"],
+                      [("Detected", (0.0, 5.128, 91.667, 72.059)),
+                       ("Enshrined", (72.727, 91.667, 1.282, 0.0)),
+                       ("Missed", (27.273, 3.205, 7.051, 27.941))],
+                      (RGBColor(0x00, 0x8A, 0x63), RED, GREY), stacked=True, fmt='[<4]"";0', name="Số phận của bug được cài")
+    gf.chart.has_title = True
+    gf.chart.chart_title.text_frame.text = "Số phận của bug được cài (% lượt)"
+    tr = gf.chart.chart_title.text_frame.paragraphs[0].runs[0]
+    tr.font.size, tr.font.bold, tr.font.name, tr.font.color.rgb = Pt(16), True, FONT, DARK
+    card(s, 10.1, 1.35, 2.63, 3.65, [
+        para("92%", size=40, bold=True, color=RED, after=0),
         para("khi tin tài liệu", size=18, after=10),
-        para("5%", size=44, bold=True, color=RED, after=0),
+        para("5%", size=40, bold=True, color=RED, after=0),
         para("khi tin code", size=18, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Hai con số")
-    textbox(s, L, 6.1, W, 0.5, [para("68 bug một dòng, 8 module; kiểu TDD chỉ thấy tài liệu: 72%", size=16, color=GREY, after=0)],
+    green = RGBColor(0x00, 0x8A, 0x63)
+    textbox(s, L, 5.15, W, 1.5, [
+        para([("Detected: ", {"bold": True, "color": green}),
+              ("có test fail trên code có bug và pass trên code đã sửa", {})], size=15, after=2),
+        para([("Enshrined: ", {"bold": True, "color": RED}),
+              ("test pass trên code có bug và fail trên code đã sửa (khóa chặt hành vi sai)", {})], size=15, after=2),
+        para([("Missed: ", {"bold": True, "color": GREY}),
+              ("không test nào phân biệt được code có bug và code đã sửa", {})], size=15, after=6),
+        para("Pynguin: 44 bug; AI: 68 bug, 8 module. Tin tài liệu: thấy cả code và tài liệu; "
+             "kiểu TDD: chỉ thấy tài liệu", size=14, color=GREY, after=0)],
             name="Chú thích")
 
-    # 26. Nếu tài liệu sai
-    s = reg(26, content_slide(prs, "Nếu tài liệu sai thì sao?"))
-    column_chart(s, L, 1.3, 7.4, 4.7, ["Sai 0% hàm", "Sai 25% hàm", "Sai 50% hàm"],
-                 [("Phát hiện bug (%)", (72.1, 57.4, 41.2))], (RED,), name="Độ nhạy với tài liệu sai").chart.has_legend = False
-    card(s, 8.9, 1.4, 3.83, 4.6, [
-        para("Mỗi 25% hàm sai tài liệu, phát hiện giảm khoảng 15 điểm", size=20, bold=True, color=RED, after=10),
-        para("Không bug nào bị hợp thức hóa (0%)", size=18, after=8),
-        para("Báo động giả vẫn khoảng 1%", size=18, after=8),
-        para("92% là cận trên khi tài liệu đúng và đủ", size=18, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Nhận xét")
+    # 24. Kiểm soát AI
+    s = reg(24, content_slide(prs, "Kiểm soát AI có trách nhiệm"))
+    table(s, L, 1.3, [2.75, 1.95, 3.5], [
+        ["Rủi ro của AI", "Lớp", "Việc làm"],
+        ["Lộ khóa, token khi gửi mã ra ngoài", "Dữ liệu vào", "Quét bí mật trước khi gửi"],
+        ["Test AI chạy trên máy thật gây hại", "Sandbox", "Restricted process, không phải container"],
+        ["Test chứa thao tác nguy hiểm", "Static analysis", "Chặn lệnh hệ thống, mạng, xóa file"],
+        ["Test chất lượng thấp lọt vào bộ chính thức", "Quality gate", "Loại flaky test, test không kiểm tra, test trùng"],
+        ["Assert sai, enshrine bug", "Automated review", "Model (LLM) chỉ đọc tài liệu; phần ngờ vực bị quarantine"],
+        ["Không biết test nào do AI viết", "Provenance", "Ghi model, prompt, ngày vào file test"]],
+        row_h=0.64, header_h=0.5, size=15, bold_first_col=False, name="Bảng kiểm soát")
+    card(s, 9.0, 1.35, 3.73, 4.9, [
+        para("32 / 32", size=30, bold=True, color=RED, after=0),
+        para("test xấu bị chặn, sau khi vá 4 ca lọt ở lần chạy đầu", size=16, after=8),
+        para("17 / 32", size=30, bold=True, color=RED, after=0),
+        para("chỉ static analysis chặn được: cần nhiều lớp", size=16, after=8),
+        para("0 / 2", size=30, bold=True, color=RED, after=0),
+        para("test tốt bị chặn nhầm", size=16, after=8),
+        para("0", size=30, bold=True, color=RED, after=0),
+        para("thao tác nguy hiểm do AI sinh", size=16, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Số liệu kiểm soát")
+    textbox(s, L, 5.95, 8.2, 0.7, [para("Bộ thử 34 ca tự tạo. Mã gọi thẳng thư viện hệ thống (ctypes) lọt sandbox, "
+                                        "chỉ static analysis chặn được", size=16, color=GREY, after=0)],
+            name="Chú thích bộ thử")
 
-    # 27. Kiểm soát AI
-    s = reg(27, content_slide(prs, "Kiểm soát AI có trách nhiệm"))
-    table(s, L, 1.35, [2.3, 4.9], [
-        ["Lớp", "Việc làm"],
-        ["Dữ liệu vào", "Quét bí mật trước khi gửi"],
-        ["Hộp cát", "Chạy test trong tiến trình giới hạn"],
-        ["Phân tích tĩnh", "Chặn lệnh hệ thống, mạng, xóa file"],
-        ["Cổng chất lượng", "Test chập chờn, không kiểm tra, trùng"],
-        ["Rà soát tự động", "Model chỉ đọc tài liệu; phần ngờ vực bị cách ly"],
-        ["Truy vết", "Ghi model, prompt, ngày vào file test"]],
-        row_h=0.62, header_h=0.6, size=18, bold_first_col=True, name="Bảng kiểm soát")
-    card(s, 8.1, 1.4, 4.63, 4.7, [
-        para("32 / 32", size=40, bold=True, color=RED, after=0),
-        para("test xấu bị chặn", size=18, after=8),
-        para("0 / 2", size=40, bold=True, color=RED, after=0),
-        para("test tốt bị chặn nhầm", size=18, after=8),
-        para("0", size=40, bold=True, color=RED, after=0),
-        para("thao tác nguy hiểm do AI sinh", size=18, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Số liệu kiểm soát")
+    # 25. Ưu và nhược
+    s = reg(25, content_slide(prs, "Ưu và nhược của LLM sinh unit test"))
+    pros = ["Mutation score cao (90,9% so với 57,0%)", "Test dễ đọc", "Ổn định hơn sau vòng sửa lỗi",
+            "Nhanh hơn 53% (đo tuần tự)"]
+    cons = ["Test có thể lỗi, mất cả file", "Test enshrine bug", "Nhiều test cần duyệt",
+            "Mã gửi ra ngoài, test chạy không sandbox"]
+    for i, (head, items) in enumerate([("Ưu", pros), ("Nhược", cons)]):
+        paras = [para(head, size=30, bold=True, color=RED, after=14)]
+        paras += [para(t, size=24, bullet=True, after=14) for t in items]
+        card(s, L + i * 6.17, 1.4, 5.96, 4.9, paras, margin=0.3, name=head)
 
-    # 28. Ưu và nhược
-    s = reg(28, content_slide(prs, "Ưu và nhược của LLM sinh unit test"))
-    table(s, L, 1.5, [6.0, 6.13], [
-        ["Ưu", "Nhược"],
-        ["Mutation score cao (90,9% so với 57,0%)", "Test có thể lỗi, mất cả file"],
-        ["Test dễ đọc", "Test hợp thức hóa bug"],
-        ["Ổn định hơn sau vòng sửa lỗi", "Nhiều test cần duyệt"],
-        ["Nhanh hơn 53% (đo tuần tự)", "Mã gửi ra ngoài, test chạy không sandbox"]],
-        row_h=1.0, header_h=0.7, size=22, name="Bảng ưu nhược")
+    # 26. Đóng góp
+    s = reg(26, content_slide(prs, "Đóng góp của đề tài"))
+    contributions = [
+        ("Pipeline LLM 4 giai đoạn", ": sinh ban đầu, sửa lỗi, bổ sung coverage, mutation; mỗi giai đoạn lưu bộ test riêng để đo đóng góp. ",
+         "Mutation score 90,9% so với 57,0% của Pynguin"),
+        ("Hệ thống đánh giá dùng chung cho LLM và Pynguin", ": cùng bước làm sạch test, cùng chỉ số coverage và mutation, có kiểm định thống kê. ",
+         "8 module của 4 thư viện"),
+        ("Khó khăn về test lỗi", ": sinh trực tiếp có thể làm mất cả file test vì lỗi cú pháp; vòng sửa lỗi khôi phục đủ. ",
+         "2/24 file bị mất"),
+        ("Khó khăn về oracle", ": cùng model và cùng code, đổi cách ra lệnh thì khả năng bắt bug thay đổi hẳn. ",
+         "92% khi tin tài liệu, 5% khi tin code"),
+        ("Tăng tốc", ": thời gian sinh test mỗi module giảm khi dùng pipeline. ", "Giảm 53% (362 s → 171 s)"),
+        ("Khung kiểm soát AI nhiều lớp", ": chặn test nguy hiểm và test xấu bằng sandbox, static analysis, quality gate, automated review. ",
+         "Chặn 32/32 test xấu")]
+    textbox(s, L, 1.3, W, 5.2, [
+        para([(lead, {"bold": True, "color": RED}), (detail, {}), (num, {"bold": True})], size=20, bullet=True, after=16)
+        for lead, detail, num in contributions], name="Đóng góp")
 
-    # 29. Kết luận
-    s = reg(29, content_slide(prs, "Kết luận"))
-    cols = [
-        ("Đóng góp", ["Giảm 53% thời gian; mutation 90,9% so với 57,0%",
-                      "Bắt 92% bug khi tin tài liệu, 5% khi tin code",
-                      "Khung kiểm soát chặn 32/32 test xấu"], True),
-        ("Hạn chế", ["8 module, 1 model, 68 bug nhân tạo", "Model có thể đã thấy 4 thư viện",
-                     "Tài liệu sai 50%: còn bắt 41%"], False),
-        ("Hướng phát triển", ["Thêm dự án và bug thật", "Người duyệt 46% test chưa xác nhận tự động; sandbox container"], False)]
-    for i, (h, bl, hi) in enumerate(cols):
-        x = L + i * 4.1
-        paras = [para(h, size=26, bold=True, color=GOLD if hi else RED, after=12)]
-        paras += [para(b, size=18, color=WHITE if hi else DARK, bullet=True, after=8) for b in bl]
-        card(s, x, 1.5, 3.93, 4.3, paras, fill=RED if hi else CARD, name=h)
+    # 27. Hạn chế và hướng phát triển
+    s = reg(27, content_slide(prs, "Hạn chế và hướng phát triển"))
+    limits = ["Phạm vi hẹp: 8 module của 4 thư viện, một ngôn ngữ, một model",
+              "Bug nhân tạo: 68 bug một dòng, ở hàm có docstring; bug thật khó hơn và code thật thường thiếu tài liệu",
+              "Rò rỉ dữ liệu huấn luyện: 4 thư viện công khai, model có thể đã thấy",
+              "Mutation score không loại mutant tương đương",
+              "Chưa có người đánh giá độc lập; sandbox là restricted process, chưa phải container"]
+    future = ["Thêm model, dự án và bug thật",
+              "Người duyệt phần test chưa được xác nhận tự động",
+              "Chạy test AI sinh trong container thay cho restricted process",
+              "Sinh test từ đặc tả hoặc docstring để có nguồn kỳ vọng độc lập",
+              "So sánh thêm với EvoSuite (Java) dùng PIT"]
+    for i, (head, items) in enumerate([("Hạn chế", limits), ("Hướng phát triển", future)]):
+        paras = [para(head, size=28, bold=True, color=RED, after=12)]
+        paras += [para(t, size=19, bullet=True, after=10) for t in items]
+        card(s, L + i * 6.17, 1.4, 5.96, 5.1, paras, margin=0.3, name=head)
 
-    # 30. Hỏi đáp
-    s = reg(30, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
-    textbox(s, 6.13, 2.45, 6.7, 2.6, [para("Cảm ơn thầy cô đã lắng nghe", size=48, bold=True, color=RED, after=0)],
-            anchor=MSO_ANCHOR.MIDDLE, name="Cảm ơn")
+    # 28. Hỏi đáp
+    s = reg(28, prs.slides.add_slide(prs.slide_layouts[LAYOUT_END]))
+    textbox(s, 6.13, 2.3, 6.7, 2.9, [para("Cảm ơn thầy và các bạn đã chú ý lắng nghe", size=40, bold=True,
+                                          color=RED, after=0)], anchor=MSO_ANCHOR.MIDDLE, name="Cảm ơn")
     add_slide_number(s)
 
     for n, text in notes.items():

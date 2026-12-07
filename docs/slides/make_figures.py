@@ -27,21 +27,82 @@ def arrow(ax, x1, y1, x2, y2, color=GREY):
 
 
 def pipeline():
-    fig, ax = plt.subplots(figsize=(11, 3.4))
-    ax.set_xlim(0, 11)
-    ax.set_ylim(0, 3.4)
-    ax.axis("off")
-    stages = ["Sinh ban đầu\n(zero-shot)", "+ Sửa lỗi", "+ Coverage", "Đầy đủ\n(+ mutation)"]
-    feedback = ["", "traceback của\ntest fail", "dòng/nhánh\nchưa phủ", "mutant\ncòn sống"]
-    x = 0.2
-    for i, (s, f) in enumerate(zip(stages, feedback)):
-        box(ax, x, 1.0, 2.2, 1.3, s, BLUE if i == 0 else ORANGE if i == 1 else GREEN if i == 2 else "#6a4ce2")
-        if i:
-            arrow(ax, x - 0.55, 1.65, x - 0.02, 1.65)
-            ax.text(x - 0.3, 0.55, f, ha="center", va="center", fontsize=10, color=GREY)
-        x += 2.7
-    fig.savefig(OUT / "pipeline.png", dpi=160, facecolor="white", bbox_inches="tight")
-    plt.close(fig)
+    """Pipeline LLM 4 giai đoạn, mỗi giai đoạn một cảnh minh họa 'trước → phản hồi → sau'."""
+    from matplotlib.patches import Circle, Rectangle
+
+    fig, ax = _canvas(12.1, 3.8)
+    GREEN_T, RED_T, GOLD_T = "#E6F6EF", "#FBD5D5", "#FFF4D6"
+    heads = [("① Sinh ban đầu", "zero-shot", "#257de0"), ("② + Sửa lỗi", "chạy test, gửi lỗi", "#f47230"),
+             ("③ + Coverage", "đo độ phủ", "#00b894"), ("④ + Mutation", "chạy mutant", "#6a4ce2")]
+    xs = [0.1, 3.15, 6.2, 9.25]
+    W = 2.75
+    for x, (title, sub, col) in zip(xs, heads):
+        _rbox(ax, x, 0.1, W, 3.6, "white", col, lw=2.5, r=0.12)
+        ax.add_patch(Rectangle((x + 0.03, 3.05), W - 0.06, 0.62, fc=col, ec="none"))
+        ax.text(x + W / 2, 3.46, title, ha="center", va="center", fontsize=13.5, weight="bold", color="white")
+        ax.text(x + W / 2, 3.2, sub, ha="center", va="center", fontsize=10, color="white")
+    for x in (2.85, 5.9, 8.95):
+        _arrow(ax, x, 1.9, 0.3, w=0.06, color=GREY2)
+
+    def row(x, y, text, fc, ec, w=1.9, mark=None, mark_color=None, mono=False):
+        _rbox(ax, x, y - 0.12, w, 0.24, fc, ec, lw=1.5, r=0.05)
+        ax.text(x + 0.1, y, text, ha="left", va="center", fontsize=10, color=INK, family=MONO if mono else None)
+        if mark:
+            ax.text(x + w - 0.08, y, mark, ha="right", va="center", fontsize=10, weight="bold", color=mark_color)
+
+    def down(x, label):
+        _arrow(ax, x + W / 2 - 0.55, 1.78, 0, -0.35, w=0.05, color=GOLD2)
+        ax.text(x + W / 2 - 0.4, 1.6, label, ha="left", va="center", fontsize=9, weight="bold", color=GOLD2)
+
+    # ① sinh ban đầu: mã nguồn -> LLM -> file test
+    x = xs[0]
+    _rbox(ax, x + 0.15, 1.7, 0.7, 0.9, LIGHT, GREY2, lw=2, r=0.06)
+    for i in range(3):
+        ax.add_patch(Rectangle((x + 0.25, 2.4 - i * 0.22), 0.5 - (0.15 if i == 1 else 0), 0.08, fc="#9AA3AE", ec="none"))
+    ax.text(x + 0.5, 1.5, "code", ha="center", va="center", fontsize=9.5, color=GREY2)
+    _arrow(ax, x + 0.9, 2.15, 0.2, w=0.05, color=GOLD2)
+    ax.add_patch(Circle((x + 1.55, 2.15), 0.33, fc=RED2, ec="none"))
+    ax.text(x + 1.55, 2.15, "LLM", ha="center", va="center", fontsize=10, weight="bold", color="white")
+    _arrow(ax, x + 1.92, 2.15, 0.2, w=0.05, color=GOLD2)
+    _rbox(ax, x + 2.15, 1.7, 0.45, 0.9, GOLD_T, GOLD2, lw=2, r=0.06)
+    ax.text(x + 2.375, 2.15, "?", ha="center", va="center", fontsize=18, weight="bold", color=GOLD2)
+    ax.text(x + W / 2, 1.05, "một lần gọi", ha="center", va="center", fontsize=11.5, weight="bold", color=INK)
+    ax.text(x + W / 2, 0.7, "test thô, chưa\nbiết chạy được không", ha="center", va="center", fontsize=10,
+            color=GREY2, linespacing=1.3)
+
+    # ② sửa lỗi: danh sách test có lỗi -> traceback -> tất cả đạt
+    x = xs[1]
+    row(x + 0.4, 2.7, "test_1", GREEN_T, GREEN2, mark="✓", mark_color=GREEN2, mono=True)
+    row(x + 0.4, 2.4, "test_2", RED_T, RED2, mark="✗", mark_color=RED2, mono=True)
+    row(x + 0.4, 2.1, "test_3", RED_T, RED2, mark="✗", mark_color=RED2, mono=True)
+    down(x, "traceback → LLM")
+    row(x + 0.4, 1.12, "test_1", GREEN_T, GREEN2, mark="✓", mark_color=GREEN2, mono=True)
+    row(x + 0.4, 0.82, "test_2", GREEN_T, GREEN2, mark="✓", mark_color=GREEN2, mono=True)
+    row(x + 0.4, 0.52, "test_3", GREEN_T, GREEN2, mark="✓", mark_color=GREEN2, mono=True)
+    ax.text(x + W / 2, 0.2, "tối đa 3 vòng", ha="center", va="center", fontsize=9.5, color=GREY2)
+
+    # ③ coverage: dòng chưa phủ -> LLM viết thêm -> phủ hết
+    x = xs[2]
+    for i, (w, hit) in enumerate([(1.5, True), (1.1, True), (1.7, False), (1.3, False)]):
+        y = 2.78 - i * 0.27
+        ax.add_patch(Rectangle((x + 0.4, y - 0.1), 1.95, 0.2, fc=GREEN_T if hit else RED_T, ec="none"))
+        ax.add_patch(Rectangle((x + 0.5, y - 0.03), w * 0.9, 0.06, fc="#9AA3AE", ec="none"))
+        ax.text(x + 0.27, y, "" if hit else ">>", ha="center", va="center", fontsize=10, weight="bold", color=RED2)
+    down(x, "chưa phủ → LLM")
+    ax.add_patch(Rectangle((x + 0.4, 0.62), 1.95, 0.24, fc="#F3F3F3", ec=GREY2, lw=1.5))
+    ax.add_patch(Rectangle((x + 0.4, 0.62), 1.95, 0.24, fc="#00b894", ec="none"))
+    ax.text(x + W / 2, 1.1, "viết thêm test", ha="center", va="center", fontsize=10, color=GREY2)
+    ax.text(x + W / 2, 0.3, "phủ hết dòng, nhánh", ha="center", va="center", fontsize=10.5, weight="bold",
+            color=GREEN2)
+
+    # ④ mutation: mutant survived -> LLM viết test kill -> mutant killed
+    x = xs[3]
+    for i, t in enumerate(["a != b", "x + 1", "not ok"]):
+        row(x + 0.35, 2.7 - i * 0.3, t, RED_T, RED2, w=2.05, mark="survived", mark_color=RED2, mono=True)
+    down(x, "mutant survived → LLM")
+    for i, t in enumerate(["a != b", "x + 1", "not ok"]):
+        row(x + 0.35, 1.05 - i * 0.3, t, GREEN_T, GREEN2, w=2.05, mark="✓ killed", mark_color=GREEN2, mono=True)
+    _save(fig, "pipeline.png")
 
 
 def story():
@@ -55,7 +116,7 @@ def story():
     rows = [
         ("Pynguin: coverage cao,\nmutation chỉ 56,9%", "LLM đọc hiểu hàm,\nassert giá trị cụ thể", "Mutation 90,8%", BLUE),
         ("Test LLM sinh ra có lỗi,\n2 file mất vì lỗi cú pháp", "Chạy pytest, đưa lỗi\nlại cho model sửa", "100% test pass", ORANGE),
-        ("Test \"hợp thức hóa\" bug:\n88,3% bug bị khóa chặt", "Prompt: tin vào tài liệu,\nkhông tin vào code", "Phát hiện bug 91,7%", GREEN),
+        ("Test \"enshrine\" bug:\n88,3% bug bị khóa chặt", "Prompt: tin vào tài liệu,\nkhông tin vào code", "Phát hiện bug 91,7%", GREEN),
     ]
     y = 3.4
     for a, b, c, col in rows:
@@ -70,7 +131,7 @@ def story():
 
 
 def problem_icons():
-    """Ba hình minh họa cho slide 'Tác vụ': lỗi hồi quy, không có test, viết test tay tốn thời gian."""
+    """Ba hình minh họa cho slide 'Tác vụ': regression bug, không có test, viết test tay tốn thời gian."""
     import math
 
     from matplotlib.patches import Circle, FancyArrow, Rectangle
@@ -97,7 +158,7 @@ def problem_icons():
         ax.add_patch(FancyArrow(x, y1, 0, y2 - y1, width=0.03, head_width=0.13, head_length=0.1,
                                 length_includes_head=True, fc=color, ec="none"))
 
-    # 1. Lỗi hồi quy: sửa f() thì g() đang chạy tốt bị hỏng theo
+    # 1. Lỗi regression: sửa f() thì g() đang chạy tốt bị hỏng theo
     fig, ax = canvas()
     ax.text(0.8, 2.05, "Trước", ha="center", va="center", fontsize=12, weight="bold", color=grey)
     ax.text(2.9, 2.05, "Sau khi sửa f()", ha="center", va="center", fontsize=12, weight="bold", color=grey)
@@ -252,55 +313,222 @@ def difficulty_icons():
 
 
 def pynguin_algorithm():
-    """Slide 10: thuật toán tìm kiếm tiến hóa của Pynguin (DynaMOSA)."""
-    from matplotlib.patches import FancyArrowPatch
+    """Hướng evolutionary search: ví dụ crossover và mutation để phủ một nhánh cần hai điều kiện."""
+    from matplotlib.patches import Rectangle
 
-    fig, ax = _canvas(12.1, 4.1)
-    ax.text(6.05, 3.85, "Tìm kiếm tiến hóa (DynaMOSA)", ha="center", va="center", fontsize=16, weight="bold",
+    fig, ax = _canvas(12.1, 3.8)
+    BLUE, ORANGE, HI, GREYBG, RED_T = "#DDEBFB", "#FCE3D2", "#F7D774", "#EEF0F2", "#FBD5D5"
+
+    # --- code cần phủ
+    _rbox(ax, 0.1, 0.1, 3.3, 3.6, LIGHT, GREY2, lw=2, r=0.1)
+    ax.text(0.25, 3.5, "Code cần phủ", ha="left", va="center", fontsize=11, weight="bold", color=GREY2)
+    lines = ['def checkout(cart, coupon):', '    if len(cart.items) >= 3:', '        if coupon == "SALE10":',
+             '            return "discount"', '    return "full price"']
+    for i, t in enumerate(lines):
+        y = 3.05 - i * 0.36
+        if i == 3:
+            ax.add_patch(Rectangle((0.14, y - 0.16), 3.22, 0.32, fc=RED_T, ec="none"))
+        ax.text(0.2, y, t, ha="left", va="center", fontsize=9.5, color=INK, family=MONO)
+    ax.text(1.75, 1.0, "nhánh chưa được phủ:", ha="center", va="center", fontsize=11, weight="bold", color=RED2)
+    ax.text(1.75, 0.55, "cần giỏ có ≥ 3 món\nVÀ mã đúng là SALE10", ha="center", va="center", fontsize=11,
+            color=INK, linespacing=1.4)
+
+    # --- hộp test
+    def code(x, y, label, rows, ec, hi_line=None):
+        w, h = 2.35, 1.17
+        _rbox(ax, x, y, w, h, "white", ec, lw=2.2, r=0.08)
+        ax.text(x + 0.1, y + h - 0.13, label, ha="left", va="center", fontsize=9, color=GREY2)
+        for k, (txt, bg) in enumerate(rows):
+            cy = y + h - 0.36 - k * 0.22
+            ax.add_patch(Rectangle((x + 0.05, cy - 0.1), w - 0.1, 0.2, fc=HI if hi_line == k else bg, ec="none"))
+            ax.text(x + 0.1, cy, txt, ha="left", va="center", fontsize=10, color=INK, family=MONO)
+
+    ADD = ['cart.add("a")', 'cart.add("b")', 'cart.add("c")']
+    CHK_X, CHK_S = 'checkout(cart, "xx")', 'checkout(cart, "SALE10")'
+
+    # hàng 1: crossover
+    ax.text(3.7, 3.66, "Crossover: mỗi parent đúng một nửa", ha="left", va="center", fontsize=12.5, weight="bold",
             color=GREY2)
-    y0, h = 2.5, 1.05
+    y1 = 2.35
+    code(3.7, y1, "parent A", [(a, BLUE) for a in ADD] + [(CHK_X, BLUE)], GREY2)
+    ax.text(4.875, 2.17, "đủ 3 món ✓   sai mã ✗", ha="center", va="center", fontsize=10, weight="bold", color=GREY2)
+    ax.text(6.3, y1 + 0.6, "+", ha="center", va="center", fontsize=22, weight="bold", color=GREY2)
+    code(6.5, y1, "parent B", [('cart.add("a")', ORANGE), (CHK_S, ORANGE)], GREY2)
+    ax.text(7.675, 2.17, "đúng mã ✓   thiếu món ✗", ha="center", va="center", fontsize=10, weight="bold", color=GREY2)
+    _arrow(ax, 8.95, y1 + 0.6, 0.5, w=0.05)
+    ax.text(9.24, y1 + 0.95, "crossover", ha="center", va="center", fontsize=8.5, weight="bold", color=GOLD2)
+    code(9.6, y1, "child (đầu A + cuối B)", [(a, BLUE) for a in ADD] + [(CHK_S, ORANGE)], GREEN2)
+    ax.text(10.775, 2.17, "phủ nhánh ✓", ha="center", va="center", fontsize=10.5, weight="bold", color=GREEN2)
 
-    def box(x, w, text, fc, ec, tc=INK):
-        _rbox(ax, x, y0, w, h, fc, ec, lw=2.5, r=0.1)
-        ax.text(x + w / 2, y0 + h / 2, text, ha="center", va="center", fontsize=12.5, weight="bold", color=tc,
-                linespacing=1.3)
+    # hàng 2: mutation
+    ax.text(3.7, 1.9, "Mutation: sửa nhẹ một test", ha="left", va="center", fontsize=12.5, weight="bold",
+            color=GREY2)
+    y2 = 0.55
+    code(3.7, y2, "test", [(ADD[0], GREYBG), (ADD[1], GREYBG), (CHK_S, GREYBG)], GREY2)
+    ax.text(4.875, 0.37, "đúng mã ✓   mới 2 món ✗", ha="center", va="center", fontsize=10, weight="bold",
+            color=GREY2)
+    _arrow(ax, 6.2, y2 + 0.6, 0.5, w=0.05)
+    ax.text(6.45, y2 + 0.95, "mutation", ha="center", va="center", fontsize=8.5, weight="bold", color=GOLD2)
+    ax.text(6.45, y2 + 0.25, "thêm 1\nlời gọi", ha="center", va="center", fontsize=9.5, color=GOLD2, linespacing=1.2)
+    code(6.8, y2, "test mới", [(ADD[0], GREYBG), (ADD[1], GREYBG), (ADD[2], GREYBG), (CHK_S, GREYBG)], GREEN2,
+         hi_line=2)
+    ax.text(7.975, 0.37, "phủ nhánh ✓", ha="center", va="center", fontsize=10.5, weight="bold", color=GREEN2)
 
-    box(0.1, 1.3, "Mã nguồn\nmodule", LIGHT, GREY2)
-    xs = [1.75, 3.95, 6.15, 8.35]
-    texts = ["① Tạo ngẫu nhiên\ncác test", "② Chạy test,\nđo nhánh đã phủ", "③ Chọn test phủ\nnhánh mới",
-             "④ Lai ghép,\nđột biến"]
-    for i, (x, t) in enumerate(zip(xs, texts)):
-        box(x, 1.85, t, "#FFF4D6" if i == 3 else "white", GOLD2 if i == 3 else GREY2)
-    box(10.6, 1.4, "Bộ test", "#E6F6EF", GREEN2)
-    _arrow(ax, 1.43, y0 + h / 2, 0.28, w=0.05)
-    for x in (3.63, 5.83, 8.03):
-        _arrow(ax, x, y0 + h / 2, 0.28, w=0.05)
-    _arrow(ax, 10.23, y0 + h / 2, 0.33, w=0.05)
-    ax.text(10.4, y0 + h + 0.22, "hết 300 s", ha="center", va="center", fontsize=11, color=GREY2)
-    ax.add_patch(FancyArrowPatch((9.27, y0 - 0.05), (4.87, y0 - 0.05), connectionstyle="arc3,rad=-0.16",
-                                 arrowstyle="-|>", mutation_scale=18, color=GOLD2, lw=3))
-    ax.text(7.07, 1.92, "lặp lại", ha="center", va="center", fontsize=12, weight="bold", color=GOLD2)
-
-    # ví dụ bước ④
-    ax.text(0.1, 1.55, "Ví dụ bước ④: mỗi test là một chuỗi lời gọi hàm", ha="left", va="center", fontsize=13,
-            weight="bold", color=GREY2)
-
-    def code(x, w, label, lines, fc=LIGHT, ec=GREY2):
-        _rbox(ax, x, 0.1, w, 1.05, fc, ec, lw=2, r=0.08)
-        ax.text(x + 0.12, 0.98, label, ha="left", va="center", fontsize=10, color=GREY2)
-        ax.text(x + 0.12, 0.5, "\n".join(lines), ha="left", va="center", fontsize=12.5, color=INK, family=MONO,
-                linespacing=1.5)
-
-    code(0.1, 2.1, "test cha A", ['x = f("a")', "g(x)"])
-    ax.text(2.45, 0.62, "+", ha="center", va="center", fontsize=22, weight="bold", color=GREY2)
-    code(2.75, 2.1, "test cha B", ['y = f("")', "h(y)"])
-    _arrow(ax, 5.0, 0.62, 0.6, w=0.05)
-    ax.text(5.3, 0.95, "lai ghép", ha="center", va="center", fontsize=11, color=GOLD2, weight="bold")
-    code(6.1, 2.1, "test con", ['x = f("a")', "h(x)"], "#FFF4D6", GOLD2)
-    _arrow(ax, 8.35, 0.62, 0.6, w=0.05)
-    ax.text(8.65, 0.95, "đột biến", ha="center", va="center", fontsize=11, color=GOLD2, weight="bold")
-    code(9.45, 2.1, "test mới", ['x = f("")', "h(x)"], "#E6F6EF", GREEN2)
+    # chú giải màu
+    for i, (bg, t) in enumerate([(BLUE, "lấy từ test A"), (ORANGE, "lấy từ test B"), (HI, "phần mới do mutation")]):
+        ax.add_patch(Rectangle((9.2 + 0.0, 1.55 - i * 0.3), 0.28, 0.18, fc=bg, ec=GREY2, lw=1))
+        ax.text(9.58, 1.64 - i * 0.3, t, ha="left", va="center", fontsize=10, color=GREY2)
     _save(fig, "method_pynguin.png")
+
+
+def random_method():
+    """Hướng ngẫu nhiên: bốc ngẫu nhiên, nối thành chuỗi, chạy thử, giữ hoặc bỏ (kiểu Randoop)."""
+    from matplotlib.patches import Circle, FancyArrowPatch, Polygon
+
+    fig, ax = _canvas(12.1, 3.6)
+    gold_arrow = dict(arrowstyle="-|>", mutation_scale=22, color=GOLD2, lw=3, shrinkA=0, shrinkB=0)
+
+    # pool
+    _rbox(ax, 0.1, 0.85, 2.7, 2.05, LIGHT, GREY2, lw=3, r=0.2)
+    for i, t in enumerate(["Stack()", "push()", "pop()", "0", "5", '""', "-1", "None"]):
+        cx, cy = 0.28 + (i % 3) * 0.84, 2.3 - (i // 3) * 0.55
+        _rbox(ax, cx, cy, 0.76, 0.4, "white", GREY2, lw=1.8, r=0.06)
+        ax.text(cx + 0.38, cy + 0.2, t, ha="center", va="center", fontsize=9.5, color=INK, family=MONO)
+    ax.text(1.45, 0.5, "Pool", ha="center", va="center", fontsize=15, weight="bold", color=GREY2)
+
+    # xúc xắc: bốc ngẫu nhiên
+    _arrow(ax, 2.9, 1.9, 0.55, w=0.07)
+    _rbox(ax, 3.55, 1.3, 1.2, 1.2, "white", GREY2, lw=3, r=0.18)
+    for px, py in [(0.25, 0.25), (0.75, 0.25), (0.5, 0.5), (0.25, 0.75), (0.75, 0.75)]:
+        ax.add_patch(Circle((3.55 + px * 1.2, 1.3 + py * 1.2), 0.09, fc=RED2, ec="none"))
+    ax.text(4.15, 0.9, "Bốc ngẫu nhiên", ha="center", va="center", fontsize=13, weight="bold", color=GREY2)
+
+    # chuỗi các khối
+    _arrow(ax, 4.9, 1.9, 0.5, w=0.07)
+    blocks = [(5.5, 1.05, "Stack()", "#E6F6EF", GREEN2, "-"), (6.67, 1.05, "push(5)", "#E6F6EF", GREEN2, "-"),
+              (7.84, 0.95, "pop()", "#FFF4D6", GOLD2, "--")]
+    for x, w, t, fc, ec, ls in blocks:
+        ax.add_patch(__import__("matplotlib.patches", fromlist=["FancyBboxPatch"]).FancyBboxPatch(
+            (x, 1.5), w, 0.8, boxstyle="round,pad=0,rounding_size=0.08", fc=fc, ec=ec, lw=2.5, ls=ls))
+        ax.text(x + w / 2, 1.9, t, ha="center", va="center", fontsize=12.5, weight="bold", color=INK, family=MONO)
+    for x in (6.55, 7.72):
+        ax.plot([x, x + 0.12], [1.9, 1.9], color=GREY2, lw=4)
+    ax.text(7.15, 0.9, "Nối thành chuỗi", ha="center", va="center", fontsize=13, weight="bold", color=GREY2)
+
+    # chạy thử
+    _arrow(ax, 8.9, 1.9, 0.45, w=0.07)
+    ax.add_patch(Circle((9.95, 1.9), 0.5, fc=GOLD2, ec="none"))
+    ax.add_patch(Polygon([[9.8, 1.68], [9.8, 2.12], [10.2, 1.9]], fc="white", ec="none"))
+    ax.text(9.95, 1.15, "Chạy thử", ha="center", va="center", fontsize=13, weight="bold", color=GREY2)
+
+    # giữ hoặc bỏ
+    ax.add_patch(FancyArrowPatch((10.45, 2.1), (11.0, 2.55), **gold_arrow))
+    ax.add_patch(FancyArrowPatch((10.45, 1.7), (11.0, 1.25), **gold_arrow))
+    ax.add_patch(Circle((11.5, 2.65), 0.4, fc=GREEN2, ec="none"))
+    ax.text(11.5, 2.63, "✓", ha="center", va="center", fontsize=24, weight="bold", color="white")
+    ax.text(11.5, 2.05, "Giữ", ha="center", va="center", fontsize=13, weight="bold", color=GREEN2)
+    ax.add_patch(Circle((11.5, 1.15), 0.4, fc=RED2, ec="none"))
+    ax.text(11.5, 1.13, "✗", ha="center", va="center", fontsize=24, weight="bold", color="white")
+    ax.text(11.5, 0.55, "Bỏ", ha="center", va="center", fontsize=13, weight="bold", color=RED2)
+
+    # vòng lặp: chuỗi giữ lại quay về pool
+    ax.add_patch(FancyArrowPatch((11.5, 3.1), (1.45, 2.95), connectionstyle="arc3,rad=0.07", **gold_arrow))
+    ax.text(6.4, 3.15, "lặp lại hàng nghìn lần", ha="center", va="center", fontsize=13, weight="bold", color=GOLD2)
+    _save(fig, "method_random.png")
+
+
+def naive_method():
+    """Phương pháp naive: đưa code cho LLM, nhận file test, dùng luôn."""
+    from matplotlib.patches import Circle, Rectangle
+
+    fig, ax = _canvas(12.1, 3.6)
+    cy = 2.35
+
+    # mã nguồn
+    _rbox(ax, 0.1, 1.45, 2.3, 1.8, LIGHT, GREY2, lw=3, r=0.12)
+    ax.text(1.25, 3.0, "module.py", ha="center", va="center", fontsize=12, weight="bold", color=GREY2, family=MONO)
+    for i, w in enumerate([1.7, 1.3, 1.9, 1.1, 1.5]):
+        ax.add_patch(Rectangle((0.3, 2.65 - i * 0.28), w, 0.12, fc="#9AA3AE", ec="none"))
+    ax.text(1.25, 1.1, "Mã nguồn", ha="center", va="center", fontsize=13, weight="bold", color=GREY2)
+
+    _arrow(ax, 2.5, cy, 0.5, w=0.08)
+    # lời nhắc
+    _rbox(ax, 3.1, 1.6, 2.6, 1.5, "#FFF4D6", GOLD2, lw=3, r=0.15)
+    ax.text(4.4, 2.35, "“Viết file test\npytest cho module\nnày”", ha="center", va="center", fontsize=12.5, color=INK,
+            linespacing=1.4)
+    ax.text(4.4, 1.1, "Một lời nhắc", ha="center", va="center", fontsize=13, weight="bold", color=GREY2)
+
+    _arrow(ax, 5.8, cy, 0.5, w=0.08)
+    # LLM
+    ax.add_patch(Circle((7.2, cy), 0.8, fc=RED2, ec="none"))
+    ax.text(7.2, cy, "LLM", ha="center", va="center", fontsize=22, weight="bold", color="white")
+    ax.text(7.2, 1.1, "Một lần gọi", ha="center", va="center", fontsize=13, weight="bold", color=GREY2)
+
+    _arrow(ax, 8.1, cy, 0.5, w=0.08)
+    # file test dùng luôn
+    _rbox(ax, 8.7, 1.45, 3.2, 1.8, "#E6F6EF", GREEN2, lw=3, r=0.12)
+    ax.text(10.3, 2.95, "test_module.py", ha="center", va="center", fontsize=12, weight="bold", color=GREEN2,
+            family=MONO)
+    ax.text(10.3, 2.4, "def test_...():\n    assert ...", ha="center", va="center", fontsize=11, color=INK,
+            family=MONO, linespacing=1.5)
+    ax.text(10.3, 1.1, "Dùng luôn", ha="center", va="center", fontsize=13, weight="bold", color=GREEN2)
+
+    # những việc không làm
+    ax.text(0.1, 0.45, "Không làm gì thêm:", ha="left", va="center", fontsize=12.5, weight="bold", color=GREY2)
+    for i, t in enumerate(["Chạy thử test", "Sửa lỗi", "Đo coverage"]):
+        x = 3.1 + i * 2.9
+        _rbox(ax, x, 0.2, 2.6, 0.5, "#F3F3F3", GREY2, lw=2, r=0.1)
+        ax.text(x + 1.3, 0.45, "✗  " + t, ha="center", va="center", fontsize=12.5, weight="bold", color=RED2)
+    _save(fig, "method_naive.png")
+
+
+def approach_overview_icons():
+    """Slide 10: ba hướng sinh test tự động, mỗi hướng một hình nhỏ."""
+    import math
+
+    from matplotlib.patches import Arc, Circle, FancyArrowPatch, Rectangle
+
+    # ngẫu nhiên: hai con xúc xắc và chuỗi lời gọi
+    fig, ax = _canvas(3.7, 2.2)
+    for x, pips in [(0.5, [(0.25, 0.25), (0.75, 0.25), (0.5, 0.5), (0.25, 0.75), (0.75, 0.75)]),
+                    (2.0, [(0.25, 0.25), (0.5, 0.5), (0.75, 0.75)])]:
+        _rbox(ax, x, 1.0, 1.1, 1.1, "white", GREY2, lw=3, r=0.15)
+        for px, py in pips:
+            ax.add_patch(Circle((x + px * 1.1, 1.0 + py * 1.1), 0.09, fc=RED2, ec="none"))
+    for i, t in enumerate(["f()", "g()", "h()"]):
+        _rbox(ax, 0.35 + i * 1.1, 0.2, 0.8, 0.45, LIGHT, GREY2, lw=2, r=0.06)
+        ax.text(0.75 + i * 1.1, 0.425, t, ha="center", va="center", fontsize=12, color=INK, family=MONO)
+        if i < 2:
+            _arrow(ax, 1.17 + i * 1.1, 0.425, 0.25, w=0.04)
+    _save(fig, "overview_random.png")
+
+    # evolutionary search: vòng lặp quanh một mục tiêu
+    fig, ax = _canvas(3.7, 2.2)
+    cx, cy = 1.85, 1.1
+    for r, c in [(0.55, RED2), (0.38, "white"), (0.2, RED2)]:
+        ax.add_patch(Circle((cx, cy), r, fc=c, ec="none"))
+    ax.add_patch(Arc((cx, cy), 1.9, 1.9, theta1=30, theta2=330, color=GOLD2, lw=5))
+    ang = math.radians(330)
+    ex, ey = cx + 0.95 * math.cos(ang), cy + 0.95 * math.sin(ang)
+    tx, ty = -math.sin(ang), math.cos(ang)
+    ax.add_patch(FancyArrowPatch((ex - 0.05 * tx, ey - 0.05 * ty), (ex, ey), arrowstyle="-|>", mutation_scale=30,
+                                 color=GOLD2, lw=5, shrinkA=0, shrinkB=0))
+    for dx, dy in [(-1.35, 0.5), (-1.35, -0.4), (1.35, 0.5), (1.35, -0.4)]:
+        _rbox(ax, cx + dx - 0.25, cy + dy - 0.2, 0.5, 0.4, LIGHT, GREY2, lw=2, r=0.06)
+    _save(fig, "overview_search.png")
+
+    # LLM: mã nguồn, mô hình, test
+    fig, ax = _canvas(3.7, 2.2)
+    _rbox(ax, 0.1, 0.55, 1.0, 1.1, LIGHT, GREY2, lw=2.5, r=0.08)
+    for i in range(3):
+        ax.add_patch(Rectangle((0.25, 1.4 - i * 0.28), 0.7 - (0.2 if i == 1 else 0), 0.1, fc="#9AA3AE", ec="none"))
+    _arrow(ax, 1.2, 1.1, 0.35, w=0.06)
+    ax.add_patch(Circle((2.05, 1.1), 0.5, fc=RED2, ec="none"))
+    ax.text(2.05, 1.1, "LLM", ha="center", va="center", fontsize=15, weight="bold", color="white")
+    _arrow(ax, 2.65, 1.1, 0.35, w=0.06)
+    _rbox(ax, 3.05, 0.55, 0.55, 1.1, "#E6F6EF", GREEN2, lw=2.5, r=0.08)
+    ax.text(3.325, 1.1, "✓", ha="center", va="center", fontsize=18, weight="bold", color=GREEN2)
+    _save(fig, "overview_llm.png")
 
 
 def llm_method():
@@ -363,7 +591,7 @@ def metric_icons():
     ax.add_patch(Circle((2.18, 0.625), 0.2, fc=GREEN2, ec="none"))
     ax.text(2.18, 0.61, "✓", ha="center", va="center", fontsize=13, weight="bold", color="white")
     ax.text(1.39, 1.1, "mutant", ha="center", va="center", fontsize=10, color=GREY2)
-    ax.text(1.5, 0.12, "test fail → bị phát hiện", ha="center", va="center", fontsize=9, color=GREY2)
+    ax.text(1.5, 0.12, "test fail → mutant killed", ha="center", va="center", fontsize=9, color=GREY2)
     _save(fig, "metric_mutation.png")
 
 
@@ -389,32 +617,35 @@ GREEN_TINT, RED_TINT = "#E6F6EF", "#FBD5D5"
 
 
 def project_without_tests():
-    """Sửa logic một hàm có thể làm hàm khác gọi đến nó cho kết quả sai."""
+    """Sửa một hàm (vẫn đúng khi đứng riêng) làm hàm gọi đến nó bị lỗi vì dựa vào hành vi cũ."""
     from matplotlib.patches import Rectangle
 
     fig, ax = _canvas(12.1, 3.8)
 
-    # hàm bị sửa
-    _rbox(ax, 0.1, 0.7, 5.0, 2.2, LIGHT, GOLD2, lw=3, r=0.1)
-    ax.text(2.6, 3.35, "Hàm bị sửa", ha="center", va="center", fontsize=17, weight="bold", color=GOLD2)
-    ax.text(0.35, 2.4, "def get_price(item):", ha="left", va="center", fontsize=15, color=INK, family=MONO)
-    ax.add_patch(Rectangle((0.13, 1.55), 4.94, 0.5, fc=RED_TINT, ec="none"))
-    ax.add_patch(Rectangle((0.13, 0.95), 4.94, 0.5, fc="#CFEFE0", ec="none"))
-    ax.text(0.35, 1.8, "-   return item.price", ha="left", va="center", fontsize=15, color=RED2, family=MONO)
-    ax.text(0.35, 1.2, "+   return item.price * 1.1", ha="left", va="center", fontsize=15, color="#007a5a",
+    # hàm được sửa: tối ưu bộ nhớ, bản thân hàm vẫn đúng
+    _rbox(ax, 0.1, 0.7, 5.3, 2.2, LIGHT, GOLD2, lw=3, r=0.1)
+    ax.text(2.75, 3.5, "Hàm được sửa", ha="center", va="center", fontsize=17, weight="bold", color=GOLD2)
+    ax.text(2.75, 3.17, "tối ưu bộ nhớ, bản thân hàm vẫn đúng", ha="center", va="center", fontsize=12.5, color=GREY2)
+    ax.text(0.35, 2.4, "def get_items(cart):", ha="left", va="center", fontsize=15, color=INK, family=MONO)
+    ax.add_patch(Rectangle((0.13, 1.55), 5.24, 0.5, fc=RED_TINT, ec="none"))
+    ax.add_patch(Rectangle((0.13, 0.95), 5.24, 0.5, fc="#CFEFE0", ec="none"))
+    ax.text(0.35, 1.8, "-   return [i for i in cart.items]", ha="left", va="center", fontsize=14, color=RED2,
+            family=MONO)
+    ax.text(0.35, 1.2, "+   return (i for i in cart.items)", ha="left", va="center", fontsize=14, color="#007a5a",
             family=MONO)
 
-    # hàm gọi đến hàm bị sửa
-    _arrow(ax, 5.2, 1.8, 0.55, w=0.08)
-    _rbox(ax, 5.85, 0.7, 3.9, 2.2, "white", GREY2, lw=3, r=0.1)
-    ax.text(7.8, 3.35, "Hàm gọi đến nó", ha="center", va="center", fontsize=17, weight="bold", color=GREY2)
-    ax.text(6.05, 1.8, "def total(cart):\n    return sum(get_price(i)\n               for i in cart)",
-            ha="left", va="center", fontsize=14, color=INK, family=MONO, linespacing=1.7)
+    # hàm gọi đến hàm bị sửa, dựa vào hành vi cũ (kết quả là list, có len)
+    _arrow(ax, 5.5, 1.8, 0.5, w=0.08)
+    _rbox(ax, 6.1, 0.7, 3.9, 2.2, "white", GREY2, lw=3, r=0.1)
+    ax.text(8.05, 3.5, "Hàm gọi đến nó", ha="center", va="center", fontsize=17, weight="bold", color=GREY2)
+    ax.text(8.05, 3.17, "dựa vào hành vi cũ", ha="center", va="center", fontsize=12.5, color=GREY2)
+    ax.text(6.3, 1.8, "def count_items(cart):\n    return len(get_items(cart))", ha="left", va="center",
+            fontsize=13, color=INK, family=MONO, linespacing=1.8)
 
-    # kết quả sai
-    _arrow(ax, 9.85, 1.8, 0.5, w=0.08)
-    _rbox(ax, 10.45, 0.95, 1.6, 1.7, RED2, RED2, r=0.1)
-    ax.text(11.25, 1.8, "✗ Sai\n110 thay\nvì 100", ha="center", va="center", fontsize=15, weight="bold",
+    # kết quả lỗi
+    _arrow(ax, 10.1, 1.8, 0.45, w=0.08)
+    _rbox(ax, 10.65, 1.05, 1.4, 1.5, RED2, RED2, r=0.1)
+    ax.text(11.35, 1.8, "✗ Lỗi\nTypeError", ha="center", va="center", fontsize=14, weight="bold",
             color="white", linespacing=1.4)
     _save(fig, "project_without_tests.png")
 
@@ -510,6 +741,9 @@ if __name__ == "__main__":
     problem_icons()
     difficulty_icons()
     pynguin_algorithm()
+    random_method()
+    naive_method()
+    approach_overview_icons()
     llm_method()
     metric_icons()
     oracle_icon()

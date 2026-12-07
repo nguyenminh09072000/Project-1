@@ -5,7 +5,7 @@ Bản nháp nội dung slide. Mỗi slide có hai phần:
 - **Trên slide:** nội dung hiển thị, giữ tối giản.
 - **Ghi chú:** nội dung nói chi tiết, bám đúng những gì có trên slide.
 
-Thời lượng dự kiến: **khoảng 26 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
+Thời lượng dự kiến: **19,5 phút** (chưa tính hỏi đáp; các slide chuyển phần không tính giờ). Số liệu lấy từ [`docs/bao_cao.md`](../bao_cao.md) và `results_v2/`. Hình ở `docs/figures/` (có sẵn) và `docs/slides/figures/` (vẽ thêm bằng `docs/slides/make_figures.py`).
 
 Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặp khó khăn mới (test lỗi, oracle) → cách xử lý → insight khi dùng LLM sinh test trong project thực tế.
 
@@ -17,30 +17,28 @@ Mạch câu chuyện: Pynguin có điểm yếu → dùng LLM → LLM lại gặ
 | 4 | Chuyển phần: Đặt vấn đề | – |
 | 5 | Vấn đề khi dự án không có unit test | 1 |
 | 6 | Unit test là gì | 0,5 |
-| 7 | Tại sao viết unit test bằng tay khó khăn | 1 |
+| 7 | Tại sao viết unit test bằng tay khó khăn | 0,5 |
 | 8 | Khó khăn của sinh test tự động và mục tiêu | 1 |
 | 9 | Chuyển phần: Khảo sát phương pháp | – |
 | 10 | Các hướng sinh unit test tự động | 0,5 |
-| 11 | Pynguin: sinh test bằng tìm kiếm tiến hóa | 1 |
-| 12 | LLM: đọc hiểu mã nguồn để viết test | 0,5 |
-| 13 | Dữ liệu và chỉ số đánh giá | 1 |
-| 14 | Baseline Pynguin: coverage cao, kiểm tra yếu | 0,5 |
-| 15 | Chuyển phần: Cài đặt và thử nghiệm | – |
-| 16 | Pipeline LLM | 1,5 |
-| 17 | Khó khăn mới: test do LLM sinh có lỗi | 1,5 |
-| 18 | Kết quả tổng hợp | 1,5 |
-| 19 | Mỗi vòng phản hồi đóng góp gì | 1,5 |
-| 20 | Chi phí, thời gian, độ ổn định | 1 |
-| 21 | Khó khăn lớn nhất: oracle | 1,5 |
-| 22 | Ví dụ: test hợp thức hóa bug | 1 |
-| 23 | Hành trình: khó khăn → insight | 0,5 |
-| 24 | Tự động hóa và tốc độ | 1 |
-| 25 | Độ chính xác: tùy cách ra lệnh | 1 |
-| 26 | Nếu tài liệu sai thì sao? | 1 |
-| 27 | Kiểm soát AI có trách nhiệm | 1 |
-| 28 | Ưu và nhược của LLM sinh unit test | 1 |
-| 29 | Kết luận | 1 |
-| 30 | Hỏi đáp | – |
+| 11 | Ngẫu nhiên: ghép chuỗi lời gọi, giữ chuỗi chạy được | 0,5 |
+| 12 | Evolutionary search: tối ưu để phủ nhánh | 1 |
+| 13 | LLM: đọc hiểu mã nguồn để viết test | 1 |
+| 14 | Dữ liệu và chỉ số đánh giá | 1 |
+| 15 | Chuyển phần: Cài đặt, thử nghiệm và kết quả | – |
+| 16 | Phương pháp naive: đưa code cho LLM | 0,5 |
+| 17 | Khó khăn mới: test do LLM sinh có lỗi | 1 |
+| 18 | Pipeline LLM | 1 |
+| 19 | Kết quả tổng hợp | 1,5 |
+| 20 | Mỗi vòng phản hồi đóng góp gì | 1 |
+| 21 | Tự động hóa và tốc độ | 1 |
+| 22 | Oracle: test enshrine bug | 1 |
+| 23 | Độ chính xác: tùy cách ra lệnh | 1 |
+| 24 | Kiểm soát AI có trách nhiệm | 1 |
+| 25 | Ưu và nhược của LLM sinh unit test | 0,5 |
+| 26 | Đóng góp của đề tài | 1 |
+| 27 | Hạn chế và hướng phát triển | 0,5 |
+| 28 | Hỏi đáp | – |
 
 ---
 
@@ -54,7 +52,7 @@ Bùi Toàn Thắng · Nguyễn Nhật Minh · Nguyễn Thị Ngọc Huyền · L
 
 **Ghi chú** (0,5 phút)
 
-- Chào thầy cô, nhóm em trình bày đề tài "Sinh Unit test tự động".
+- Chào thầy và các bạn, nhóm em trình bày đề tài "Sinh Unit test tự động".
 - Nhóm gồm 5 thành viên. Bài trình bày đi theo một câu chuyện: công cụ truyền thống làm được gì, gặp khó khăn gì, dùng LLM giải quyết ra sao, và khi dùng LLM thì phát sinh những khó khăn mới nào.
 
 ---
@@ -105,10 +103,9 @@ Phân công theo mảng kỹ thuật của project, mỗi người đều có ph
 
 **Ghi chú** (0,5 phút)
 
-- **Đặt vấn đề:** vì sao cần sinh unit test, khó khăn và mục tiêu của đề tài.
-- **Khảo sát phương pháp:** các phương pháp hiện có, dữ liệu và chỉ số đánh giá, baseline Pynguin.
-- **Cài đặt và thử nghiệm:** pipeline LLM với Claude Haiku 5.5, cấu hình, và khó khăn gặp phải khi test do LLM sinh ra bị lỗi.
-- **Kết quả thực nghiệm:** các số liệu theo thang đo, chi phí, thí nghiệm cài bug, ưu và nhược của LLM.
+- **Đặt vấn đề:** vì sao cần unit test, unit test là gì, vì sao viết tay khó, khó khăn của công cụ sinh test tự động và mục tiêu của đề tài.
+- **Khảo sát phương pháp:** các hướng sinh test tự động, Pynguin, LLM, dữ liệu và chỉ số đánh giá.
+- **Cài đặt, thử nghiệm và kết quả:** phương pháp naive (đưa code cho LLM), test do LLM sinh bị lỗi, pipeline LLM với Claude Haiku 5.5, kết quả coverage và mutation, tốc độ và tự động hóa, độ chính xác (oracle, bug), kiểm soát AI, ưu và nhược.
 - **Kết luận:** đóng góp, hạn chế, hướng phát triển.
 
 ---
@@ -125,18 +122,18 @@ Phân công theo mảng kỹ thuật của project, mỗi người đều có ph
 
 **Trên slide**
 
-Hình minh họa bằng code: sửa logic của một hàm làm hàm khác gọi đến nó cho kết quả sai:
+Hình minh họa bằng code: sửa một hàm (vẫn đúng khi đứng riêng) làm hàm gọi đến nó bị lỗi:
 
-- **Hàm bị sửa:** `get_price(item)` đổi từ `return item.price` thành `return item.price * 1.1`
-- **Hàm gọi đến nó:** `total(cart)` dùng `get_price` để cộng tổng tiền
-- **Kết quả:** sai, 110 thay vì 100
+- **Hàm được sửa:** `get_items(cart)` đổi từ trả về danh sách `[i for i in cart.items]` sang generator `(i for i in cart.items)` để tiết kiệm bộ nhớ
+- **Hàm gọi đến nó:** `count_items(cart)` dùng `len(get_items(cart))`, dựa vào hành vi cũ
+- **Kết quả:** lỗi `TypeError`
 
 Dòng dưới: Sửa một chỗ, hỏng chỗ khác, không ai biết cho đến khi người dùng gặp lỗi
 
 **Ghi chú** (1 phút)
 
-- Ví dụ trên chỉ để minh họa cho một dự án bình thường: các hàm gọi lẫn nhau.
-- Lập trình viên sửa logic của `get_price`, ví dụ để thêm 10% thuế. Hàm `total` gọi `get_price` nên kết quả cũng đổi theo: tổng tiền là 110 thay vì 100. Đây gọi là lỗi hồi quy: sửa một chỗ làm hỏng phần đang chạy tốt.
+- Ví dụ trên chỉ để minh họa cho một dự án bình thường: các hàm gọi lẫn nhau và ngầm dựa vào hành vi của nhau.
+- Lập trình viên sửa `get_items` cho đỡ tốn bộ nhớ. Đứng riêng thì hàm vẫn đúng. Nhưng `count_items` dựa vào việc kết quả là một danh sách có `len()`, nên sau khi sửa thì báo lỗi `TypeError`. Đây gọi là regression bug: sửa một chỗ làm hỏng phần đang chạy tốt.
 - Dự án không có unit test nên không có gì chạy lại để kiểm tra, không ai biết lỗi đang tồn tại.
 - Lỗi chỉ lộ ra khi người dùng gặp, lúc đó đã muộn và khó tìm nguyên nhân.
 
@@ -146,19 +143,21 @@ Dòng dưới: Sửa một chỗ, hỏng chỗ khác, không ai biết cho đế
 
 **Trên slide**
 
+Khái niệm ở dòng trên, ví dụ ở hình bên dưới:
+
+**Đoạn code nhỏ kiểm tra từng hàm riêng lẻ, chạy lại sau mỗi lần sửa code**
+
 Hình minh họa một ví dụ cụ thể:
 
 - **Hàm cần kiểm tra:** `is_adult(age)` trả về `age >= 18`
 - **Unit test:** `assert is_adult(18) is True`, gọi hàm rồi so kết quả với kỳ vọng
 - **Kết quả:** PASS (đúng kỳ vọng) hoặc FAIL (lệch kỳ vọng)
 
-Dòng dưới: Đoạn code nhỏ kiểm tra từng hàm riêng lẻ, chạy lại sau mỗi lần sửa code
-
 **Ghi chú** (0,5 phút)
 
 - Unit test là một đoạn code nhỏ, kiểm tra từng hàm hoặc module nhỏ riêng lẻ.
-- Cách hoạt động: gọi hàm với một đầu vào, rồi so kết quả với kết quả mong đợi. Khớp thì PASS, lệch thì FAIL.
-- Chạy lại bộ unit test sau mỗi lần sửa code, test FAIL sẽ chỉ ra ngay hàm nào bị hỏng, nên lỗi hồi quy ở slide trước được phát hiện trước khi người dùng gặp.
+- Ví dụ trên hình: `is_adult(age)` trả về `age >= 18`. Unit test gọi hàm với đầu vào 18, rồi so kết quả với kết quả mong đợi `True`. Khớp thì PASS, lệch thì FAIL.
+- Chạy lại bộ unit test sau mỗi lần sửa code, test FAIL sẽ chỉ ra ngay hàm nào bị hỏng, nên regression bug ở slide trước được phát hiện trước khi người dùng gặp.
 
 ---
 
@@ -174,10 +173,10 @@ Ba hình minh họa ở hàng trên, mỗi hình kèm một dòng mô tả:
 
 Hàng dưới: **Giải pháp:** sinh unit test tự động. Cho mã nguồn, ra bộ test chạy được
 
-**Ghi chú** (1 phút)
+**Ghi chú** (0,5 phút)
 
 - **Module lớn:** một module như `toolz.itertoolz` dài 1058 dòng, 363 câu lệnh, 180 nhánh. Mỗi nhánh cần ít nhất một test nên phải viết rất nhiều test.
-- **Nhiều trường hợp:** với mỗi hàm, người viết phải tự nghĩ ra đầu vào biên, chuỗi rỗng, `None`, ngoại lệ. Những trường hợp ít gặp dễ bị bỏ sót.
+- **Nhiều trường hợp:** với mỗi hàm, người viết phải tự nghĩ ra boundary value, chuỗi rỗng, `None`, ngoại lệ. Những trường hợp ít gặp dễ bị bỏ sót.
 - **Bảo trì:** code đổi thì phải sửa test theo. Vì tốn công như vậy, nhiều dự án thiếu test hoặc test không đủ.
 - **Giải pháp:** sinh unit test tự động, đầu vào là mã nguồn, đầu ra là file test chạy được.
 
@@ -219,68 +218,97 @@ Hàng dưới: **Mục tiêu:** đánh giá LLM có giải quyết được các
 
 **Trên slide**
 
-| Hướng | Ví dụ | Ý tưởng |
-|---|---|---|
-| Ngẫu nhiên | Randoop (Java) | Sinh ngẫu nhiên chuỗi lời gọi, giữ chuỗi chạy được |
-| Tìm kiếm tiến hóa | EvoSuite (Java), Pynguin (Python) | Tối ưu để phủ càng nhiều nhánh càng tốt |
-| LLM | CodaMosa, ChatUniTest, CoverUp | Mô hình đọc mã nguồn rồi viết test, lặp theo phản hồi |
+Ba thẻ, mỗi thẻ một hình nhỏ, tên hướng và công cụ ví dụ:
 
-Nhóm chọn so sánh: Pynguin và LLM Claude Haiku 5.5.
+- **Ngẫu nhiên:** Randoop (Java)
+- **Evolutionary search:** EvoSuite (Java), Pynguin (Python)
+- **LLM:** CodaMosa, ChatUniTest, CoverUp
+
+Dải dưới: **Nhóm chọn so sánh:** Pynguin (tìm kiếm, cho Python) và LLM Claude Haiku 5.5
 
 **Ghi chú** (0,5 phút)
 
-- Có ba hướng chính: ngẫu nhiên, tìm kiếm tiến hóa, và LLM. Tên công cụ cần đối chiếu lại với tài liệu gốc trước khi nói.
+- Có ba hướng chính: ngẫu nhiên, evolutionary search, và LLM. Ba slide tiếp theo trình bày từng hướng. Tên công cụ cần đối chiếu lại với tài liệu gốc trước khi nói.
 - Nhóm chọn Pynguin đại diện cho tìm kiếm vì hỗ trợ Python, và Haiku 5.5 đại diện cho LLM vì chạy được bằng gói thuê bao.
+
 ---
 
-## Slide 11. Pynguin: sinh test bằng tìm kiếm tiến hóa
+## Slide 11. Ngẫu nhiên: ghép chuỗi lời gọi, giữ chuỗi chạy được
 
 **Trên slide**
 
-Hình sơ đồ thuật toán của Pynguin (DynaMOSA):
+Dòng ví dụ: Randoop (Java). Hình minh họa, ít chữ:
 
-- Mã nguồn module → ① Tạo ngẫu nhiên các test → ② Chạy test, đo nhánh đã phủ → ③ Chọn test phủ nhánh mới → ④ Lai ghép, đột biến
-- Bước ④ quay lại bước ② (lặp lại), hết 300 s thì ra bộ test
-- Ví dụ bước ④: hai test cha `x = f("a"); g(x)` và `y = f(""); h(y)` lai ghép thành test con `x = f("a"); h(x)`, đột biến thành test mới `x = f(""); h(x)`
+- **Pool** các lời gọi và giá trị (`Stack()`, `push()`, `pop()`, `0`, `5`, `""`...) → xúc xắc **bốc ngẫu nhiên** → **nối thành chuỗi** các khối (`Stack()` → `push(5)` → `pop()`) → **chạy thử**
+- Chạy được thì **giữ** (dấu ✓), lỗi thì **bỏ** (dấu ✗); chuỗi giữ lại quay về pool, lặp lại hàng nghìn lần
 
-Hàng dưới: **Ưu:** miễn phí, chạy trên máy, coverage cao. **Nhược:** test khó đọc, bắt lỗi yếu
+Hàng dưới: **Ưu:** đơn giản, nhanh; không cần hiểu mã nguồn. **Nhược:** không biết nhánh chưa phủ; bug bị coi là đúng
+
+**Ghi chú** (0,5 phút)
+
+- Một unit test thường là một chuỗi lời gọi: tạo đối tượng, gọi vài phương thức. Hướng ngẫu nhiên tự ghép các chuỗi này bằng cách bốc thăm, không cần hiểu mã nguồn.
+- Trên hình: pool chứa các lời gọi và giá trị. Xúc xắc bốc ngẫu nhiên một hàm và đối số, nối vào chuỗi đang có, rồi chạy thử. Chuỗi chạy bình thường thì được giữ và quay về pool để làm nền cho các chuỗi sau; chuỗi ném lỗi hoặc trùng thì bỏ. Kết quả chạy thật là phản regressionết định chuỗi nào được giữ.
+- Ví dụ: `Stack()` chạy được nên được giữ; nối thêm `push(5)` vẫn chạy được; nối thêm `pop()` vẫn chạy được. Chuỗi dài dần mà vẫn chạy được.
+- **Ưu:** đơn giản, nhanh, sinh được rất nhiều test mà không cần hiểu mã nguồn.
+- **Nhược:** không biết nhánh nào chưa được phủ nên coverage dễ chững ở các nhánh cần giá trị hiếm; assert lấy từ kết quả chạy thực tế nên nếu code có bug thì bug bị ghi nhận như hành vi đúng.
+- Nhóm không chạy hướng này vì benchmark là mã Python; các nội dung về Randoop là mô tả chung, cần đối chiếu với tài liệu gốc.
+
+---
+
+## Slide 12. Evolutionary search: tối ưu để phủ nhánh
+
+**Trên slide**
+
+Dòng ví dụ: EvoSuite (Java), Pynguin (Python). Hình chỉ có một ví dụ cụ thể (sơ đồ tổng quan chuyển vào ghi chú):
+
+- **Code cần phủ:** `checkout(cart, coupon)` có nhánh `return "discount"` chưa được phủ; cần giỏ có ≥ 3 món VÀ mã đúng là `SALE10`
+- **Crossover:** parent A (đủ 3 món, sai mã `"xx"`) + parent B (đúng mã `"SALE10"`, thiếu món) → child lấy đầu của A và cuối của B, phủ nhánh
+- **Mutation:** một test mới 2 món, đúng mã → thêm một lời gọi `cart.add("c")` (tô vàng) → đủ 3 món, phủ nhánh
+- Chú giải màu: xanh lấy từ test A, cam lấy từ test B, vàng là phần mới do mutation
+
+Hàng dưới: **Ưu:** nhắm tới nhánh chưa phủ; miễn phí, chạy trên máy. **Nhược:** kiểm tra yếu (assert từ kết quả chạy); test khó đọc, đổi theo seed
 
 **Ghi chú** (1 phút)
 
-- **Pynguin 0.48** dùng thuật toán tìm kiếm tiến hóa DynaMOSA. Mục tiêu là phủ càng nhiều nhánh của module càng tốt.
-- ① Tạo ngẫu nhiên một tập test. Mỗi test là một chuỗi lời gọi hàm.
-- ② Chạy các test và đo xem nhánh nào đã được phủ.
-- ③ Chọn các test phủ được nhánh mới, giữ lại.
-- ④ Tạo test mới từ các test đã chọn bằng hai phép: lai ghép (ghép phần của hai test cha) và đột biến (đổi một giá trị hoặc một lời gọi). Ví dụ trên hình: test con lấy `f("a")` của cha A và `h(...)` của cha B, rồi đột biến đổi `"a"` thành `""`.
-- Lặp lại từ bước ② cho đến hết ngân sách 300 giây mỗi module. Giá trị assert được lấy từ kết quả chạy thực tế của code.
-- **Ưu:** không tốn phí API, chạy hoàn toàn trên máy, 99,2% test pass ngay, coverage cao.
-- **Nhược:** test khó đọc, mutation score thấp, thời gian không ổn định.
-- Ngoài ra còn các công cụ sinh test cho Java như EvoSuite, Randoop. Nhóm không chạy các công cụ này vì benchmark là mã Python.
+- **Pynguin 0.48** dùng thuật toán evolutionary search DynaMOSA. Khác hướng ngẫu nhiên thuần túy, nó có mục tiêu: phủ càng nhiều nhánh của module càng tốt.
+- **Ý tưởng tổng quan:** coi việc viết test phủ hết nhánh là một bài toán tìm kiếm có chấm điểm. Công cụ tự thử rất nhiều test, chạy chúng, xem nhánh nào đã phủ, giữ lại test tốt, rồi sửa các test đó để ra test mới; lặp lại cho đến khi phủ hết hoặc hết 300 giây mỗi module.
+- Quy trình Pynguin (DynaMOSA): ① tạo ngẫu nhiên một tập test, mỗi test là một chuỗi lời gọi hàm; ② chạy test và đo nhánh đã phủ, với nhánh chưa phủ thì đo test đang gần hay xa điều kiện của nhánh đó; ③ giữ test phủ nhánh mới hoặc đến gần hơn; ④ tạo test mới bằng crossover và mutation; quay lại bước ②, hết thời gian thì ra bộ test.
+- **Nhánh** là một đường đi trong code. Ví dụ trên hình: nhánh `return "discount"` chỉ chạy khi giỏ có ít nhất 3 món VÀ mã là `SALE10`; công cụ không đọc hiểu điều kiện này, nó chỉ biết nhánh chưa được phủ.
+- **Crossover** ghép phần của hai parent. Test A thiết lập giỏ 3 món nhưng gọi sai mã; test B gọi đúng mã nhưng giỏ thiếu món, nên chưa vào được `if` ngoài. Ghép đầu của A với cuối của B được child phủ nhánh: ghép hai lời giải dang dở thành lời giải hoàn chỉnh.
+- **Mutation** sửa nhẹ một test: đổi một giá trị, thêm hoặc bớt một lời gọi. Test có mã đúng nhưng mới 2 món; mutation thêm một lời gọi `cart.add("c")` nên đủ 3 món.
+- Đây là chỗ LLM khác: LLM đọc điều kiện `len(cart.items) >= 3` và `coupon == "SALE10"` rồi viết thẳng test đúng, không cần nhiều vòng thử.
+- Giá trị assert được lấy từ kết quả chạy thực tế của code.
+- **Ưu:** nhắm tới nhánh chưa phủ nên dễ đạt coverage cao; không tốn phí API, chạy hoàn toàn trên máy.
+- **Nhược:** kiểm tra yếu, vì assert lấy từ chính kết quả chạy code nên không phản ánh hành vi đúng: nhiều dòng được chạy qua nhưng không được kiểm tra. Test khó đọc (tên `test_N`, biến tên vô nghĩa). Kết quả đổi theo seed vì tìm kiếm có yếu tố ngẫu nhiên.
+- Số liệu cụ thể chưa nêu ở đây, sẽ trình bày ở phần kết quả. Chỉ nói nếu được hỏi: line coverage 94,6%, branch 89,1% (8 module, 3 seed); mutation score 56,9%; 99,2% test pass ngay; 100% test tên `test_N`, 23,4% bị đánh dấu `xfail`, 23,7% không có assert; độ lệch chuẩn mutation score giữa 3 lần chạy 7,3 điểm; một số module mất gấp 2 lần ngân sách (`boltons.strutils` 615 giây, `string_utils.validation` 650 giây).
+- Trên Windows phải tắt subprocess mode vì tìm kiếm trên `boltons.strutils` chỉ được 4 vòng lặp (coverage 3%), và giới hạn thời gian sinh assertion (không giới hạn ước tính khoảng 2,8 giờ).
 
 ---
 
-## Slide 12. LLM: đọc hiểu mã nguồn để viết test
+## Slide 13. LLM: đọc hiểu mã nguồn để viết test
 
 **Trên slide**
 
-Hình minh họa cách LLM sinh test:
+Dòng ví dụ: CodaMosa, ChatUniTest, CoverUp. Hình minh họa cách LLM sinh test:
 
 - **Mã nguồn kèm mô tả:** `def is_even(n)` với docstring "Return True if n is even."
 - **LLM đọc hiểu**, hiểu ý nghĩa của hàm
 - **Test như người viết:** `test_is_even_zero` kiểm tra `is_even(0) is True`, `test_is_even_negative_odd` kiểm tra `is_even(-3) is False`
 
-Hàng dưới: **Ưu:** hiểu ý nghĩa hàm, test dễ đọc. **Nhược:** test có thể lỗi, tốn chi phí API
+Hàng dưới: **Ưu:** hiểu ý nghĩa hàm, test dễ đọc; chọn boundary value có chủ đích. **Nhược:** test có thể sai cú pháp, sai kỳ vọng; tốn chi phí API, mã gửi ra ngoài
 
-**Ghi chú** (0,5 phút)
+**Ghi chú** (1 phút)
 
-- LLM nhận mã nguồn của module (kèm tên hàm và docstring) rồi viết file test như một người viết.
-- Vì hiểu ý nghĩa hàm nên LLM chọn được đầu vào biên (số 0, số âm), đặt tên test có nghĩa và assert giá trị cụ thể.
-- **Ưu:** hiểu ý nghĩa hàm, test dễ đọc.
-- **Nhược:** có thể sinh test sai cú pháp hoặc sai kỳ vọng, phải trả phí, và mã nguồn phải gửi ra dịch vụ bên ngoài.
+- LLM nhận mã nguồn của module (kèm tên hàm và docstring) rồi viết file test như một người viết, thay vì tìm kiếm ngẫu nhiên.
+- Vì hiểu ý nghĩa hàm nên LLM chọn được boundary value (số 0, số âm), đặt tên test có nghĩa và assert giá trị cụ thể theo ý nghĩa của hàm.
+- **Ưu:** hiểu ý nghĩa hàm nên test dễ đọc, và chọn được boundary value có chủ đích.
+- **Nhược:** có thể sinh test sai cú pháp hoặc sai kỳ vọng; phải trả phí API; mã nguồn phải gửi ra dịch vụ bên ngoài.
+- Số liệu cụ thể chưa nêu ở đây, sẽ trình bày ở phần kết quả. Chỉ nói nếu được hỏi: mutation score 90,9% so với 57,0% của Pynguin (đo tuần tự, 8 module); 2/24 file bị mất hoàn toàn vì lỗi cú pháp.
+- Các tên công cụ ở dòng ví dụ cần đối chiếu lại với tài liệu gốc; nhóm dùng Claude Haiku 5.5.
 
 ---
 
-## Slide 13. Dữ liệu và chỉ số đánh giá
+## Slide 14. Dữ liệu và chỉ số đánh giá
 
 **Trên slide**
 
@@ -292,47 +320,19 @@ Hàng dưới: **Ưu:** hiểu ý nghĩa hàm, test dễ đọc. **Nhược:** t
 
 - Line coverage: các dòng code được chạy qua (✓) hay không (✗)
 - Branch coverage: hai nhánh của một điều kiện `if`
-- Mutation score: sửa `a == b` thành `a != b`, test fail thì mutant bị phát hiện
+- Mutation score: sửa `a == b` thành `a != b`, test fail thì mutant bị kill
 
 **Ghi chú** (1 phút)
 
 - **Dữ liệu:** mã nguồn gốc của 4 thư viện, lấy từ PyPI ở phiên bản cố định: python-string-utils 1.0.0, flutils 0.7, toolz 1.0.0, boltons 25.0.0. Không dùng test có sẵn của thư viện để tránh lấy đáp án.
 - **Line coverage:** tỉ lệ dòng mã được test chạy qua. **Branch coverage:** tỉ lệ nhánh (đúng/sai của điều kiện) được chạy qua. Đo bằng coverage.py.
-- **Mutation score:** cố ý sửa nhỏ mã nguồn (đổi `==` thành `!=`, `and` thành `or`...) để tạo "mutant". Nếu bộ test fail thì mutant bị phát hiện. Mutation score là tỉ lệ mutant bị phát hiện, đo bằng mutmut 2.x. Chỉ số này cho biết test có thật sự kiểm tra hay chỉ chạy qua.
+- **Mutation score:** cố ý sửa nhỏ mã nguồn (đổi `==` thành `!=`, `and` thành `or`...) để tạo "mutant". Nếu bộ test fail thì mutant bị kill. Mutation score là tỉ lệ mutant bị kill, đo bằng mutmut 2.x. Chỉ số này cho biết test có thật sự kiểm tra hay chỉ chạy qua.
 - Ba chỉ số bổ sung nhau: coverage cho biết test chạm tới đâu, mutation score cho biết test kiểm tra tốt đến đâu.
 - Công bằng: mọi bộ test đi qua cùng một bước làm sạch (bỏ test fail, flaky) trước khi đo.
 
 ---
 
-## Slide 14. Baseline Pynguin: coverage cao, kiểm tra yếu
-
-**Trên slide**
-
-| Line | Branch | Mutation |
-|---:|---:|---:|
-| 94,6% | 89,1% | **56,9%** |
-
-```python
-def test_1():
-    var_0 = "\\uK]!p^"
-    var_1 = strutils_.underscore_to_camel(text="s")
-    assert var_1 == "s"
-```
-
-Tên test `test_N`, biến `var_N`
-
-**Ghi chú** (0,5 phút)
-
-- Pynguin chạy 300 giây tìm kiếm cho mỗi module, 3 seed khác nhau, trên 8 module.
-- Line coverage 94,6% và branch coverage 89,1% rất cao, nhưng mutation score chỉ 56,9%. Nhiều dòng được chạy qua nhưng không được kiểm tra.
-- Lý do: assert của Pynguin lấy từ chính kết quả chạy code, nên không phản ánh hành vi đúng.
-- Khả năng đọc: 100% test tên `test_N`, 100% có biến tên vô nghĩa, 23,4% bị đánh dấu `xfail`, 23,7% không có assert. Ví dụ trên slide là test thật Pynguin sinh cho `flutils.strutils`.
-- Thời gian: một số module mất gấp 2 lần ngân sách (`boltons.strutils` 615 giây, `string_utils.validation` 650 giây). Độ lệch chuẩn mutation score giữa 3 lần chạy là 7,3 điểm.
-- Xử lý trên Windows: tắt subprocess mode vì tìm kiếm trên `boltons.strutils` chỉ được 4 vòng lặp (coverage 3%), và giới hạn thời gian sinh assertion (không giới hạn ước tính khoảng 2,8 giờ).
-
----
-
-## Slide 15. Chuyển phần: Cài đặt và thử nghiệm
+## Slide 15. Chuyển phần: Cài đặt, thử nghiệm và kết quả
 
 **Trên slide**
 
@@ -340,33 +340,31 @@ Tên test `test_N`, biến `var_N`
 
 ---
 
-## Slide 16. Pipeline LLM
+## Slide 16. Phương pháp naive: đưa code cho LLM
 
 **Trên slide**
 
-![Pipeline LLM 4 giai đoạn](figures/pipeline.png)
+Dòng nhỏ: Còn gọi là zero-shot. Hình minh họa:
 
-Claude Haiku 5.5 · effort medium · 3 lần lặp
+- **Mã nguồn** `module.py` → **một lời nhắc** "Viết file test pytest cho module này" → **LLM** (một lần gọi) → **`test_module.py`** (dùng luôn)
+- **Không làm gì thêm:** ✗ chạy thử test, ✗ sửa lỗi, ✗ đo coverage
 
-**Ghi chú** (1,5 phút)
+Dải dưới: Một lần gọi, không kiểm tra, dùng luôn kết quả
 
-- Dùng LLM để giải quyết khó khăn của Pynguin. Pipeline có 4 giai đoạn, giai đoạn sau thêm phản hồi từ bước đo thực tế:
-  1. **Sinh ban đầu (zero-shot):** đưa mã nguồn module, model viết file test.
-  2. **+ Sửa lỗi:** chạy pytest, gửi traceback của test fail lại cho model, tối đa 3 vòng, test vẫn fail thì xóa.
-  3. **+ Coverage:** đo coverage, gửi dòng và nhánh chưa phủ cho model viết thêm test.
-  4. **Đầy đủ:** chạy mutation, gửi mutant còn sống cho model viết test để giết chúng.
-- Mỗi giai đoạn lưu một bộ test riêng, nên một lần chạy cho ra 4 biến thể và so sánh được đóng góp của từng bước.
-- **Cấu hình:**
-  - Model Claude Haiku 5.5, effort medium.
-  - Gọi qua `claude` CLI (tắt toàn bộ công cụ, thay system prompt), cấu hình trong `config_v2.yaml`.
-  - 3 lần lặp trên 8 module, tổng 24 bộ test cho mỗi biến thể.
-- Môi trường chạy: máy Windows. Pynguin và LLM chạy song song trên cùng một máy.
+**Ghi chú** (0,5 phút)
+
+- Cách làm naive nhất khi dùng LLM: đưa nguyên mã nguồn của module cho LLM, bảo nó viết file test, rồi dùng luôn. Chỉ một lần gọi, không chạy thử, không sửa, không đo coverage. Cách này còn gọi là zero-shot.
+- Lời nhắc trong dự án gồm: vai trò (kỹ sư test Python viết test pytest), vài quy tắc (test xác định, tên test rõ ràng, dùng assert chính xác), mã nguồn có đánh số dòng, và yêu cầu phủ mọi hàm, mọi nhánh với assert đủ mạnh để phát hiện thay đổi nhỏ.
+- Lời nhắc coi mã hiện tại là đúng (regression test), nên kỳ vọng được viết theo đúng những gì code đang trả về. Điều này liên quan đến vấn đề oracle ở phần sau.
+- Đây là mốc xuất phát: các slide sau cho thấy cách này gặp vấn đề gì và pipeline được thêm những bước nào để chữa.
 
 ---
 
 ## Slide 17. Khó khăn mới: test do LLM sinh có lỗi
 
 **Trên slide**
+
+Dòng nhỏ: Kết quả của phương pháp naive (zero-shot)
 
 **0,5%** test fail ngay (21 / 4575)
 
@@ -384,24 +382,59 @@ Lỗi 1: tên hàm bị chèn tham số vào giữa.
 
 Lỗi 2: model chèn thẻ HTML thừa vào file test.
 
-→ Chạy test, đưa lỗi lại cho model sửa
+Dải dưới: Không dùng thẳng đầu ra của LLM mà không chạy kiểm tra
 
-**Ghi chú** (1,5 phút)
+**Ghi chú** (1 phút)
 
-- Bộ test thô của LLM zero-shot có 4575 test, chỉ 21 test fail ngay (0,5%), thấp hơn Pynguin (1,5%).
+- Đây là kết quả của phương pháp naive ở slide trước (đưa code, nhận test, dùng luôn). Bộ test thô của LLM zero-shot có 4575 test, chỉ 21 test fail ngay (0,5%), thấp hơn Pynguin (1,5%).
 - Loại lỗi: 18 lỗi giá trị kỳ vọng không khớp, 2 lỗi cú pháp, 1 ngoại lệ không lường trước.
 - Điều đáng lo là 2 lỗi cú pháp. Một lỗi cú pháp làm hỏng cả file, tức hơn một nghìn dòng test. Hai lỗi xảy ra ở `toolz.itertoolz` (module dài, 1058 dòng): một dòng `def test_accumulate_passes_(accumulated, element)_order():` và một dòng thừa `</br>`. Hậu quả: `toolz.itertoolz` zero-shot chỉ đạt trung bình 33,2% line coverage.
 - Bài học: không thể dùng thẳng đầu ra của LLM mà không chạy kiểm tra.
-- Cách xử lý: vòng sửa lỗi gửi traceback lại cho model. Trong các lần chạy, mọi lỗi đều hết sau một vòng sửa, tỉ lệ test pass lên 100%.
+- Cách xử lý được trình bày ở slide tiếp theo: chạy test rồi gửi lỗi lại cho model sửa.
 - Một số khó khăn khác khi làm: không có API key nên phải gọi qua CLI bằng gói thuê bao, hạn mức theo cửa sổ 5 giờ nên cần cơ chế bỏ qua module đã làm xong để chạy tiếp.
 
 ---
 
-## Slide 18. Kết quả tổng hợp
+---
+
+## Slide 18. Pipeline LLM
 
 **Trên slide**
 
-![Chất lượng trung bình theo công cụ và giai đoạn](../figures/overall.png)
+Dòng trên: Giai đoạn 1 là phương pháp naive; giai đoạn + Sửa lỗi chữa các lỗi vừa thấy
+
+Hình bốn cột, mỗi giai đoạn một cảnh minh họa (trước → phản hồi → sau):
+
+- **① Sinh ban đầu (zero-shot):** code → LLM → file test "?" (một lần gọi, chưa biết chạy được không)
+- **② + Sửa lỗi:** danh sách test có ✗ → "traceback → LLM" → tất cả ✓ (tối đa 3 vòng)
+- **③ + Coverage:** các dòng chưa phủ đánh dấu `>>` → "dòng chưa phủ → LLM", viết thêm test → thanh phủ đầy
+- **④ + Mutation:** ba mutant "survived" → "mutant survived → LLM" → ba mutant "✓ killed"
+
+Claude Haiku 5.5 · effort medium · 3 lần lặp
+
+**Ghi chú** (1 phút)
+
+- Pipeline này là cách chữa các khó khăn đã thấy: giai đoạn "+ Sửa lỗi" chữa chính các lỗi test ở slide trước (gửi lỗi lại cho model sửa; trong các lần chạy mọi lỗi đều hết sau một vòng sửa). Dùng LLM cũng là để giải quyết khó khăn của Pynguin. Pipeline có 4 giai đoạn, giai đoạn sau thêm phản hồi từ bước đo thực tế:
+  1. **Sinh ban đầu (zero-shot):** chính là phương pháp naive ở hai slide trước: đưa mã nguồn module, model viết file test.
+  2. **+ Sửa lỗi:** chạy pytest, gửi traceback của test fail lại cho model, tối đa 3 vòng, test vẫn fail thì xóa.
+  3. **+ Coverage:** đo coverage, gửi dòng và nhánh chưa phủ cho model viết thêm test.
+  4. **Đầy đủ:** chạy mutation, gửi surviving mutant cho model viết test để kill chúng.
+- Mỗi giai đoạn lưu một bộ test riêng, nên một lần chạy cho ra 4 biến thể và so sánh được đóng góp của từng bước.
+- **Cấu hình:**
+  - Model Claude Haiku 5.5, effort medium.
+  - Gọi qua `claude` CLI (tắt toàn bộ công cụ, thay system prompt), cấu hình trong `config_v2.yaml`.
+  - 3 lần lặp trên 8 module, tổng 24 bộ test cho mỗi biến thể.
+- Môi trường chạy: máy Windows. Pynguin và LLM chạy song song trên cùng một máy.
+
+---
+
+---
+
+## Slide 19. Kết quả tổng hợp
+
+**Trên slide**
+
+Biểu đồ cột Line, Branch coverage và Mutation score của Pynguin và bốn giai đoạn LLM. Chú thích: chạy song song trên cùng một máy.
 
 **Ghi chú** (1,5 phút)
 
@@ -418,22 +451,24 @@ Trung bình trên 8 module và 3 lần lặp (24 bộ test mỗi cột):
 - Mutation score của LLM cao hơn Pynguin rõ rệt ngay từ zero-shot (82,2% so với 56,9%).
 - Coverage của LLM đạt 100% sau vòng coverage, vượt Pynguin.
 - LLM zero-shot thấp hơn ở line coverage (91,3%) chủ yếu vì 2 file bị lỗi cú pháp ở phần cài đặt.
+- **Lưu ý, nói riêng (không có trên slide):** ở giai đoạn "LLM đầy đủ", model được cho xem đúng các mutant dùng để chấm điểm, nên mutation score 94,2% không dùng để so với Pynguin. So sánh công bằng là giai đoạn "+ coverage", vì ở đó model chỉ nhận phản hồi về dòng và nhánh chưa phủ, tương đương thông tin dẫn hướng của Pynguin.
+- Số liệu ở slide này lấy từ lần chạy song song (Pynguin và LLM chạy cùng lúc trên cùng một máy). Lần chạy tuần tự ở slide "Tự động hóa và tốc độ" cho số hơi khác (mutation 90,9% so với 57,0%, 171 s so với 362 s mỗi module) nhưng cùng kết luận.
 - Test của LLM cũng dễ đọc hơn: không có tên `test_0`, không dùng `xfail`, mọi test đều có kiểm tra.
 
 ---
 
-## Slide 19. Mỗi vòng phản hồi đóng góp gì
+## Slide 20. Mỗi vòng phản hồi đóng góp gì
 
 **Trên slide**
 
 Bên trái là bốn ý, bên phải là biểu đồ đường mutation score theo giai đoạn (24 lượt, 22 lượt bỏ 2 file hỏng, và Pynguin):
 
-- **Sửa lỗi:** cứu 2 file hỏng, không tăng chất lượng trung bình
+- **Sửa lỗi:** cứu 2 file hỏng; mutation score chỉ tăng 0,2 điểm trên 22 lượt còn lại
 - **Coverage:** line, branch lên 100%
-- **Đầy đủ:** 94,2%, không dùng để so với Pynguin
+- **Đầy đủ:** mutation score lên 94,2%
 - **So sánh công bằng:** 90,8% so với 56,9% (p = 0,0078)
 
-**Ghi chú** (1,5 phút)
+**Ghi chú** (1 phút)
 
 - **Sửa lỗi:** mutation score tăng từ 82,2% lên 90,3%, nhưng gần như toàn bộ mức tăng đến từ việc cứu 2 file hỏng. Nếu bỏ 2 lượt đó và so trên 22 lượt còn lại, mutation score chỉ từ 89,6% lên 89,8%. Giá trị chính của vòng sửa lỗi là chống thất bại toàn phần.
 - **Coverage:** bổ sung phần còn thiếu, đưa line và branch coverage lên 100%.
@@ -443,214 +478,194 @@ Bên trái là bốn ý, bên phải là biểu đồ đường mutation score t
 
 ---
 
-## Slide 20. Chi phí, thời gian, độ ổn định
+## Slide 21. Tự động hóa và tốc độ
 
 **Trên slide**
 
-| | Pynguin | LLM (+ coverage) |
-|---|---:|---:|
-| Thời gian / module | 370 s | 163 s |
-| Số test / module | 45 | 221 |
-| Độ lệch chuẩn mutation | 7,3 | 1,1 |
-| Chi phí / module | 0 | 0,026 USD |
+Bảng so sánh Pynguin và AI + coverage, chạy tuần tự: 362 s so với 171 s mỗi module; mutation 57,0% so với 90,9%; 45 so với 201 test; đạt ngưỡng 1/8 so với 7/8 module. Dưới bảng, ba kết luận cùng một khuôn "Nhãn: số chính (ghi chú)":
+
+- **Tốc độ:** giảm 53% thời gian sinh (362 s → 171 s mỗi module)
+- **Tự động hóa:** 99,6% test pass gate ngay lần đầu (87,6% nếu tính 2 file bị mất)
+- **Tự phục hồi:** lỗi từ 37 về 0 (sau vòng sửa lỗi)
 
 **Ghi chú** (1 phút)
 
-- **Thời gian:** giai đoạn "+ coverage" mất trung bình 163 giây mỗi module, so với 370 giây của Pynguin. Cả hai đo trên cùng một máy có tải song song, nên chỉ để tham khảo.
-- **Số test:** LLM sinh trung bình 221 test mỗi module, gấp khoảng 5 lần Pynguin (45). Coverage cao đi kèm chi phí đọc và duyệt lớn hơn.
-- **Độ ổn định:** độ lệch chuẩn mutation score giữa 3 lần chạy chỉ 1,1 điểm với LLM + coverage, so với 7,3 điểm của Pynguin.
-- **Chi phí:** giai đoạn "+ coverage" gọi trung bình 2 lượt và khoảng 41 nghìn token đầu ra mỗi module, quy đổi 0,0255 USD theo đơn giá khai báo trong `config_v2.yaml`. Thí nghiệm chạy bằng gói thuê bao nên không phát sinh tiền thật.
+- Đo tuần tự, mỗi lần một tiến trình, trên 8 module; thời gian sinh giảm 53%; khoảng tin cậy 95% là 36 đến 63% (không có trên slide, chỉ nói nếu được hỏi). Số 370 s và 163 s đo ở lần chạy song song nên chỉ để tham khảo.
+- 99,6% test pass gate ngay lần đầu, tính trên số test thu thập được. Nếu tính cả khoảng 624 test (ước lượng) nằm trong 2 file bị mất hoàn toàn vì lỗi cú pháp thì còn 87,6%. Hai file đó chính là lý do cần vòng sửa lỗi. 37 lỗi ban đầu về 0 sau vòng tự sửa. Các số này lấy từ lần chạy giai đoạn 1; lần đo tuần tự không gặp lỗi cú pháp nào.
+- Mẫu 192 test AI được model rà soát chỉ đọc tài liệu: 46% chưa được xác nhận tự động, nên cần người ký duyệt khi dùng thật.
+- Độ ổn định (lấy từ lần chạy song song): độ lệch chuẩn mutation score giữa 3 lần chạy là 1,1 điểm với LLM + coverage so với 7,3 điểm của Pynguin.
+- Chi phí: giai đoạn "+ coverage" gọi trung bình 2 lượt và khoảng 41 nghìn token đầu ra mỗi module, quy đổi khoảng 0,026 USD theo đơn giá khai báo. Thí nghiệm chạy bằng gói thuê bao nên không phát sinh tiền thật.
+- So với người viết tay: trên slide ghi là ước tính theo giả định 2 đến 10 phút mỗi test, tức 7 đến 34 giờ cho 201 test. Nói rõ khi trình bày: đây không phải số đo, nhóm không có người làm mốc.
 
 ---
 
-## Slide 21. Khó khăn lớn nhất: oracle
+## Slide 22. Oracle: test enshrine bug
 
 **Trên slide**
 
-Bên trái là biểu đồ số phận của bug được cài (hợp thức hóa, phát hiện, không chạm tới). Bên phải là hình minh họa test pass nhưng khóa chặt hành vi sai của code có bug, kèm dòng "20 bug một dòng cài vào 5 module".
+Khối code của hàm trong thư viện `python-string-utils`, giữ nguyên docstring tiếng Anh:
 
-**Ghi chú** (1,5 phút)
+- `def is_full_string(input_string: Any) -> bool:` với docstring "Check if a string is not empty (it must contains at least one non space character)." và ba ví dụ `is_full_string('')`, `is_full_string(' ')` (returns false) và `is_full_string('hello')` (returns true)
+- Dòng gốc (đỏ): `return is_string(input_string) and input_string.strip() != ''`
+- Dòng đã cài bug (xanh): `return is_string(input_string) or  input_string.strip() != ''`
 
-- **Câu hỏi:** nếu code đã có bug và model coi code hiện tại là đúng thì test sinh ra có bắt được bug không?
-- **Thiết kế:** cài 20 bug một dòng (đổi điều kiện, toán tử) vào bản sao của 5 module, cho từng công cụ sinh test từ code đã cài bug, không có vòng sửa. Mỗi bug có 3 kết quả:
-  - **Phát hiện:** có test fail khi còn bug và pass khi sửa bug.
-  - **Hợp thức hóa:** không phát hiện, nhưng có test pass khi còn bug và fail khi sửa bug, tức test khóa chặt hành vi sai.
-  - **Không chạm tới:** không test nào phân biệt được.
-- **Kết quả:**
-  - Pynguin: phát hiện 0%, hợp thức hóa 70%. Điều này do thiết kế, vì assert lấy từ chính kết quả chạy code.
-  - LLM tin vào code (prompt gốc coi code hiện tại là đúng): phát hiện 6,7%, hợp thức hóa 88,3%.
-  - LLM tin vào tài liệu (prompt báo code có thể có bug, kỳ vọng lấy theo docstring và tên hàm): phát hiện 91,7%, hợp thức hóa 0%.
-- **Báo động giả:** chạy lại các bộ test trên code đúng, prompt "tin vào code" fail 12,7% test, vì đã khóa chặt hành vi sai. Prompt "tin vào tài liệu" chỉ fail 0,9%.
-- Chỉ đổi một đoạn prompt đã nâng tỉ lệ phát hiện bug từ 6,7% lên 91,7%.
+Rồi hai test, mỗi test kèm kết quả:
 
----
-
-## Slide 22. Ví dụ: test hợp thức hóa bug
-
-**Trên slide**
-
-`is_full_string` bị đổi `and` thành `or`
-
-*Tin vào code:*
-
-```python
-def test_is_full_string_true_for_empty_string_due_to_short_circuit():
-    assert is_full_string('') is True
-```
-
-*Tin vào tài liệu:*
-
-```python
-@pytest.mark.parametrize("value", ["", " ", "\t\n", None, 123])
-def test_is_full_string_false_for_empty_blank_or_non_string(value):
-    assert is_full_string(value) is False
-```
+- **Tin vào code:** `assert is_full_string('') is True` → pass trên code có bug: enshrine bug
+- **Tin vào tài liệu:** `assert is_full_string(value) is False` với `""`, `" "`, `"\t\n"`, `None`, `123` → fail trên code có bug: phát hiện được bug
 
 **Ghi chú** (1 phút)
 
-- Hàm gốc: `return is_string(input_string) and input_string.strip() != ''`. Bug cài vào: `and` thành `or`.
+- **Vấn đề oracle:** nếu code đã có bug và model coi code hiện tại là đúng thì test sinh ra có bắt được bug không? Oracle là nguồn cho biết kết quả đúng; nếu lấy từ chính code có bug thì test sẽ khóa chặt hành vi sai.
+- **Ba kết cục** khi cài một bug vào code: detected (có test fail khi còn bug, pass khi sửa bug), enshrined (test pass khi còn bug và fail khi sửa bug, tức khóa chặt hành vi sai), missed (không test nào phân biệt được). Số đo ở slide sau.
+- Ví dụ: hàm gốc `return is_string(input_string) and input_string.strip() != ''`. Bug cài vào: `and` thành `or`. Docstring trên slide giữ nguyên văn tiếng Anh (lấy từ `benchmarks/src/python-string-utils/string_utils/validation.py`, rút bớt phần tham số). Docstring cho biết chuỗi rỗng và chuỗi toàn khoảng trắng phải trả `False`; với `or`, chuỗi rỗng lại trả `True`.
 - Với prompt "tin vào code", model giải thích hành vi sai bằng cơ chế short-circuit rồi viết test khẳng định chuỗi rỗng là full string. Test pass trên code có bug, fail khi sửa bug.
 - Với prompt "tin vào tài liệu", model dựa vào ý nghĩa của hàm: chuỗi rỗng, chuỗi toàn khoảng trắng, `None`, số đều phải trả `False`. Test fail trên code có bug, tức phát hiện được bug.
 - Đáng chú ý: ở `string_utils.manipulation`, model nhận ra các điều kiện bị đảo và ghi ngay đầu file test rằng chúng "look inverted or otherwise defective", nhưng vẫn viết test khẳng định hành vi sai vì prompt yêu cầu như vậy. Nếu chỉ nhìn kết quả "tất cả test pass" thì cảnh báo này bị bỏ qua.
 
 ---
 
-## Slide 23. Hành trình: khó khăn → insight
+## Slide 23. Độ chính xác: tùy cách ra lệnh
 
 **Trên slide**
 
-![Khó khăn, cách xử lý, kết quả](figures/story.png)
+Biểu đồ cột chồng số phận của bug được cài (detected, enshrined, missed) cho Pynguin, AI tin code, AI tin tài liệu, AI kiểu TDD; hai con số 92% (tin tài liệu) và 5% (tin code). Chú thích: Pynguin 44 bug, AI 68 bug, 8 module.
+
+Chú thích dưới biểu đồ định nghĩa ba loại và nêu số bug:
+
+- **Detected:** có test fail trên code có bug và pass trên code đã sửa
+- **Enshrined:** test pass trên code có bug và fail trên code đã sửa (khóa chặt hành vi sai)
+- **Missed:** không test nào phân biệt được code có bug và code đã sửa
+- Pynguin: 44 bug; AI: 68 bug, 8 module. Tin tài liệu: thấy cả code và tài liệu; kiểu TDD: chỉ thấy tài liệu
+
+**Ghi chú** (1 phút)
+
+- 68 bug một dòng ở 8 module cho AI (Pynguin chỉ chạy trên 44 bug). "Không chạm tới" là phần còn lại: 27% (Pynguin), 3% (tin code), 7% (tin tài liệu), 28% (kiểu TDD).
+- Pynguin 0% detected, 73% enshrined. AI tin vào code: 5% detected, 92% enshrined. AI thấy code và tài liệu, tin tài liệu: 92% detected, false alarm 1,5%.
+- Kiểu TDD, chỉ thấy chữ ký và docstring, không thấy cài đặt: 72% detected, 0% enshrined.
+- Cùng model và cùng code, chỉ đổi cách ra lệnh. Coverage cao không đo được độ chính xác: Pynguin phủ 94% dòng nhưng bắt 0 bug.
+
+---
+
+## Slide 24. Kiểm soát AI có trách nhiệm
+
+**Trên slide**
+
+Bảng ba cột "Rủi ro của AI | Lớp | Việc làm":
+
+- Lộ khóa, token khi gửi mã ra ngoài → **Dữ liệu vào**: quét bí mật trước khi gửi
+- Test AI chạy trên máy thật gây hại → **Sandbox**: restricted process, không phải container
+- Test chứa thao tác nguy hiểm → **Static analysis**: chặn lệnh hệ thống, mạng, xóa file
+- Test chất lượng thấp lọt vào bộ chính thức → **Quality gate**: loại flaky test, test không kiểm tra, test trùng
+- Assert sai, enshrine bug → **Automated review**: model (LLM) chỉ đọc tài liệu; phần ngờ vực bị quarantine
+- Không biết test nào do AI viết → **Provenance**: ghi model, prompt, ngày vào file test
+
+Bốn con số: 32/32 test xấu bị chặn sau khi vá 4 ca lọt ở lần chạy đầu; 17/32 khi chỉ dùng static analysis; 0/2 test tốt bị chặn nhầm; 0 thao tác nguy hiểm do AI sinh. Chú thích: bộ thử 34 ca tự tạo; mã gọi `ctypes` lọt sandbox, chỉ static analysis chặn được.
+
+**Ghi chú** (1 phút)
+
+- Năm lớp đầu chạy bằng mã (quét mẫu bí mật, giới hạn tài nguyên của tiến trình, phân tích AST, ngưỡng và chạy lặp, ghi nhật ký), không dùng AI. Riêng lớp Automated review dùng một model (LLM) ở ngữ cảnh riêng: chỉ thấy chữ ký và docstring, không thấy code và không thấy lời nhắc sinh test; đã hiệu chỉnh trên tập test có nhãn (độ nhạy 69%, dương giả 2,4%, precision 96,7%). Model này cùng họ với model sinh test nên có thể mắc cùng thiên lệch.
+- Nguyên tắc: AI đề xuất, máy kiểm tra, phần không chắc chắn bị quarantine và báo cáo cho người duyệt.
+- Bộ thử 34 ca do nhóm tự tạo (32 xấu, 2 tốt). Lần chạy đầu để lọt 4 ca (`os.open` mức thấp, đọc biến môi trường chứa khóa, flaky test theo thời gian, `assert True` bị tính là có kiểm tra); sau khi vá mới chặn đủ 32/32 và không chặn nhầm 2 test tốt. Vì bộ thử do nhóm tự tạo và đã vá theo kết quả, 32/32 không chứng minh hệ thống chặn được mọi test xấu.
+- Từng lớp riêng lẻ đều có lỗ hổng: static analysis một mình chỉ chặn 17/32, các quality gate 30/32, sandbox ngăn được tác hại ở 17/18 ca. Vì vậy phải xếp nhiều lớp.
+- Sandbox là restricted process chứ không phải container, nên mã gọi thẳng thư viện hệ thống như `ctypes` không bị sandbox chặn mà chỉ bị static analysis chặn.
+- Kiểm toán 24×5 bộ test đã sinh: AI không sinh thao tác nguy hiểm nào; rủi ro nằm ở logic (oracle), không ở mã độc.
+
+---
+
+## Slide 25. Ưu và nhược của LLM sinh unit test
+
+**Trên slide**
+
+Hai thẻ gạch đầu dòng:
+
+**Ưu**
+
+- Mutation score cao (90,9% so với 57,0%)
+- Test dễ đọc
+- Ổn định hơn sau vòng sửa lỗi
+- Nhanh hơn 53% (đo tuần tự)
+
+**Nhược**
+
+- Test có thể lỗi, mất cả file
+- Test enshrine bug
+- Nhiều test cần duyệt
+- Mã gửi ra ngoài, test chạy không sandbox
 
 **Ghi chú** (0,5 phút)
 
-- **Khó khăn 1:** Pynguin coverage cao nhưng mutation score chỉ 56,9%. LLM đọc hiểu hàm nên assert giá trị cụ thể, mutation score lên 90,8%.
-- **Khó khăn 2:** test LLM sinh ra có lỗi, 2 file bị mất hoàn toàn vì lỗi cú pháp. Chạy pytest và đưa lỗi lại cho model sửa, đạt 100% test pass.
-- **Khó khăn 3:** test hợp thức hóa bug, 88,3% bug bị khóa chặt. Đổi prompt sang "tin vào tài liệu", tỉ lệ phát hiện bug lên 91,7%.
-- **Insight:** vấn đề lớn nhất của LLM không phải test không chạy được (chỉ 0,5% test fail ngay) mà là oracle. LLM không biết code đúng hay sai nếu không có nguồn kỳ vọng độc lập. Nguồn kỳ vọng đó phải đến từ đặc tả, docstring hoặc con người.
+- **Ưu:** mutation score 90,9% so với 57,0% của Pynguin; test dễ đọc (tên có nghĩa, không `xfail`, không thiếu assert); ổn định hơn sau vòng sửa lỗi; thời gian sinh giảm 53% khi đo tuần tự.
+- **Nhược:** cần chạy và sửa lỗi vì có thể hỏng cả file; oracle: khi tin code thì 92% bug bị enshrine, "mọi test đều pass" không có nghĩa code đúng; số test lớn (201 test mỗi module so với 45) nên cần người duyệt; mã nguồn phải gửi ra dịch vụ bên ngoài và test AI sinh chạy trực tiếp, thí nghiệm này không có sandbox container.
 
 ---
-## Slide 24. Tự động hóa và tốc độ
+
+## Slide 26. Đóng góp của đề tài
 
 **Trên slide**
 
-Bảng so sánh Pynguin và AI + coverage đo tuần tự: 362 s so với 171 s mỗi module; mutation 57,0% so với 90,9%; 45 so với 201 test; đạt ngưỡng 1/8 so với 7/8 module.
+Sáu đóng góp, mỗi đóng góp một gạch đầu dòng kèm một số liệu:
+
+- **Pipeline LLM 4 giai đoạn:** sinh ban đầu, sửa lỗi, bổ sung coverage, mutation; mỗi giai đoạn lưu bộ test riêng để đo đóng góp. **Mutation score 90,9% so với 57,0% của Pynguin**
+- **Hệ thống đánh giá dùng chung cho LLM và Pynguin:** cùng bước làm sạch test, cùng chỉ số coverage và mutation, có kiểm định thống kê. **8 module của 4 thư viện**
+- **Khó khăn về test lỗi:** sinh trực tiếp có thể làm mất cả file test vì lỗi cú pháp; vòng sửa lỗi khôi phục đủ. **2/24 file bị mất**
+- **Khó khăn về oracle:** cùng model và cùng code, đổi cách ra lệnh thì khả năng bắt bug thay đổi hẳn. **92% khi tin tài liệu, 5% khi tin code**
+- **Tăng tốc:** thời gian sinh test mỗi module giảm khi dùng pipeline. **Giảm 53% (362 s → 171 s)**
+- **Khung kiểm soát AI nhiều lớp:** chặn test nguy hiểm và test xấu bằng sandbox, static analysis, quality gate, automated review. **Chặn 32/32 test xấu**
 
 **Ghi chú** (1 phút)
 
-- Đo tuần tự, mỗi lần một tiến trình, trên 8 module; thời gian sinh giảm 53%, khoảng tin cậy 95% là 36 đến 63%. Số 370 s và 163 s ở slide 20 đo khi chạy song song nên chỉ để tham khảo.
-- 99,6% test vượt cổng ngay lần đầu; 37 lỗi ban đầu về 0 sau vòng tự sửa.
-- Mẫu 192 test AI được model rà soát chỉ đọc tài liệu: 46% chưa được xác nhận tự động, nên cần người ký duyệt khi dùng thật.
-- So với người viết tay: chỉ là ước lượng theo giả định 2 đến 10 phút mỗi test, tức 7 đến 34 giờ cho 201 test; không phải số đo, nhóm không có người làm mốc.
----
-## Slide 25. Độ chính xác: tùy cách ra lệnh
-
-**Trên slide**
-
-Biểu đồ tỉ lệ phát hiện và hợp thức hóa bug theo cách ra lệnh; hai con số 92% và 5%.
-
-**Ghi chú** (1 phút)
-
-- 68 bug một dòng ở 8 module. Pynguin 0% phát hiện, 73% hợp thức hóa. AI tin vào code: 5% phát hiện, 92% hợp thức hóa. AI thấy code và tài liệu, tin tài liệu: 92% phát hiện, báo động giả 1,5%.
-- Kiểu TDD, chỉ thấy chữ ký và docstring, không thấy cài đặt: 72% phát hiện, 0% hợp thức hóa.
-- Cùng model và cùng code, chỉ đổi cách ra lệnh. Coverage cao không đo được độ chính xác: Pynguin phủ 94% dòng nhưng bắt 0 bug.
----
-## Slide 26. Nếu tài liệu sai thì sao?
-
-**Trên slide**
-
-Biểu đồ phát hiện bug khi 0%, 25%, 50% hàm bị làm sai docstring: 72%, 57%, 41%.
-
-**Ghi chú** (1 phút)
-
-- Docstring do tác giả viết nên có thể sai hoặc thiếu; nhóm làm sai có chủ đích bằng cách xoay vòng docstring giữa các hàm.
-- Mỗi 25% hàm sai tài liệu, tỉ lệ phát hiện giảm khoảng 15 điểm phần trăm; không bug nào bị hợp thức hóa; báo động giả vẫn khoảng 1%.
-- Vì vậy 92% là cận trên, đúng khi tài liệu đúng và đủ. Mức 25% và 50% chỉ có 2 lần lặp.
----
-## Slide 27. Kiểm soát AI có trách nhiệm
-
-**Trên slide**
-
-Sáu lớp kiểm soát và ba con số: 32/32 test xấu bị chặn, 0/2 test tốt bị chặn nhầm, 0 thao tác nguy hiểm do AI sinh.
-
-**Ghi chú** (1 phút)
-
-- Nguyên tắc: AI đề xuất, máy kiểm tra, phần không chắc chắn bị cách ly và báo cáo cho người duyệt.
-- Bộ thử 34 ca tự tạo (32 xấu, 2 tốt): chặn đủ 32, không chặn nhầm 2 test tốt. Lần thử đầu để lọt 4 ca, đã vá rồi chạy lại. Hộp cát là tiến trình giới hạn chứ không phải container, nên mã gọi thẳng thư viện hệ thống chỉ bị phân tích tĩnh chặn.
-- Kiểm toán 24×5 bộ test đã sinh: AI không sinh thao tác nguy hiểm nào; rủi ro nằm ở logic (oracle), không ở mã độc.
----
-
-## Slide 28. Ưu và nhược của LLM sinh unit test
-
-**Trên slide**
-
-| Ưu | Nhược |
-|---|---|
-| Mutation score cao (90,8% so với 56,9%) | Test có thể lỗi, mất cả file |
-| Test dễ đọc | Test hợp thức hóa bug |
-| Ổn định giữa các lần chạy | Nhiều test cần duyệt |
-| Nhanh hơn trên cùng máy | Mã gửi ra ngoài, test chạy không sandbox |
-
-**Ghi chú** (1 phút)
-
-- **Ưu:**
-  - Mutation score 90,8% so với 56,9% của Pynguin.
-  - Test dễ đọc: tên test có nghĩa, không có `xfail`, không có test thiếu assert.
-  - Ổn định: độ lệch chuẩn mutation score 1,1 điểm so với 7,3 điểm.
-  - Nhanh hơn: 163 giây so với 370 giây mỗi module (cùng máy, chỉ để tham khảo).
-- **Nhược:**
-  - Cần chạy và sửa lỗi vì có thể hỏng cả file (lỗi cú pháp).
-  - Oracle: nếu prompt coi code là đúng thì bug bị hợp thức hóa (88,3%). "Mọi test đều pass" không có nghĩa code đúng.
-  - Số test lớn (221 test mỗi module so với 45), cần người duyệt.
-  - Rủi ro thực tế: mã nguồn phải gửi ra dịch vụ bên ngoài và test do AI sinh được thực thi trực tiếp, thí nghiệm này không có sandbox.
+- **Pipeline:** bốn giai đoạn với vòng phản hồi sửa lỗi, coverage, mutation; một lần chạy cho ra bốn bộ test để so sánh đóng góp từng bước. Mutation score 90,9% so với 57,0% là giai đoạn "+ coverage" so với Pynguin, đo tuần tự trên 8 module.
+- **Hệ thống đánh giá:** áp dụng cùng quy trình làm sạch (bỏ test fail, flaky), cùng chỉ số coverage (coverage.py) và mutation (mutmut), kiểm định Wilcoxon ghép cặp theo module; 3 lần lặp.
+- **Test lỗi:** hai file bị mất hoàn toàn ở `toolz.itertoolz` vì lỗi cú pháp; vòng sửa lỗi khôi phục cả hai.
+- **Oracle:** bắt 92% bug khi model được báo code có thể sai và tin tài liệu, chỉ 5% khi coi code là đúng; khi tin code thì 92% bug bị enshrine.
+- **Tăng tốc:** giảm 53% thời gian sinh (đo tuần tự); khoảng tin cậy 95% là 36 đến 63%, chỉ nói nếu được hỏi.
+- **Khung kiểm soát:** bộ thử 34 ca tự tạo, chặn đủ 32 ca xấu sau khi vá 4 ca lọt ở lần chạy đầu, không chặn nhầm 2 test tốt.
 
 ---
 
-## Slide 29. Kết luận
+## Slide 27. Hạn chế và hướng phát triển
 
 **Trên slide**
 
-**Đóng góp**
-
-- Giảm 53% thời gian; mutation 90,9% so với 57,0%
-- Bắt 92% bug khi tin tài liệu, 5% khi tin code
-- Khung kiểm soát chặn 32/32 test xấu
+Hai thẻ gạch đầu dòng:
 
 **Hạn chế**
 
-- 8 module, 1 model, 68 bug nhân tạo
-- Model có thể đã thấy 4 thư viện
-- Tài liệu sai 50%: còn bắt 41%
+- Phạm vi hẹp: 8 module của 4 thư viện, một ngôn ngữ, một model
+- Bug nhân tạo: 68 bug một dòng, ở hàm có docstring; bug thật khó hơn và code thật thường thiếu tài liệu
+- Rò rỉ dữ liệu huấn luyện: 4 thư viện công khai, model có thể đã thấy
+- Mutation score không loại mutant tương đương
+- Chưa có người đánh giá độc lập; sandbox là restricted process, chưa phải container
 
 **Hướng phát triển**
 
-- Thêm dự án và bug thật
-- Người duyệt 46% test chưa xác nhận tự động; sandbox container
+- Thêm model, dự án và bug thật
+- Người duyệt phần test chưa được xác nhận tự động
+- Chạy test AI sinh trong container thay cho restricted process
+- Sinh test từ đặc tả hoặc docstring để có nguồn kỳ vọng độc lập
+- So sánh thêm với EvoSuite (Java) dùng PIT
 
-**Ghi chú** (1 phút)
+**Ghi chú** (0,5 phút)
 
-- **Đóng góp:**
-  - Xây dựng pipeline LLM 4 giai đoạn với vòng phản hồi sửa lỗi, coverage, mutation.
-  - Xây dựng hệ thống đánh giá dùng chung cho LLM và Pynguin: cùng bước làm sạch, cùng chỉ số, có kiểm định thống kê.
-  - Chỉ ra khó khăn khi dùng LLM sinh test (test lỗi, oracle) và cách xử lý.
-  - Định lượng: thời gian sinh giảm 53%, mutation 90,9% so với 57,0%; bắt 92% bug khi tin tài liệu so với 5% khi tin code; khung kiểm soát chặn đủ 32/32 test xấu và không chặn nhầm test tốt.
 - **Hạn chế:**
-  - Chỉ 8 module, một ngôn ngữ, một model, 68 bug nhân tạo. Con số 92% là cận trên: khi 50% hàm sai tài liệu, tỉ lệ bắt giảm còn 41%. 4 thư viện đều công khai nên model có thể đã thấy khi huấn luyện, làm kết quả cao hơn thực tế.
-  - Bug được cài là bug nhân tạo một dòng, ở hàm có docstring. Bug thật thường khó hơn và code thật thường thiếu tài liệu.
+  - Chỉ 8 module, một ngôn ngữ, một model. 4 thư viện đều công khai nên model có thể đã thấy khi huấn luyện, làm kết quả cao hơn thực tế.
+  - Bug được cài là bug nhân tạo một dòng, ở hàm có docstring (68 bug). Bug thật thường khó hơn và code thật thường thiếu tài liệu.
   - Mutation score không loại mutant tương đương.
-  - Chất lượng test chỉ đo bằng chỉ số tĩnh, chưa có người đánh giá độc lập.
+  - Chất lượng test chỉ đo bằng chỉ số tĩnh, chưa có người đánh giá độc lập. Sandbox là restricted process, không phải container.
 - **Hướng phát triển:**
   - Thêm model và dự án, thử với bug thật.
-  - Sinh test từ đặc tả hoặc docstring để có nguồn kỳ vọng độc lập, người duyệt phần model đánh dấu đáng ngờ.
-  - Chạy test do AI sinh trong sandbox.
-  - So sánh thêm với EvoSuite (Java) dùng PIT.
+  - Người duyệt phần khoảng 46% test chưa được xác nhận tự động (mẫu 192 test).
+  - Chạy test do AI sinh trong container thay cho restricted process.
+  - Sinh test từ đặc tả hoặc docstring để có nguồn kỳ vọng độc lập; so sánh thêm với EvoSuite (Java) dùng PIT.
 
 ---
 
-## Slide 30. Hỏi đáp
+## Slide 28. Hỏi đáp
 
 **Trên slide**
 
-# Cảm ơn thầy cô đã lắng nghe
+# Cảm ơn thầy và các bạn đã chú ý lắng nghe
 
 **Ghi chú**
 
